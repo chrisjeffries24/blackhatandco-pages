@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a penetration test scope before you sign | Blackhat &amp; Co.</title>
+<meta name="description" content="What belongs in a penetration test scope and rules of engagement, and the questions to ask before you sign.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/insights/how-to-read-a-penetration-test-scope/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to read a penetration test scope before you sign | Blackhat &amp; Co.">
+<meta property="og:description" content="What belongs in a penetration test scope and rules of engagement, and the questions to ask before you sign.">
+<meta property="og:url" content="https://blackhatandco.com/insights/how-to-read-a-penetration-test-scope/">
+<meta property="og:image" content="https://blackhatandco.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to read a penetration test scope before you sign | Blackhat &amp; Co.">
+<meta name="twitter:description" content="What belongs in a penetration test scope and rules of engagement, and the questions to ask before you sign.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blackhatandco.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://blackhatandco.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "How to read a penetration test scope before you sign"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to read a penetration test scope before you sign", "description": "What belongs in a penetration test scope and rules of engagement, and the questions to ask before you sign.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "mainEntityOfPage": "https://blackhatandco.com/insights/how-to-read-a-penetration-test-scope/", "author": {"@id": "https://blackhatandco.com/#org"}, "publisher": {"@id": "https://blackhatandco.com/#org"}, "image": "https://blackhatandco.com/img/og-image.png"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=7">
+<link rel="stylesheet" href="/css/case.css?v=2">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.500" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/case-canker-sores.html">Case file</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+<main id="main">
+  <section class="cs-hero" aria-labelledby="pgTitle">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/insights/">Insights</a></li><li aria-current="page">How to read a penetration test scope before you sign</li></ol></nav>
+      <p class="eyebrow mono">// Insight &middot; <time datetime="2026-12-06">2026-12-06</time></p>
+      <h1 id="pgTitle" class="h1 pg-h1 pg-h1--art">How to read a penetration test scope before you sign</h1>
+    </div>
+  </section>
+  <section class="cs-body" aria-label="Article">
+    <div class="wrap">
+      <div class="dossier">
+        <p>The scope is the most important page of a penetration test. It says what may be tested, when, by whom and under what limits. A vague scope puts your systems and your legal position at risk.</p><h2>What to look for</h2><ul class="cs-list"><li>Targets, named exactly: domains, IP ranges, applications, cloud accounts, and whether staff may be contacted.</li><li>Exclusions: systems that must not be touched, such as third-party services you do not control.</li><li>Testing windows, and a named contact on your side who can stop the test.</li><li>Written authorization from someone entitled to give it. If a system belongs to a hosting provider or customer, their permission may be needed too.</li><li>Data handling: what may be copied, where it is stored, how long it is kept and how it is deleted.</li><li>Deliverables: a report with reproduction steps, a ranked list of fixes and a retest.</li></ul><h2>Three things often confused</h2><ul class="cs-list"><li>A vulnerability scan is an automated search for known weaknesses.</li><li>A penetration test has people chain weaknesses together to show real impact.</li><li>A red team exercise has an objective and tests whether you detect and respond, not just whether you are vulnerable.</li></ul><h2>Questions to ask the provider</h2><ul class="cs-list"><li>What happens if you find something critical during the test? Do you tell us immediately?</li><li>What will you do if a system becomes unstable?</li><li>Who on your team will do the work, and who reviews the report?</li><li>What does the retest cost and when does it happen?</li></ul><p>A short, specific scope is a good sign. If a provider will not put these answers in writing, find another provider.</p>
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/services/"><span>All services</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap pg-foot">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="pg-foot__cols" aria-label="Footer">
+      <div><h2 class="mono">Services</h2><ul>
+        <li><a href="/services/penetration-testing-red-team/">Penetration Testing &amp; Red Team</a></li>
+        <li><a href="/services/threat-intelligence-dark-web-monitoring/">Threat Intelligence &amp; Dark-Web Monitoring</a></li>
+        <li><a href="/services/incident-response-forensics/">Incident Response &amp; Forensics</a></li>
+        <li><a href="/services/counter-surveillance-tscm/">Counter-Surveillance &amp; TSCM</a></li>
+        <li><a href="/services/osint-investigations/">OSINT Investigations</a></li>
+        <li><a href="/services/competitive-intelligence/">Competitive Intelligence</a></li>
+        <li><a href="/services/due-diligence-background-checks/">Due Diligence &amp; Background</a></li>
+        <li><a href="/services/executive-brand-protection/">Executive &amp; Brand Protection</a></li>
+        <li><a href="/services/research-disclosure-integrity/">Research &amp; Disclosure Integrity</a></li>
+        <li><a href="/services/defense-sector-support/">Defense-Sector Support</a></li>
+      </ul></div>
+      <div><h2 class="mono">Firm</h2><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/case-canker-sores.html">Case file 0502</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul></div>
+    </nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers. Nothing here is legal or medical advice.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+</body>
+</html>

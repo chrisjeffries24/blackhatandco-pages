@@ -1,0 +1,528 @@
+The Canker Sore Evidence Map - Chris Jeffries, BlackHat & Co
+BlackHat & Co.  /  Private Intelligence  /  Research
+
+The Canker Sore
+Evidence Map
+
+What 6,332 papers, 185 trials, 94 gene regions and 21 million drug safety reports say about the most common mouth condition with no cure.
+
+Chris JeffriesBlackHat & Co. · December 2026
+
+OWN RESEARCH. NOT A CLIENT MATTER. COMPILED WITH AI ASSISTANCE FROM PUBLIC DATA. NOT YET REVIEWED BY A CLINICIAN OR A STATISTICIAN. NOT MEDICAL ADVICE.
+
+How to read this report
+
+Read this first
+
+This is a data report, not an opinion piece. Every chart is followed by a plain-language description and the numbers behind it, so nothing depends on seeing the picture. Section numbers are in the contents below.
+
+Status. The analysis was done by AI from public databases and published abstracts. It has not been reviewed by a clinician or a statistician. Anything marked hypothesis is an idea to test, not a finding. No treatment, drug or nicotine product should be started because of this report. Nothing here claims a cure.
+
+Contents
+
+1. Executive summary: ten findings
+2. Where we are, and where we want to be
+3. The trial record: too small, too short, measuring the wrong thing
+4. The registry: what is being tested now
+5. Where research attention went
+6. The genetic map: 94 gene regions and the drugs that already exist for them
+7. The risk map: related diseases, deficiencies and the smoking paradox
+8. What 21 million drug safety reports add
+9. Treatment, cure and alternative medicine, on the same evidence standard
+9A. Plant compounds in every form, and homeopathy as a negative control
+9B. The microbiome and pH: what is known, what is not
+10. A working model that fits the data
+11. The programme: what to do, in order
+12. Questioning the status quo
+13. Limits, methods and data
+Sources, and Appendices A to C
+
+The data behind it
+
+6,332 papers on aphthous ulcers and closely related conditions, collected from PubMed and other databases over earlier rounds.
+185 trials read and classified by treatment, size, blinding, comparison, result and what was measured.
+79 registered trials from ClinicalTrials.gov.
+94 genome-wide variants for mouth ulcers from the GWAS Catalog (a study of 461,106 people), cross-checked against other diseases and against the Open Targets drug database.
+21 million US drug safety reports (openFDA), searched for mouth-ulcer terms.
+
+1. Executive summary: ten findings
+
+Canker sores (recurrent aphthous stomatitis) are common, painful and have no known cure. The usual response is to summarise what treatments exist. This report instead asks what the whole body of data, laid side by side, shows that no single paper does.
+
+0
+trials of whether sores come back have ever reached 186 people (the largest had 160)
+
+77 v 51%
+trials reporting benefit when measuring pain or healing, versus recurrence
+
+4 of 79
+registered trials have posted results
+
+PDE4D
+the roflumilast and apremilast target sits at a mouth-ulcer gene region
+
+01
+The trial record cannot answer the question patients ask.Of 168 trials that stated their size, 9 entries reached 186 people, the minimum to detect a rise from 30% to 50% of people ulcer-free (two of the nine are pooled analyses of the same amlexanox studies). All nine measured pain or healing. No trial of recurrence has exceeded 160 people.
+
+02
+The way you measure decides whether a treatment works.77% of trials measuring pain or healing time reported benefit (102 of 133), against 51% of trials measuring recurrence (22 of 43). The gap is unlikely to be chance (p = 0.002). Pain and healing are easy to improve. Recurrence is not.
+
+03
+Comparing against nothing flatters treatments.77% of placebo or no-treatment comparisons were positive, against 55% of head-to-head comparisons (p = 0.004), even though the Cochrane review found only one low-risk trial among 25 systemic-treatment trials.[1]
+
+04
+The registry shows the same weakness.Of 79 registered trials, 4 (5%) have posted results, 15 have an unknown status, the median planned size is 47, and only 5 are phase 3.
+
+05
+Research attention has moved away from clues that may matter.Per 1,000 papers, smoking and nicotine titles fell 58% and H. pylori titles fell 58% between before 2010 and 2020 onward. Herbal and plant titles rose 5.6 times and periodic-fever titles 5.5 times.
+
+06
+Genetics gives a map with drugs on it.Of 76 genes mapped to the 94 mouth-ulcer variants, 14 already have drugs or clinical candidates in the Open Targets database. They fall into three druggable families: IL-12 and interferon-gamma, the IL-10 family (IL-10, IL-19, IL-20), and PDE4.[20,21]
+
+07
+The roflumilast lead now has genetic support at its own target.A genome-wide-significant variant lies at PDE4D (odds ratio 1.055 per copy, p about 9e-37). Roflumilast and apremilast inhibit PDE4. In a search of Europe PMC I found no paper that links this locus to the roflumilast or apremilast evidence in canker sores. Drug mechanisms with genetic support are 2.6 times more likely to succeed in development on average.[20,23,24]
+
+08
+Canker sores share genetic variants with gut and joint autoimmunity.41 of the 94 variants are also reported in other diseases: inflammatory bowel disease (6 variants), rheumatoid arthritis (3), lupus (3), coeliac disease (2), Behçet's disease (2) and multiple sclerosis (2). That fits the clinical overlap already known (coeliac disease carries 2.45 times the risk).[11]
+
+09
+Three independent sources agree that oral nicotine goes with more ulcers.Trial meta-analyses (odds 2.25 and 2.36), US drug safety reports (reporting odds 1.9 for aphthous ulcer, 3.6 for mouth ulceration) and the quit-smoking cohort (oral products worse in week one) all point the same way, while observational studies keep finding that tobacco users get fewer sores.[4,6,7]
+
+10
+Drug safety reports back the PDE4 lead, weakly.Apremilast is reported with aphthous ulcers less often than expected (reporting odds 0.50, range 0.34 to 0.73; 0.74 for mouth ulceration). This is a signal only, since reporting data cannot show benefit.
+
+What this adds up to. The best next steps are the ones already proposed in the earlier report (a placebo-controlled roflumilast trial, and a B12 plus SLS-free toothpaste trial), but now with a reason to measure recurrence, to enrol enough people, and to genotype participants so that genetics can be tested as a predictor of response.
+
+2. Where we are, and where we want to be
+
+"Cure" is used loosely, so it helps to separate three goals.
+
+Control. Far fewer sores while taking something. No treatment has been shown to do this in an adequately sized, placebo-controlled trial of recurrence (Section 3).
+Remission. Sores stay away for a long time after the treatment stops. No trial found was designed to test this.
+Cure. Sores stay away for years and we know why. There is no evidence for it, and this report does not claim it is near.
+
+The honest target for the next ten years is control, tested in a way that can also detect remission. A cure needs a cause, and the genetics in Section 6 is the first real hint of where the cause sits.
+
+What is established
+
+The Cochrane review of whole-body treatments found 25 trials of 21 treatments and only one at low risk of bias. It concluded there was not enough evidence to support or reject any of them.[1]
+The same reviewers noted that, in practice, individual drugs appear to work for individual patients.[1]
+Several things go with canker sores more often than chance: low vitamin B12, folic acid or iron; coeliac disease; H. pylori infection; Behçet's disease (Section 7).
+The condition is strongly heritable and linked to immune-signalling genes (Section 6).
+
+What is not established
+
+Whether any treatment prevents new sores better than a dummy treatment.
+Whether a benefit lasts after treatment stops.
+Whether canker sores are one disease or several that look alike.
+Whether the gene regions identified so far can be turned into a treatment.
+
+3. The trial record: too small, too short, measuring the wrong thing
+This section uses 185 trials that were read and classified one by one. They are not every trial ever run, but they are the ones that could be found and read, and they include the largest and best known. 168 of them stated how many people took part.
+
+Chart 1. The funnel.
+
+What the chart shows. Each bar is a stage. 6,332 papers narrow to 225 tagged as randomised trials, 185 trials read in detail, 168 that stated a size, 25 with 100 or more people, 9 with 186 or more, and none of those measured whether sores come back. Numbers. 6,332; 225; 185; 168; 25; 9; 0.
+
+Why 186? To detect a rise from 30% to 50% of people ulcer-free (80% power, 5% significance, a yes or no outcome) you need 93 people in each group, 186 in all. A smaller effect needs far more: a rise from 30% to 45% needs about 325. For a continuous measure such as a pain score, a medium-sized effect needs about 128 people (15 of the 168 trials reached that).
+
+Chart 2. How big the trials were.
+
+What the chart shows. Most trials are small. The typical trial had 50 people. A red line marks 186. Only a thin tail of trials reaches it. Numbers. Median 50; 64% had 60 or fewer; 25 had 100 or more; 9 had 186 or more; the largest entries (1,335 and 1,124) are pooled analyses of amlexanox studies from 1997.
+
+Chart 3. The recurrence gap.
+
+What the chart shows. Red dots are trials that measured whether sores came back. Grey dots measured pain or healing. Every red dot sits below the line at 186. Grey dots reach far above it. Numbers. Largest recurrence trial 160 people (a multivitamin trial that found no benefit over placebo); median size of recurrence trials 36; 52 trials measured recurrence at all, out of 185.
+
+Chart 4. The outcome and the comparison decide the result.
+
+What the chart shows. Left: trials that measured pain or healing time reported benefit far more often than trials that measured recurrence. Right: trials against placebo or nothing were more often positive than head-to-head trials. Numbers. Pain or healing 77% (102 of 133); recurrence 51% (22 of 43); p = 0.002. Placebo or no treatment 77% (101 of 132); another treatment 55% (29 of 53); p = 0.004. Fisher exact tests.
+
+How to read this. It does not show that treatments are fake. Many reduce pain or speed healing. It shows that the standard way of judging success, a sore that is a bit smaller or heals a bit sooner, is the easiest bar to clear, and that the harder question (do fewer sores come back) is half as likely to get a yes and has never been asked of a large group.
+
+Chart 5. Positive results by trial size.
+
+What the chart shows. The share of positive trials rises from half of the smallest trials to nearly all of the largest. This is not the classic pattern in which only small trials look good. The biggest trials are mostly industry-style trials of pain and healing. Numbers. 30 or fewer: 50% of 42; 31 to 60: 71% of 76; 61 to 100: 83% of 29; 101 to 190: 67% of 12; over 190: 100% of 9.
+
+Chart 6. Treatment families.
+
+What the chart shows. Each bubble is a treatment family. Higher means more trials reported a benefit. Further right means larger typical trials. Bubble size is the number of trials. Plants and traditional remedies are the biggest family by far. Probiotics and steroid creams have the lowest positive rates but very few trials. Numbers. See Appendix A for the full table.
+
+4. The registry: what is being tested now
+
+ClinicalTrials.gov lists 79 trials on canker sores that were found in searches. The picture matches the published record.
+
+MeasureValue
+Registered trials found79
+Completed44
+Unknown status15
+Recruiting or not yet recruiting15
+Withdrawn, suspended or terminated5
+Posted results4 (5%)
+Median planned size (78 with a size)47 people
+Phase 35 trials (38 have no phase)
+Most frequent sponsorsCairo University (5), the National Institute of Allergy and Infectious Diseases (3), British University in Egypt (3)
+
+Reading. Most registered work is small, early and academic. Only 4 of 79 have shown their results in the registry, so even completed trials are hard to learn from. No registered placebo-controlled trial of roflumilast for canker sores was found on ClinicalTrials.gov or the EU register.
+
+5. Where research attention went
+Counting topic words in the titles of the 6,332 papers, and comparing papers before 2010 with papers from 2020 onward, shows where attention has moved. Titles are a crude measure, so read the direction, not the exact figure.
+
+Chart 7. Papers per 1,000 mentioning each topic.
+
+What the chart shows. Each row is a topic. The grey dot is before 2010 and the other dot is 2020 onward. Red means the topic gained share, black means it lost share. Periodic fever, herbal remedies and genetics surged. HIV, smoking and nicotine, and H. pylori faded. Numbers. Periodic fever 21 to 114; herbal 9.6 to 54; genetics 33 to 61; vitamins 15 to 34; stress 5.5 to 19; smoking and nicotine 9.9 to 4.2; H. pylori 6.7 to 2.8; HIV 28 to 7.
+
+Why it matters. Smoking and nicotine is the single oddest clue in the field (Section 7), yet only 6 papers with those words in the title appeared from 2020 onward. Herbal trials are growing fastest, and as Section 3 shows, they are mostly small and measure pain and healing. The genetic work is the area with the most new information.
+
+Chart 8. Volume of papers.
+
+What the chart shows. Papers per year have risen slowly. Output is a few hundred a year, a small field for a condition that affects a large share of people. Numbers. About 140 a year in 2012, about 210 a year in 2022 and 2023.
+
+6. The genetic map: 94 gene regions and the drugs that already exist for them
+The largest genetic study of mouth ulcers used 461,106 people and found 94 variants.[20] This section lists those variants, groups the nearby genes by what they do, and asks the Open Targets drug database whether drugs already exist for them.[21,22] The gene named for each variant is the nearest gene, not a proven cause.
+
+Chart 9. The strongest regions.
+
+What the chart shows. The strongest signal is at IL12A, followed by IL10 and IL19. Red marks the IL-12 and interferon-gamma family, blue the IL-10 family, orange PDE4D, green innate immune sensing and TNF-related genes, purple HLA genes. Many of the strongest regions are immune-signalling genes. Numbers. IL12A region: p below 1e-300, odds ratio up to 1.39; IL10 and IL19 (rs1800871): p 6e-236, OR 1.18; PDE4D (rs4235479): p 9e-37, OR 1.055; IL12B: p 1e-28; IL20: p 3e-45, OR 1.13; IFNGR1: p 2e-62; STAT4: p 1e-42; NOD2: p 3e-40, OR 1.15; HLA-B region: p 2e-54.
+
+The finding about PDE4D
+Roflumilast and apremilast work by blocking the PDE4 family of enzymes. A variant at PDE4D is associated with mouth ulcers at genome-wide strength. The roflumilast case so far rested on an analogy: apremilast beat placebo for mouth ulcers in Behçet's disease[8], and a few small uncontrolled series in canker sores were encouraging. The genetics adds a different kind of support, from the target itself.
+Across drug development as a whole, drug mechanisms with human genetic support are 2.6 times more likely to succeed than those without.[24] I searched Europe PMC for papers mentioning both PDE4D and mouth ulcers or aphthous ulcers and found none that connect this locus to canker sore treatment. That is a search result, not proof that nobody has noticed it.
+Caution. The effect of each copy is small (odds ratio 1.055). The variant is mapped to PDE4D by proximity, not shown to change PDE4D. An association at the target does not prove that blocking it prevents sores. It makes the placebo-controlled roflumilast trial more worth running, and it makes it worth genotyping the participants.
+
+The drug map
+14 of the 76 mapped genes have drugs or clinical candidates. The main ones:
+IL12A and IL12B: ustekinumab (approved), briakinumab, risankizumab, guselkumab and others that act on the IL-12 and IL-23 pathway.
+PDE4D: roflumilast, apremilast, crisaborole, cilomilast and others.
+IL20: fletikumab (phase 2, in other diseases). IL10: one early candidate.
+IFNGR1: interferon gamma-1b. LTA: baminercept and pateclizumab (phase 2). NOD2: mifamurtide (approved for bone cancer).
+The full table is in Appendix B.
+
+Chart 10. Shared variants.
+
+What the chart shows. For each disease, the bar counts how many of the 94 mouth-ulcer variants have also been reported for it. Inflammatory bowel disease leads, followed by rheumatoid arthritis, lupus and thyroid disease. Coeliac disease and Behçet's disease each share two. Numbers. Inflammatory bowel disease 8; rheumatoid arthritis 3; lupus 3; thyroid 3; coeliac 2; Behçet's 2; multiple sclerosis 2; asthma 2. 41 of the 94 variants appear in another disease study.
+
+Reading. Only exact variant matches were counted, so real overlap is higher. The pattern says canker sores sit on the same immune scaffolding as bowel and joint autoimmunity. The coeliac connection is concrete: one of the strongest signals sits in the IL12A and SCHIP1 region, and coeliac disease raises the risk of canker sores 2.45 times.[11] The same logic suggests that a person with frequent sores deserves a bowel and gluten work-up before any drug.
+
+7. The risk map: related diseases, deficiencies and the smoking paradox
+Meta-analyses and trials were laid on one scale. A ratio to the right of 1 goes with more sores, and to the left with fewer.
+
+Chart 11. What goes with canker sores.
+
+What the chart shows. Deficiencies, H. pylori and coeliac disease all sit to the right of 1. Tobacco use sits to the left. The genetic analysis of smoking sits almost exactly on 1, and nicotine gum in quit-smoking trials sits to the right. Numbers. Low B12 3.75 (2.38 to 5.94); low folic acid 7.55 (3.91 to 14.60); low ferritin 2.62 (1.69 to 4.06); low haemoglobin 1.77 (1.12 to 2.80); H. pylori 1.83 (1.41 to 2.37); coeliac disease 2.45 (1.67 to 3.60); smokeless tobacco 0.4 (no range given); tobacco in India 0.41 (0.19 to 0.87); smoking by genetic analysis 1.003 (1.0002 to 1.005); nicotine gum 2.36 (1.05 to 5.30) and 2.25 (1.03 to 4.90).
+
+Caution. Deficiency, H. pylori and coeliac figures come from case-control studies and pooled observational data. They show association, not that fixing the factor stops sores.[11,12,13]
+
+The smoking paradox, laid out
+Four kinds of evidence point in different directions. That is the interesting part.
+Observational, protective. Smokeless tobacco users among 1,456 baseball players had odds about 0.4 of ulcers; tobacco users in an Indian hospital study 0.41.[2,3]
+Quitting, harmful. Of 1,234 smokers who quit, about 40% developed mouth ulcers, mostly in the first two weeks; 8% had severe ulcers. Oral nicotine products were worse than patches in the first week but not afterwards.[4]
+Genetic analysis, null. A Mendelian randomisation study found smoking raised the risk of canker sores by only 0.3%, the wrong direction for protection.[5]
+Trials, harmful for gum. Two network meta-analyses of randomised trials found nicotine gum linked to more aphthous ulcers (odds 2.25 and 2.36), with low-certainty evidence.[6,7]
+My reading (a hypothesis). The protective signal in tobacco users may not come from nicotine in the blood. It could come from a thicker mouth lining caused by smoke, a different component of tobacco, or confounding. Oral nicotine itself looks irritating. Small case reports that nicotine patches cleared lesions in former smokers with Behçet's are unreplicated.[10] This should shape experiments, not be used as a reason to take nicotine.
+
+8. What 21 million drug safety reports add
+The US FDA's public adverse event database holds over 21 million reports. I counted how often each drug is reported together with "aphthous ulcer" or "mouth ulceration" compared with all other drugs (a reporting odds ratio). This method is crude: sicker patients, indications and reporting habits distort it. It generates ideas; it proves nothing.[25]
+
+Chart 12. Drug safety report signals.
+
+What the chart shows. Dark dots are drugs reported with ulcers more often than expected, possible causes. Red is nicotine gum or lozenges. Green are drugs reported less often than expected. Grey are drugs that are given to people who already have sores, so they are reported often for that reason. Numbers. Sirolimus 7.96 (5.83 to 10.87); celecoxib 2.76; upadacitinib 3.08; tofacitinib 1.60; hydroxychloroquine 2.75; nicotine gum or lozenge 1.91 (1.31 to 2.79); ustekinumab 2.49; apremilast 0.50 (0.34 to 0.73); guselkumab 0.43 (0.19 to 0.95, from 6 reports); folic acid 4.14; vitamin B12 5.16; colchicine 5.71.
+
+Three patterns
+Nicotine gum replicates the trial signal. A third data source, independent of the trial meta-analyses, shows the same direction. For the term "mouth ulceration", nicotine polacrilex reaches 3.6.
+Apremilast stands out as under-reported. It is used in psoriasis and Behçet's disease, where ulcers are common, so under-reporting is unlikely to be only an artefact of who takes it. It matches the placebo-controlled Behçet's result and the PDE4 genetic signal. Guselkumab, an IL-23 blocker, also falls below 1, but from very few reports.
+Much of the rest is the disease talking. Drugs for bowel disease (infliximab, azathioprine, mesalamine, vedolizumab) and JAK inhibitors lead the raw ranking because Crohn's and colitis patients get mouth ulcers. Sirolimus and everolimus (mTOR inhibitors) are a known cause of mouth ulcers. Folic acid, B12 and colchicine score high because they are used to treat existing sores.
+One open question: ustekinumab, which blocks the IL-12 and IL-23 pathway at the strongest gene region, shows no protective pattern (2.49 for aphthous ulcer, 0.99 for mouth ulceration). That may reflect the Crohn's and psoriasis patients taking it, or it may mean that blocking this pathway is not the answer. The Behçet's data on ustekinumab are observational.[30]
+
+9. Treatment, cure and alternative medicine, on the same evidence standard
+The same yardsticks used above can be applied to alternative medicine.
+Plant and traditional remedies
+This is the largest family: 51 of the 185 trials. 73% reported benefit and the median trial had 58 people. The biggest had 204 (a guava gel against no treatment). A 2022 review of 33 randomised trials with 2,113 patients concluded that plants were effective and safe, rating 30 of 33 as high quality on the Jadad scale.[19] That scale is a short checklist about randomisation, blinding and dropouts. It does not capture trial size, selective reporting or industry ties, and almost all of the trials measured pain and healing of an existing sore. It is a signal to test, not proof.
+Homeopathy
+One randomised placebo-controlled trial in canker sores was found: 100 people in Tehran, individualised remedies at 6C or placebo, two doses 12 hours apart, followed for six days. It reported less pain and smaller ulcers at days 4 and 6.[16] It was single blind, six days is short, and nothing was said about recurrence. I found no second trial. Australia's national health research council reviewed homeopathy across conditions and found no condition with reliable evidence that it beats placebo.[18] I do not count homeopathy as evidence for canker sores. The practical risk is delay in finding a treatable cause.
+The standard to apply
+By the standard in Charts 4 to 6, a treatment earns attention if it (1) is compared with placebo, (2) measures recurrence, (3) has at least 186 people, and (4) reports its results. No plant, no homeopathic remedy and no drug in the 185 trials meets all four.
+
+9A. Plant compounds in every form, and homeopathy as a negative control
+Section 9 asked whether plant and homeopathic remedies meet the same standard as drugs. This section goes one step further: which active compounds sit behind them, whether they point at the same inflammatory switches as the sore itself, and what is known about them taken by mouth or by other routes and not only as a gel. Most of what follows rests on abstracts and review articles, and says so.
+The compounds, what they target, and the mouth evidence
+Compound or productWhat it does in the labEvidence in mouth ulcersOther routes and safety
+Traumeel S (a homeopathic mix of arnica, calendula, chamomile, echinacea, belladonna and others)Reduced release of TNF-alpha and IL-1-beta from human immune cells in a 2004 laboratory study[31]Trials only in chemotherapy and radiation mouth damage in children[17,32], none in canker soresInjectable and oral forms exist. The Cochrane review of homeopathy for cancer-treatment side effects exists[33]; its conclusion was not read here
+Curcumin (turmeric)Blocks NF-kB, COX-2 and TNF in laboratory workCurcumin gels about as good as triamcinolone in several canker-sore trials of about 60 people each. For cancer mouth damage, a 2025 pooled analysis of 6 trials with 159 patients found lower mucositis grades and pain than placebo across capsules, mouthwash and gel[34]Poor absorption when swallowed, rapid breakdown, and fast removal from the body[39]. Reported safe at high doses, up to 12 g a day in early trials, with stomach upset the main complaint[39,40]
+Aloe vera, including acemannanAnti-inflammatory and wound-healing polysaccharides2022 pooled analysis of 9 trials with 847 people: no clear difference in pain or ulcer size, but better overall clinical response (risk ratio 2.25, range 1.25 to 4.06) with very uneven results between trials[35]. My table has a 180-person acemannan trial reporting better than placeboSwallowed aloe is the cautionary case: diarrhoea, low potassium, kidney failure, and whole-leaf extract caused cancer in rats and is rated a possible human carcinogen[37]. One reported case of liver inflammation from oral capsules[38]
+Chamomile (bisabolol, apigenin)Dampens NF-kB and COX-2 in laboratory work6 trials with 492 cancer patients: topical chamomile helped in 4 of 6 for mouth damage[41]. None found in canker soresAllergic reactions are possible in people sensitive to daisy-family plants. This is general knowledge, not checked in this search
+EchinaceaChanges immune messenger release, mixed in directionOne 50-patient trial of tablets in recurrent minor sores, followed six months: fewer lesions with the tablets than with no tablets[36]. No placebo, so it cannot separate the tablet from expectation. It was not in my 185-trial tableTaken by mouth, which makes it the only non-topical, recurrence-measuring plant trial I found
+Calendula and witch hazelCalendula has anti-inflammatory flavonoids and triterpenes. Witch hazel is an astringentCalendula trials only in radiation mouth damage. None in canker soresNot assessed
+Arnica (helenalin)Blocks NF-kB in laboratory workNone foundMy search for arnica safety by mouth returned nothing. General pharmacology says helenalin is toxic if swallowed. Treat as not suitable for mouth ulcers
+
+Caution. Almost all of the mouth evidence above is in cancer-treatment mouth damage, not canker sores. Plants that block TNF and NF-kB match the mechanism, but a gel in the mouth is washed away by saliva within minutes, so the dose reaching the sore may be small. None of this has been shown to beat a steroid.
+Non-topical forms: what the data say
+Swallowed curcumin: little reaches the blood unless it is specially formulated with piperine, a fat carrier or nanoparticles[39]. Mouth benefits in trials mostly come from gels and rinses.
+Swallowed aloe: the evidence for canker sores is topical. By mouth the risks outweigh any benefit shown[37,38].
+Swallowed echinacea: one small, unblinded trial with a six-month follow-up and a reported fall in lesions[36]. This is the kind of trial design the field needs, but not at this size or without a placebo.
+Whole-body immune drugs (colchicine, dapsone, roflumilast, apremilast) are the strongest non-topical route, covered in Sections 6 and 8.
+Local immune dampeners that already exist
+Topical steroids are the established version. A 240-person placebo-controlled dexamethasone ointment trial reported better results[43], and many herbal trials used a steroid gel as their comparator. Topical cyclosporine has older small studies. A 2026 review discusses topical roflumilast for oral mucosal disease[44], but I found no trial in canker sores. A topical PDE4 blocker would use the target from Section 6 without whole-body side effects, and it is untested (hypothesis).
+Homeopathy as a negative control
+The one homeopathy trial in my table (100 people, 6C remedies, single blind) reported better results than placebo[16]. At that dilution almost nothing of the original substance remains, and the Australian national review found no condition where homeopathy beats placebo[18]. If a treatment that should be inert still reports a benefit, then "reported better" is a weak signal in this field. I tested that across the whole table.
+Chart 14. Reported better, by blinding.
+
+What the chart shows. Trials reporting a benefit are about 70 to 78 percent whether they were well blinded or not. Among the 132 placebo-comparison trials, 78 percent of the 51 with weak or unstated blinding and 75 percent of the 81 double-blind trials reported better. Numbers. All 185 trials: weak, single or unstated blinding 71 percent (86 trials); double-blind 70 percent (99 trials). Placebo-comparison trials only: weak blinding 78 percent (51); double-blind 75 percent (81).
+
+Reading. Blinding does not change how often a trial reports a benefit. That fits three explanations, and I cannot tell them apart from this table: sores improve by themselves, small trials favour a positive reading, and positive results are more likely to be published. It supports the view that, for a minor sore, the field has not shown that treatment beats natural healing. It does not show that no treatment works. The 240-person dexamethasone trial and the Behçet's apremilast result are the main exceptions.
+The wash hypothesis. For minor sores that heal in one to two weeks anyway, the honest reading of the evidence is that none of the treatments, plant, homeopathic or drug, has been shown to do better than waiting for pain relief beyond what a placebo gives. The need is in frequent and major sores, which is where the programme in Section 11 points.
+
+9B. The microbiome and pH: what is known, what is not
+Two questions are often asked about canker sores. Is the bacterial community in the mouth different in people who get them, and does the acidity of the mouth matter? This section answers both from the papers. For the microbiome, 11 case-control or cross-sectional studies, 4 reviews or meta-analyses, one genetic causal study, a trial of probiotics and a handful of gut and Helicobacter pylori studies were read; 12 of them in full text and the rest as abstracts, as marked in the Sources. For pH, the honest answer is that I found nothing that measures it directly.
+Short answer. The microbiome is different at the ulcer, in a fairly consistent direction (less Streptococcus, more Prevotella, Veillonella and Proteobacteria). Nobody has shown whether that causes the ulcer or follows it, no single germ has been found, and the study designs cannot tell. For pH I found zero studies that measured mouth acidity against ulcer onset. Everything about pH below is indirect or a hypothesis.
+1. The mouth bacteria at the ulcer
+StudyWho and howMain findingLimit the authors or I note
+Kim 2016[46]18 people with active ulcers and 18 controls (swabs); 8 and 7 (saliva); 16S sequencingLess Streptococcus salivarius, more Acinetobacter johnsonii on the mucosa. A two-species score classified 83% of cases correctly. A. johnsonii was toxic to gum cells in the labThe 83% was measured on the same people the score was built from, with no outside test group. Small sample. Overall diversity did not differ
+Bankvall 2014[47]60 patients (42 with lesions) and 60 controls; cheek swabs from non-ulcer areasFingerprint pattern differed, most when lesions were presentFingerprinting does not name species. Cannot say whether the change comes first
+Hijazi 2015[48]Patients (strict criteria, no other disease) and controls; swabs from ulcer and healthy sitesUlcer sites: less Firmicutes and Streptococcaceae, more Proteobacteria, Porphyromonadaceae and Veillonellaceae. Healthy sites in patients looked like controlsThe change is local to the ulcer, which fits a consequence of the ulcer as well as a cause
+Stehlikova 2019[50]Five mouth sites in patients (ulcer, nearby, unaffected, healed) and controlsActive ulcers were dominated by the yeast Malassezia, which tracked inversely with Streptococcus and Haemophilus. Some change persisted after healingDisagrees with Hijazi on whether healed mucosa returns to normal
+2020 paired study[51]24 patients, ulcer against normal mucosa in the same personMore E. coli and Alloprevotella, less Streptococcus at the ulcerAuthors say they cannot tell whether the change is the reason or the result. The suggestion that E. coli is a cause goes beyond the data
+Young women 2021; lower lip 2022; saliva 2024[53,56,55]24 against 21; 100 against 100; 61 against 105Lower diversity in two (the lower-lip study found a similar number of species); more Prevotella in two, plus Haemophilus and othersSmall, one-time samples. Little information on diet, hygiene, drugs or cycle[61]
+Marchini 2007[64]10 against 10, cloningPrevotella found only in ulcer samples (16% of clones)Early and tiny. It still agrees with the later work
+
+Chart 15. What kind of evidence exists.
+
+What the chart shows. Each row is an idea. Each column is a study design. Black cells give how many studies of that design I found; red zeros mean none found; grey means the design does not apply. The oral microbiome has many cross-sectional studies and four reviews. Only one genetic causal study exists. Nobody has sampled before an ulcer appeared. For oral pH and saliva every cell is zero. Numbers. Oral microbiome: 11 case-control or cross-sectional, 4 reviews, 1 genetic. Helicobacter pylori: 7 case-control studies pooled in 1 meta-analysis, 0 randomised trials. Probiotics: 1 review, 7 randomised trials. Gut: 2 studies, 0 reviews. Oral pH, saliva flow and buffering: 0 in every column.
+
+2. What the reviews and the genetic study add
+Reviews agree on direction, not on detail. A 2021 pooled analysis of 12 studies (442 healthy people, 473 in ulcer phase, 386 between ulcers) found Veillonella and Streptococcus counts tracked with ulcer status[52]. A 2023 analysis of 14 studies concluded that no single pathogen explains the disease[58]. A 2025 analysis of 10 studies (343 patients, 348 controls) found lower richness in saliva (mean difference -41 on the Chao1 index, range -64 to -18)[57]. A 2026 review of six mouth-swab studies found the diversity results heterogeneous (some lower, some higher, some unchanged) but ulcer sites often had less Streptococcus and more Neisseria, Haemophilus, Prevotella and Fusobacterium[59].
+The one causal test is weak. A 2026 Mendelian randomisation study used genetic variants for 43 mouth bacteria (from 610 Danish people) against 4,678 canker sore cases in the FinnGen database. It found the order Clostridiales protective (odds ratio 0.851, range 0.759 to 0.954)[60]. The authors themselves flag a relaxed variant threshold (p below 0.00005), a small microbiome dataset and the risk of weak instruments. I would not lean on it, and it has not been repeated.
+Diet and smoking change the picture. In 579 adults, 337 with recurrent ulcers, the people in the highest tertile of a plant-based diet index had a 43% lower prevalence (odds ratio 0.57, range 0.34 to 0.94), and 16 bacterial genera were linked to ulcers[62]. Smoking patients with ulcers had a distinct, less diverse bacterial community from non-smokers with ulcers[63]. This ties the microbiome to the smoking puzzle in Section 7: smoking changes the mouth bacteria, so the observational result may be about bacteria and confounding, not protection.
+3. Gut, stomach and probiotics
+Gut microbiome. Stool metagenomics in 81 people with refractory ulcers against 44 matched controls found a different gut bacterial community and immune markers; thalidomide shifted the bacteria in a species-specific way[54]. In another study, 49 patients and 49 controls took a breath test for small intestinal bacterial overgrowth (SIBO), and it was more often positive in ulcer patients[69]. The authors state that the breath test has about 42% sensitivity and 70.6% specificity, so the result is soft.
+Helicobacter pylori. A 2014 meta-analysis of 7 case-control studies (339 patients, 271 controls) found infection in 29.5% of ulcer patients against 19.9% of controls, an odds ratio of 1.85 (range 1.24 to 2.74)[65]. The only eradication study I found had 23 patients, no control group described and one year of follow-up, and reported fewer recurrences[66]. A randomised eradication trial in infected patients would settle it and I found none.
+Probiotics. A 2020 review of 7 randomised trials found that probiotics reduced pain (pooled difference -1.72, three trials) but not ulcer severity, and that probiotics added to a steroid or numbing gel did better than the gel alone[67]. A 2021 randomised trial of probiotic lozenges (60 adults and 60 children, 5 days) reported less pain, faster healing and, in children, fewer outbreaks over six months[68]; I read only the abstract and could not tell what the control group received. If the probiotic effect is real it is a treatment of symptoms; none of this proves the microbiome causes the sore.
+4. The weaknesses all these studies share
+Every study is a snapshot. I found none that sampled before an ulcer appeared, so the order of events (bacteria first, or ulcer first) is untested.
+Tiny groups, many species. Most studies have under 100 people and test dozens to hundreds of bacteria, which makes chance findings likely unless corrected for.
+Methods differ. Fingerprinting, 16S sequencing of different regions, culture, and swabs against saliva do not give the same answer, so comparing studies is loose.
+Confounders are rarely recorded. The authors of the 2026 multi-omics study say they did not record diet, smoking, hygiene or menstrual phase[61]. A computational study pointing to bacterial triggers (HMGB1, TLR2, TLR4) used databases only and no lab check[72].
+5. pH: what I could and could not find
+I searched for studies that measured saliva or mucosal pH, buffering or flow in people with canker sores and compared them with controls, or tracked pH against ulcer onset. The search returned nothing of that kind. Across the 12 microbiome papers I read in full, pH appears only as the acidity of a lab chemical, never as a patient measurement. That is a search result, not proof of absence. What does exist is indirect:
+Sodium lauryl sulfate toothpaste. A 2012 crossover trial of 90 people found that an SLS-free toothpaste shortened ulcers and lowered pain but did not change the number of ulcers or episodes[71]. A 2019 review of four crossover trials (124 people) concluded SLS-free paste reduced all four measures, with the caution that more trials are needed[42]. SLS is a detergent, not an acid, so this speaks to irritation, not to pH.
+Saliva in coeliac disease. Children with coeliac disease have more canker sores. One study measured very low saliva flow and more acid-forming bacteria (S. mutans) in them[70]; another recorded saliva pH, flow and buffering but its results were cut off in the abstract I could read[73]. This is a hint that saliva chemistry changes with a disease that raises ulcer risk, not a finding in canker sores.
+Bicarbonate. I found a 2002 note on baking soda and a 2016 mixed rinse that contains sodium bicarbonate, and neither had a readable abstract. I could not evaluate them. I will not recommend a home remedy on that basis.
+Caution. Nothing here supports changing your mouth pH or avoiding acidic food to prevent canker sores. Acidic food can sting an existing ulcer; that is common experience, not a studied cause.
+6. Hypotheses, and the test that would break each one
+HypothesisWhy it is plausibleA test that could disprove it
+A. A dip in protective Streptococcus (such as S. salivarius) lets other species grow and irritate the liningThe most repeated finding: Streptococcus falls at ulcers in several studies, and S. salivarius specifically in one[46,48,51]Swab high-frequency patients every week for months. If the bacteria change only after the ulcer appears, A is wrong
+B. Bacterial signals trigger the immune pathway seen in the genetics (TLR2/TLR4 and IL-12/interferon)Links Section 6 genetics with a computational finding[72]; PDE4 and IL-12 are innate-immune switchesCompare ulcer tissue immune markers with and without a microbiome shift in the same patient
+C. A local acid or buffering shift (for example low flow) changes which species dominateVeillonella feeds on lactic acid made by Streptococcus, so the reported pair of shifts fits an ecology change. This is general oral microbiology, not from these papers; pH was not measured in any of themMeasure pH and flow at the future ulcer site over weeks in recurrent patients against controls. No difference refutes C
+D. Gut-mouth axis: bowel bacteria or SIBO drive ulcers through the immune systemShared genes with bowel disease (Section 6); gut dysbiosis in 81 patients[54]Treat SIBO in test-positive patients against placebo and count ulcers. No change refutes D
+E. Stomach H. pylori raises ulcer risk in some patientsPooled odds ratio 1.85[65]Randomised eradication against placebo in infected patients, with recurrence as the endpoint
+
+What would be a new design. A prospective recurrence cohort that takes mouth swabs, saliva pH, flow and buffering, and stool samples every week for six months in people who get at least four ulcers a year, and again within 24 hours of every new ulcer, plus a breath test for bacterial overgrowth. It is the missing design in Chart 15. It would also let the microbiome result be used as a stratifier for the PDE4 trial in Section 11. This is a proposal, not a recommendation to anyone.
+
+10. A working model that fits the data
+The pieces so far fit one picture. It is a hypothesis built from this report's data, not an established mechanism.
+
+Chart 13. The working model.
+
+What the chart shows. Many small genetic effects tilt the mouth lining towards over-reacting. Triggers such as injury, deficiency, gluten, quitting smoking or certain drugs set it off. The reaction runs through a few immune signals that already have drugs: IL-12 and interferon-gamma, the IL-10 family, PDE4 and the cAMP pathway, and TNF and innate sensing. Treatments could act at four points: remove the trigger, calm one signal, protect the lining, or sort people first. Numbers. A person with a tilt but no trigger has no sores. A trigger without a tilt gives one-off sores. Both together gives recurrence.
+
+What the model predicts, and how to test it
+People with deficiencies, coeliac disease or H. pylori should improve when the trigger is fixed. Test: trial B and a stratified platform.
+People with high genetic load at IL12A or PDE4D should respond to drugs acting on that signal. Test: genotype participants in the roflumilast trial.
+Quitting smoking should be a reliable trigger. Test: the quitter model in Section 11.
+If the model is wrong, no genetic subgroup will respond better than another.
+
+11. The programme: what to do, in order
+StepQuestionDesignSize and time
+0Is this analysis right?An oral medicine specialist and a trial statistician review this report and the sample sizesWeeks
+1Does the PDE4D signal hold up?A computer-only study of whether lower PDE4D activity lowers ulcer risk (drug-target Mendelian randomisation), using public dataNo patients, weeks to months
+2Does roflumilast prevent new sores?Double-blind placebo trial, 6 months on drug, 3 months off, ulcer-free days and new sores by phone photo diary; genotype PDE4D and IL12A variants and test whether they predict responseAbout 165 to 220 people, 2 years
+3Do B12 and SLS-free toothpaste help?Four-group trial, 12 months, identical tubes and tabletsAbout 250 people, 18 months
+4Can quitting smokers be a fast test group?Placebo-controlled prevention trial in a quit-smoking programme, 4 weeks, ulcers countedAbout 200 people, 1 year; a filter for ideas, not proof
+5Do different causes need different treatments?Work-up (B12, folate, iron, coeliac, H. pylori), then randomise within each group with a shared placeboLarger programme
+6Is any benefit lasting?Randomly stop treatment in responders and compareBuilt into steps 2 and 5
+HoldNicotine, ustekinumab, IL-17 blockersNot before the above; nicotine is addictive
+
+The sizes assume about 30% ulcer-free in the placebo group and need a statistician. The quit-smoking trial assumes 40% get ulcers and a halving to 20%, about 80 per group.[4]
+The new element is the genotype sub-study in step 2. If response to roflumilast tracks the genetic signal, canker sores would have their first predictive marker and the first sign that sorting people by cause works. If it does not, the model in Section 10 is wrong and the field learns that cheaply.
+
+12. Questioning the status quo
+
+Assumption 1: Canker sores are one disease.
+The Cochrane reviewers saw that individual drugs seem to work for individual patients.[1] The genetics shows at least three signalling families and shared variants with bowel and joint disease. Treat it as a family of conditions and test by subgroup.
+
+Assumption 2: The goal is a shorter sore.
+Of 185 trials, 133 measured pain or healing and 52 recurrence; the large ones are all pain and healing. Patients suffer from the returning. Measure ulcer-free days.
+
+Assumption 3: Improvement after treatment proves the treatment works.
+Sores come and go and people start treatment at the worst moment. 77% of placebo-compared trials are positive, yet the Cochrane review found insufficient evidence. Only large placebo trials can settle it.
+
+Assumption 4: Treatment and cure are the same question.
+Trials stop measuring while people are still treated. A randomised stop is needed.
+
+Assumption 5: Smoking is simply bad, so ignore the signal.
+Four kinds of evidence disagree (Section 7). That disagreement is a clue about the lining, not a case for nicotine.
+
+Assumption 6: Alternative medicine is not worth looking at.
+Plants are the largest family of trials and deserve one proper trial. Homeopathy has one short trial and no reliable evidence in the national review.
+
+Assumption 7: More small trials will eventually settle it.
+They have not in fifty years. 64% of trials had 60 or fewer people. Fewer, larger, pre-registered trials with a shared placebo group are the fix.
+
+13. Limits, methods and data
+
+Limits
+
+AI-compiled. Not reviewed by a clinician or a statistician. Most clinical sources were read as abstracts only.
+The 185 trials are those that were found and read, not a guaranteed complete list. "Better" means the authors reported a benefit. Outcome, comparison and size were classified by reading titles and abstracts; some classifications may be wrong.
+The 186-person figure applies to a yes-or-no outcome with a rise from 30% to 50%. Other outcomes need different sizes.
+Gene names are the nearest gene to each variant, not proven causes. The overlap count used exact variant matches only.
+The drug safety analysis is crude. It shows reporting patterns, not causes or benefits. Indication, disease severity and reporting habits distort it.
+"I found no paper" means my searches of PubMed and Europe PMC returned none. They were not exhaustive.
+A general safety note: a mouth ulcer that has not started to heal after about three weeks, or sores that come with fevers, weight loss, bleeding or stomach problems, should be examined by a doctor or dentist.
+Nothing here has been sent to any journal, funder or reviewer.
+
+Methods in brief
+
+Trials: each classified for treatment family, comparison, blinding, size, result and outcome. Differences between groups tested with Fisher's exact test. Sample sizes by the standard two-proportion formula.
+Registry: ClinicalTrials.gov, 79 trials.
+Attention: topic words in the titles of 6,332 papers, per 1,000 papers, before 2010 against 2020 onward.
+Genetics: GWAS Catalog study GCST007839 (94 variants); nearest genes as mapped by the catalogue; drugs from Open Targets; other diseases from exact matches in the GWAS Catalog.
+Safety reports: openFDA adverse event database (21,054,159 reports); reporting odds ratio with a 95% range.
+
+Files
+The classified trial table, the paper list, the gene and drug tables and all charts are kept in the project folder.
+
+Sources
+Brocklehurst P, et al. Systemic interventions for recurrent aphthous stomatitis (mouth ulcers). Cochrane Database Syst Rev. 2012. https://doi.org/10.1002/14651858.CD005411.pub2
+Smokeless tobacco use prevents aphthous stomatitis. Oral Surg Oral Med Oral Pathol. 1992. https://pubmed.ncbi.nlm.nih.gov/1408021/
+Recurrent aphthous ulcers among tobacco users, a hospital based study. J Clin Diagn Res. 2014. https://pubmed.ncbi.nlm.nih.gov/25584320/
+The relationship between smoking cessation and mouth ulcers. Nicotine Tob Res. 2004. https://pubmed.ncbi.nlm.nih.gov/15370162/
+The relationship between smoking and recurrent aphthous stomatitis: a Mendelian randomization study. Tob Induc Dis. 2025. https://pubmed.ncbi.nlm.nih.gov/39822243/
+Nicotine replacement therapy and oral health: a network meta-analysis of adverse effects in randomized trials. Evid Based Dent. 2025. https://pubmed.ncbi.nlm.nih.gov/39300203/
+Oral health effects of non-combustible nicotine products: a systematic review and network meta-analysis. J Dent. 2025. https://pubmed.ncbi.nlm.nih.gov/40518041/
+Apremilast for oral ulcers in Behçet's syndrome. N Engl J Med. 2019. https://doi.org/10.1056/NEJMoa1816594
+The therapeutic effect of cigarette smoking on oral/genital aphthosis and other manifestations of Behçet's disease (title read only). Clin Exp Rheumatol. 2001. https://pubmed.ncbi.nlm.nih.gov/11760408/
+Nicotine-patch therapy on mucocutaneous lesions of Behçet's disease: a case series. Rheumatology. 2010. https://pubmed.ncbi.nlm.nih.gov/20015973/
+Relative risk of oral manifestations with celiac disease: a systematic review and meta-analysis. BMC Gastroenterol. 2026. https://doi.org/10.1186/s12876-026-04860-z
+Impact of haematologic deficiencies on recurrent aphthous ulceration: a meta-analysis. Br Dent J. 2015. https://pubmed.ncbi.nlm.nih.gov/25720915/
+The relationship between Helicobacter pylori infection and recurrent aphthous stomatitis: a systematic review and meta-analysis. Clin Oral Investig. 2023. https://pubmed.ncbi.nlm.nih.gov/37798535/
+Consensus treatment plans for periodic fever, aphthous stomatitis, pharyngitis and adenitis syndrome (PFAPA). Pediatr Rheumatol Online J. 2020. https://pubmed.ncbi.nlm.nih.gov/32293478/
+Transdermal nicotine for induction of remission in ulcerative colitis. Cochrane Database Syst Rev. 2004. https://pubmed.ncbi.nlm.nih.gov/15495126/
+Mousavi F, et al. Homeopathic treatment of minor aphthous ulcer: a randomized, placebo-controlled clinical trial. Homeopathy. 2009. https://doi.org/10.1016/j.homp.2009.05.006
+Oberbaum M, et al. TRAUMEEL S in chemotherapy-induced stomatitis in children undergoing stem cell transplantation. Cancer. 2001. https://pubmed.ncbi.nlm.nih.gov/11505416/
+Australian NHMRC homeopathy review, as reported by The Conversation. https://theconversation.com/no-evidence-homeopathy-is-effective-nhmrc-review-25368
+Shavakhi M, et al. The efficacy of herbal medicine in the treatment of recurrent aphthous stomatitis: a systematic review of randomized clinical trials. Phytother Res. 2022. https://doi.org/10.1002/ptr.7332
+Dudding T, et al. Genome-wide analysis for mouth ulcers identifies associations at immune regulatory loci. Nat Commun. 2019. GWAS Catalog study GCST007839. https://doi.org/10.1038/s41467-019-08923-6
+Open Targets Platform (drug and clinical candidate data by gene). https://platform.opentargets.org
+GWAS Catalog, EMBL-EBI (cross-disease lookups by variant). https://www.ebi.ac.uk/gwas/
+Nelson MR, et al. The support of human genetic evidence for approved drug indications. Nat Genet. 2015. https://pubmed.ncbi.nlm.nih.gov/26121088/
+Minikel EV, et al. Refining the impact of genetic evidence on clinical success. Nature. 2024 (2.6 times greater success with genetic support). https://doi.org/10.1038/s41586-024-07316-0
+US FDA openFDA drug adverse event database (21,054,159 reports; read December 2026). https://open.fda.gov/apis/drug/event/
+ClinicalTrials.gov, searches on recurrent aphthous stomatitis. https://clinicaltrials.gov
+Roflumilast in canker sores and Behçet's: Korean series. Chung KB, et al. J Dermatol 2025. https://doi.org/10.1111/1346-8138.17972
+Roflumilast, Spanish canker sore series. Int J Dermatol 2025. https://doi.org/10.1111/ijd.17478
+Roflumilast, Spanish follow-up to 52 weeks. Actas Dermosifiliogr 2025. https://doi.org/10.1016/j.ad.2025.104561
+Mirouse A, et al. Long-term outcome of ustekinumab therapy for Behçet's disease. Arthritis Rheumatol 2019 (observational). https://doi.org/10.1002/art.40912
+Porozov S, et al. Inhibition of IL-1beta and TNF-alpha secretion from human immunocytes by the homeopathic medication Traumeel S. Clin Dev Immunol 2004. https://pubmed.ncbi.nlm.nih.gov/15330450/
+Traumeel S in preventing and treating mucositis in young patients undergoing stem cell transplant: Children's Oncology Group report. Bone Marrow Transplant 2012. https://pubmed.ncbi.nlm.nih.gov/22504933/
+Homeopathic medicines for adverse effects of cancer treatments. Cochrane Database Syst Rev 2009 (conclusions not read in full). https://pubmed.ncbi.nlm.nih.gov/19370613/
+Efficacy of different pharmaceutical forms of Curcuma longa or curcumin in reducing oral mucositis: systematic review and meta-analysis. Front Pharmacol 2025. https://pubmed.ncbi.nlm.nih.gov/40242451/
+Effects of aloe vera in the treatment of oral ulcers: systematic review and meta-analysis of randomised trials. Oral Health Prev Dent 2022. https://pubmed.ncbi.nlm.nih.gov/36504087/
+Effect of herbal Echinacea on recurrent minor oral aphthous ulcer. Open Dent J 2018 (abstract only). https://pubmed.ncbi.nlm.nih.gov/30258501/
+Aloe vera: a review of toxicity and adverse clinical effects. J Environ Sci Health C 2016. https://pubmed.ncbi.nlm.nih.gov/26986231/
+Oral aloe vera-induced hepatitis (case report). Ann Pharmacother 2007. https://pubmed.ncbi.nlm.nih.gov/17726067/
+Anand P, et al. Bioavailability of curcumin: problems and promises. Mol Pharm 2007. https://pubmed.ncbi.nlm.nih.gov/17999464/
+Turmeric and curcumin as nontoxic and safe substances: review. Phytother Res 2018. https://pubmed.ncbi.nlm.nih.gov/29480523/
+Action of Matricaria recutita (chamomile) in radiochemotherapy oral mucositis: systematic review. Phytother Res 2022. https://pubmed.ncbi.nlm.nih.gov/35129844/
+Effect of sodium lauryl sulfate on recurrent aphthous stomatitis: systematic review. J Oral Pathol Med 2019. https://pubmed.ncbi.nlm.nih.gov/30839136/
+Efficacy and safety of dexamethasone ointment on recurrent aphthous ulceration. Am J Med 2012. https://pubmed.ncbi.nlm.nih.gov/22340928/
+The dual potential of topical roflumilast: psoriasis therapy and oral mucosal disease (review, abstract only). Immunopharmacol Immunotoxicol 2026. https://pubmed.ncbi.nlm.nih.gov/41766373/
+A systemic myeloid-driven Th1 hyper-response characterizes inflammatory oral ulceration. Mol Immunol 2026 (title only, not yet read). https://pubmed.ncbi.nlm.nih.gov/42501510/
+Mucosal and salivary microbiota associated with recurrent aphthous stomatitis. BMC Microbiol 2016 (full text read). https://pubmed.ncbi.nlm.nih.gov/27036492/
+The oral microbiota of patients with recurrent aphthous stomatitis. 2014 (abstract). https://pubmed.ncbi.nlm.nih.gov/25626771/
+Mucosal microbiome in patients with recurrent aphthous stomatitis. 2015 (abstract). https://pubmed.ncbi.nlm.nih.gov/25540188/
+The oral mucosal and salivary microbial community of Behcet's syndrome and recurrent aphthous stomatitis. 2015 (abstract). https://pubmed.ncbi.nlm.nih.gov/26037240/
+Oral microbiota composition and antimicrobial antibody response in patients with recurrent aphthous stomatitis. 2019 (full text read). https://pubmed.ncbi.nlm.nih.gov/31805744/
+Comparison of microbiomes in ulcerative and normal mucosa of recurrent aphthous stomatitis-affected patients. 2020 (full text read). https://pubmed.ncbi.nlm.nih.gov/32349736/
+Quantitative changes of Veillonella, Streptococcus, and Neisseria in the oral cavity of patients with recurrent aphthous stomatitis: systematic review and meta-analysis. 2021 (abstract). https://pubmed.ncbi.nlm.nih.gov/34167010/
+Altered oral microbiota composition associated with recurrent aphthous stomatitis in young females. 2021 (full text read). https://pubmed.ncbi.nlm.nih.gov/33725829/
+A metagenome-wide association study of the gut microbiota in recurrent aphthous ulcer and regulation by thalidomide. 2022 (full text read). https://pubmed.ncbi.nlm.nih.gov/36341405/
+Salivary microbiota and metabolic phenotype of patients with recurrent aphthous ulcers. 2024 (abstract). https://pubmed.ncbi.nlm.nih.gov/38169073/
+Detection and analysis of the oral flora in patients with recurrent aphthous stomatitis. 2022 (full text read). https://pubmed.ncbi.nlm.nih.gov/36276851/
+Association between recurrent aphthous ulcers and oral biodiversity: systematic review and meta-analysis. 2025 (abstract). https://pubmed.ncbi.nlm.nih.gov/39967569/
+Oral microbiota in active and passive states of recurrent aphthous stomatitis: an analysis of case-control studies. 2023 (abstract). https://pubmed.ncbi.nlm.nih.gov/37379635/
+Oral mucosal microbiome alterations in recurrent aphthous stomatitis: a systematic review of 16S rRNA gene sequencing studies. 2026 (abstract). https://pubmed.ncbi.nlm.nih.gov/42132952/
+Causal effects of oral microbiome, circulating metabolites and inflammatory proteins on recurrent aphthous stomatitis: Mendelian randomization. 2026 (full text read). https://pubmed.ncbi.nlm.nih.gov/42644531/
+Multi-omics integration reveals oral microbiota-metabolite-immune interactions in recurrent aphthous ulceration. 2026 (full text read). https://pubmed.ncbi.nlm.nih.gov/43032261/
+Oral microbiota linking associations of dietary factors with recurrent oral ulcer. 2024 (full text read). https://pubmed.ncbi.nlm.nih.gov/38794756/
+Influence of cigarette smoking on oral microbiota in patients with recurrent aphthous stomatitis. 2022 (abstract). https://pubmed.ncbi.nlm.nih.gov/34824153/
+Bacterial diversity in aphthous ulcers. 2007 (abstract). https://pubmed.ncbi.nlm.nih.gov/17600533/
+Association between recurrent aphthous stomatitis and Helicobacter pylori infection: a meta-analysis. 2014 (abstract). https://pubmed.ncbi.nlm.nih.gov/24682540/
+The effect of gastric Helicobacter pylori eradication on recurrent aphthous stomatitis. 2008 (abstract). https://pubmed.ncbi.nlm.nih.gov/18477159/
+The efficacy of probiotics in management of recurrent aphthous stomatitis: a systematic review and meta-analysis. 2020 (full text read). https://pubmed.ncbi.nlm.nih.gov/33273680/
+Evaluation of the effect of probiotic lozenges in the treatment of recurrent aphthous stomatitis: a randomized, controlled clinical trial. 2021 (abstract). https://pubmed.ncbi.nlm.nih.gov/32820431/
+Anxiety and small intestinal bacterial overgrowth: associations with recurrent aphthous ulcers. 2025 (full text read). https://pubmed.ncbi.nlm.nih.gov/40336035/
+Assessment of oral manifestations in pediatric patients with celiac disease in relation to Marsh types. 2023 (abstract). https://pubmed.ncbi.nlm.nih.gov/36565215/
+Effect of sodium lauryl sulfate on recurrent aphthous stomatitis: a randomized controlled clinical trial. 2012 (abstract). https://pubmed.ncbi.nlm.nih.gov/22435470/
+Aphthous stomatitis: computational biology suggests external biotic stimulus and immunogenic cell death involved. 2024 (full text read). https://pubmed.ncbi.nlm.nih.gov/39343890/
+Clinical evaluation of specific oral and salivary findings of coeliac disease in eastern Turkish paediatric patients. 2016 (abstract, results cut off). https://pubmed.ncbi.nlm.nih.gov/26949240/
+
+Appendix A. Treatment families in the 185 trials
+FamilyTrialsReported benefitMedian sizeLargest
+Plant and traditional remedies5173%58204
+Tablets and injections that act on the whole body2759%48125
+Other2560%40129
+Laser and light1688%26138
+Antibiotics, antiseptics, anti-inflammatory gels1479%46258
+Coatings, patches and hyaluronic acid1164%60200
+Vitamins, minerals, diet1070%46160
+Amlexanox and similar topicals1090%1561335
+Toothpastes and cleaning rinses1080%36227
+Cautery475%82125
+Steroid creams, pastes and rinses450%57240
+Probiotics333%60120
+
+Appendix B. Mouth-ulcer genes with drugs or candidates
+Nearest gene to each of the 94 variants (study GCST007839) with drugs or clinical candidates in Open Targets. p is the best value for that gene.
+GeneBest pLargest ORDrugsExamples
+IL12A<1e-3001.393BRIAKINUMAB, EBDAROKIMAB, USTEKINUMAB
+IL106e-2361.181SCH-708980
+PPP5C7e-731.081LB-100
+IFNGR12e-621.081INTERFERON GAMMA-1B
+LTA7e-471.062BAMINERCEPT, PATECLIZUMAB
+IL203e-451.131FLETIKUMAB
+NOD23e-401.151MIFAMURTIDE
+PDE4D9e-371.0629AMINOPHYLLINE, AMLEXANOX, APREMILAST, CILOMILAST, CRISABOROLE, DIFAMILAST, DIPYRIDAMOLE, DOVRAMILAST
+IL12B1e-281.058BRAZIKUMAB, BRIAKINUMAB, EBDAROKIMAB, GUSELKUMAB, MIRIKIZUMAB, RISANKIZUMAB, TILDRAKIZUMAB, USTEKINUMAB
+MAPKAPK21e-191.181AT-13148
+HCAR23e-181.041SCH-900271
+MCL12e-161.042OBATOCLAX, OBATOCLAX MESYLATE
+NFKB16e-111.031EDASALONEXENT
+PSMB98e-101.047BORTEZOMIB, BORTEZOMIB D-MANNITOL, CARFILZOMIB, IXAZOMIB, IXAZOMIB CITRATE, MARIZOMIB, OPROZOMIB
+
+Appendix C. Selected drug safety report signals
+"Aphthous ulcer" term. Reports with the term, all reports for the drug, and the reporting odds ratio with a 95% range.
+DrugReports with termAll reportsReporting odds ratio
+Sirolimus4013,7167.96 (5.83 to 10.87)
+Colchicine5626,8115.71 (4.39 to 7.43)
+Cyanocobalamin6333,4025.16 (4.02 to 6.61)
+Dapsone1810,8634.51 (2.84 to 7.16)
+Folic Acid369250,9834.14 (3.73 to 4.60)
+Upadacitinib9685,2843.08 (2.52 to 3.77)
+Ixekizumab3937,2852.85 (2.08 to 3.90)
+Celecoxib133132,4122.76 (2.32 to 3.27)
+Hydroxychloroquine7675,3692.75 (2.20 to 3.45)
+Ustekinumab94103,1632.49 (2.03 to 3.05)
+Nicotine Polacrilex2738,3791.91 (1.31 to 2.79)
+Nicotine2540,6261.67 (1.13 to 2.48)
+Tofacitinib108184,0231.60 (1.32 to 1.93)
+Thalidomide1736,6921.26 (0.78 to 2.02)
+Pentoxifylline25,8640.92 (0.23 to 3.70)
+Roflumilast27,2590.75 (0.19 to 2.99)
+Etanercept152597,1690.68 (0.58 to 0.80)
+Apremilast27146,4350.50 (0.34 to 0.73)
+Guselkumab638,2240.43 (0.19 to 0.95)
+
+openFDA data are unvalidated and are not evidence of cause. Drugs given to treat sores (folic acid, B12, colchicine, dapsone) score high for that reason.
+
+BlackHat & Co. · Chris Jeffries · December 2026. Own research. Not a client matter. Compiled with AI assistance from public data. Not medical advice.

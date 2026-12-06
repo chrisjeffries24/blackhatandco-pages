@@ -1,0 +1,37 @@
+/* Case-file page: static, no scripts. Builds on style.css variables and type. */
+body{overflow-x:hidden}
+.cs-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--nav-h);padding-inline:var(--pad);background:var(--ink);border-bottom:1px solid var(--line-dark);color:var(--paper)}
+.cs-nav__links{display:flex;gap:clamp(16px,2.6vw,36px);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.cs-nav__links a{padding:6px 0;border-bottom:1px solid transparent}
+.cs-nav__links a:hover{border-bottom-color:var(--red)}
+
+.cs-hero{padding:clamp(56px,9vw,140px) 0 clamp(40px,6vw,88px);background:var(--ink)}
+.cs-hero .h1{font-size:clamp(2.4rem,7.2vw,7rem)}
+.cs-hero .lede{max-width:58ch}
+
+.cs-body{background:var(--paper);color:var(--ink);padding:clamp(40px,6vw,96px) 0}
+.cs-body .dossier{margin-top:0}
+.cs-body h2{font-size:clamp(1.5rem,2.8vw,2.4rem);line-height:1.05;letter-spacing:-.025em;text-transform:uppercase;font-weight:700;margin-top:clamp(36px,5vw,64px)}
+.cs-body h2:first-child{margin-top:0}
+.cs-body p{max-width:64ch;margin-top:14px;font-size:clamp(1rem,1.3vw,1.15rem)}
+.cs-body .findings{margin-top:20px}
+.cs-body .findings li{grid-template-columns:70px 1fr}
+.cs-list{margin-top:18px;border-top:1px solid var(--ink)}
+.cs-list li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line-light);font-size:clamp(1rem,1.3vw,1.15rem);max-width:70ch}
+.cs-list li::before{content:"+";font-family:var(--mono);color:var(--red)}
+.cs-note{margin-top:28px;padding:18px 20px;border:1px solid var(--ink);border-left:6px solid var(--red);background:#fff;max-width:70ch}
+.cs-note p{margin-top:0}
+.cs-body .dossier__out{margin-top:36px}
+.cs-body .dossier__out p{margin-top:0;max-width:none}
+.cs-cta{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:14px}
+.cs-cta .btn--ghost{color:var(--ink)}
+.cs-cta .btn--ghost:hover{color:var(--paper)}
+.cs-cta .btn--ghost::before{background:var(--ink)}
+.cs-cta .btn--red::before{background:var(--ink)}
+.cs-cta .btn--red:hover{color:#fff}
+.stamp--own{position:static;display:inline-block;transform:rotate(-2deg);margin-bottom:18px;background:transparent}
+.cs-foot{background:var(--ink)}
+@media (max-width:640px){
+  .cs-nav__links{display:none}
+  .dossier__out{grid-template-columns:1fr}
+}

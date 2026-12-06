@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case file 0502: Canker sores, the evidence map — Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We mapped 6,332 papers, 185 trials, 94 gene regions and 21 million drug safety reports on canker sores, built a sourced 34-page report with 15 charts, and published what we got wrong along the way.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-canker-sores.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case file 0502: Canker sores, the evidence map — Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We mapped 6,332 papers, 185 trials, 94 gene regions and 21 million drug safety reports on canker sores, built a sourced 34-page report with 15 charts, and published what we got wrong along the way.">
+<meta property="og:url" content="https://blackhatandco.com/case-canker-sores.html">
+<meta property="og:image" content="https://blackhatandco.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Case file 0502: Canker sores, the evidence map — Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We mapped 6,332 papers, 185 trials, 94 gene regions and 21 million drug safety reports on canker sores, built a sourced 34-page report with 15 charts, and published what we got wrong along the way.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/case-canker-sores.html">Case file</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0502 — Research &amp; disclosure integrity</p>
+      <h1 id="csTitle" class="h1">Canker sores.<br>The evidence,<br><span class="red">checked twice.</span></h1>
+      <p class="lede">We sorted the published research on a common, painful condition with no proven way to stop it coming back. Then we checked our own report against its sources, and published what we got wrong.</p>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated evidence review</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Fourth edition, expanded and rechecked</dd></div>
+          <div><dt>REVIEW</dt><dd>Not yet checked by a clinician</dd></div>
+        </dl>
+        <p class="dossier__brief">Recurrent canker sores are common and nothing is proven to prevent them. The question: where does the evidence stop, and what is the cheapest next test that would move it?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Sorted 185 published treatment trials by size, design, blinding and what they measured, and compared them against 79 registered trials.</li>
+          <li>Pulled the largest genetic study of mouth ulcers (94 gene regions) and asked which approved or experimental drugs already act on those genes.</li>
+          <li>Counted 21 million US drug safety reports for ulcer signals, and mapped 6,332 papers to see where research attention went.</li>
+          <li>Scanned the free full text of 43 trials for design and reporting details; the rest were read as abstracts only, and the report says which.</li>
+          <li>Searched the literature on the mouth microbiome, gut bacteria, H. pylori, probiotics and mouth pH, and read 12 of those papers in full text.</li>
+          <li>Wrote a plain-language report with 15 charts. Every chart has a written description and its numbers, so nothing depends on seeing the picture.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>Trials are too small. The typical one had about 50 people. Detecting a rise in ulcer-free people from 30% to 50% needs about 186, and only 9 of the 168 trials that stated a size reached it. None of the large ones measured how often sores come back.</p></li>
+          <li><span class="mono f__no">F-02</span><p>Funding is thin. In ten years the United States federal database lists one project with canker sores in its title. That search covers one funder and titles only.</p></li>
+          <li><span class="mono f__no">F-03</span><p>The main lead is an existing drug family that blocks PDE4 (roflumilast, apremilast). It has only been tried without a placebo group in canker sores. A genetic signal at the PDE4D gene region adds weak support. We found no paper linking that region to canker sore treatment; that is a search result, not proof.</p></li>
+          <li><span class="mono f__no">F-04</span><p>The strongest genetic signals sit in immune messenger pathways (IL-12, interferon-gamma, IL-10) shared with bowel disease and Behçet's disease. That points to an immune cause, not a germ or a simple deficiency.</p></li>
+          <li><span class="mono f__no">F-05</span><p>The smoking puzzle: tobacco users get fewer sores in observational studies, but a genetic analysis shows no protection and nicotine gum is linked to more ulcers in three separate data sources. Not a reason to use nicotine.</p></li>
+          <li><span class="mono f__no">F-06</span><p>Trials report a benefit about 70 to 78 percent of the time whether or not they were well blinded, and a homeopathy trial also reported one. For minor sores that heal in one to two weeks anyway, the field has not shown that treatment beats waiting.</p></li>
+          <li><span class="mono f__no">F-07</span><p>Plant compounds such as curcumin and chamomile act on the same inflammatory switches as the sore, but nearly all the evidence is in cancer treatment mouth damage, not canker sores. Swallowed aloe has real safety concerns.</p></li>
+          <li><span class="mono f__no">F-08</span><p>The mouth bacteria differ at the ulcer in a fairly consistent direction (less Streptococcus, more Prevotella, Veillonella and Proteobacteria), but no study sampled people before the sore appeared, so cause is unknown and no single germ has been found. We found no study that measured mouth pH against ulcer onset. Nothing here supports changing mouth pH.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>We did not find a cure and we do not claim one.</strong> The report asks whether a placebo-controlled trial of the PDE4 drug family, with genetic testing, is worth running. It was compiled with AI assistance from public data and has not been reviewed by a clinician or a statistician. It is not medical advice.</p></div>
+
+        <h2>What our second pass caught</h2>
+        <p>Before anyone relied on the report, we rechecked it against its sources. It was wrong in places:</p>
+        <ul class="cs-list">
+          <li>It called for a standard set of trial outcomes to be created. A draft set had already been presented in 2016, and a source we cited said so.</li>
+          <li>It called an observational comparison a trial.</li>
+          <li>It used a trial as an example of missing results without saying that it was stopped by war.</li>
+          <li>The first version left out important limits of the key drug studies. In the largest, most patients had a related disease rather than canker sores alone, and two reports described the same patients.</li>
+          <li>In the latest edition we caught a chart whose written numbers did not match the chart itself, and fixed it.</li>
+        </ul>
+        <p>Each one is fixed, and the report carries a plain list of what changed.</p>
+
+        <h2>Watch the film</h2>
+        <p>A 3 minute 25 second film of the findings, written for readers who know the field. It opens with the BlackHat &amp; Co. logo reveal. Narrated, with on-screen captions. Voice by Kokoro, an open text-to-speech model. Backgrounds are Unsplash License photos and AI-generated images.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: Canker sores, what does the evidence actually say?">
+          <source src="/downloads/BlackHat-Canker-Sores-Video.mp4" type="video/mp4">
+          <a href="/downloads/BlackHat-Canker-Sores-Video.mp4">Download the film (MP4, 24 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The full report is public. The PDF has the charts. The text file is the same report as plain text for screen readers and phones.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/BlackHat-Canker-Sore-Evidence-Map.pdf"><span>Download the PDF (34 pages, 1.8 MB)</span></a> <a class="btn btn--ghost" href="/downloads/BlackHat-Canker-Sore-Evidence-Map.txt"><span>Download plain text</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A fully sourced 34-page evidence map with 15 charts; a proposed trial programme with its weaknesses stated; and a public list of our own errors. Open questions on the record. No claim of a cure.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>This is the method we apply to any study, report or claim a decision rests on: read the method, check the sources, label what is unconfirmed, then recheck our own work before it leaves the building.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/#case"><span>See the other case file</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not medical advice. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>

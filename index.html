@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackhat &amp; Co. — Cyber Security &amp; Private Intelligence</title>
+<meta name="description" content="Blackhat &amp; Co. is a cyber security and private intelligence firm. Red team, threat intelligence, OSINT investigations, competitive intelligence from public sources, counter-surveillance and defense-sector support.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blackhat &amp; Co. — Cyber Security &amp; Private Intelligence">
+<meta property="og:description" content="Blackhat &amp; Co. is a cyber security and private intelligence firm. Red team, threat intelligence, OSINT investigations, competitive intelligence from public sources, counter-surveillance and defense-sector support.">
+<meta property="og:url" content="https://blackhatandco.com/">
+<meta property="og:image" content="https://blackhatandco.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blackhat &amp; Co. — Cyber Security &amp; Private Intelligence">
+<meta name="twitter:description" content="Blackhat &amp; Co. is a cyber security and private intelligence firm. Red team, threat intelligence, OSINT investigations, competitive intelligence from public sources, counter-surveillance and defense-sector support.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "publisher": {"@id": "https://blackhatandco.com/#org"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  // safety net: if scripts never start, show the static page
+  setTimeout(function(){ if(!window.__bhReady){ var h=document.documentElement; h.classList.remove('js'); h.classList.add('no-motion'); } }, 7000);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/pages.css?v=1">
+</head>
+<body>
+
+<!-- Shared logo symbol: black hat + magnifier eye -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+  <!-- Magnifying lens: radial displacement map, one pass per colour channel = chromatic fringe -->
+  <filter id="lensFx" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="lensMap" x="0" y="0" width="190" height="190" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="133" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+    <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="141" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+    <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="150" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+    <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
+    <feBlend in="cR" in2="cG" mode="screen" result="cRG"/>
+    <feBlend in="cRG" in2="cB" mode="screen"/>
+  </filter>
+</svg>
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__panel loader__panel--top"></div>
+  <div class="loader__panel loader__panel--bot"></div>
+  <div class="loader__inner">
+    <svg class="loader__icon" viewBox="0 0 100 100"><path id="loaderPath" d="M30 44V32C30 20 39 12 50 12C61 12 70 20 70 32V44H78V88H22V44Z"/></svg>
+    <div class="loader__row mono">
+      <span id="loaderLabel">ESTABLISHING SECURE CHANNEL</span>
+      <span><b id="loaderNum">000</b>%</span>
+    </div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+</div>
+
+<a class="skip" href="#contact">Skip to contact</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="lens" aria-hidden="true"><span class="lens__glare"></span><span class="lens__cross"></span></div>
+<div class="lens-handle" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__label mono"></span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" data-theme="dark">
+  <a class="nav__brand" href="#top" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#services" data-hover-scramble>Services</a>
+    <a href="#competitive" data-hover-scramble>Competitive intel</a>
+    <a href="#case" data-hover-scramble>Case file</a>
+    <a href="#process" data-hover-scramble>Process</a>
+  </nav>
+  <a class="btn btn--red nav__cta magnetic" href="#contact"><span>Engage</span></a>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-theme="dark" aria-label="Introduction">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hud hud--tl mono" aria-hidden="true">
+      <span>// BLACKHAT &amp; CO.</span>
+      <span>CLIENT-CONFIDENTIAL</span>
+    </div>
+    <div class="hud hud--tr mono" aria-hidden="true">
+      <span id="clock">00:00:00 UTC</span>
+      <span id="scrollpct">SCROLL 000%</span>
+      <span id="coords">X 0000 / Y 0000</span>
+    </div>
+
+    <div class="hero__inner" data-warp-fade>
+      <p class="hero__kicker mono"><i></i> Cyber security &amp; private intelligence</p>
+      <h1 class="hero__title" aria-label="We find what's hidden.">
+        <span class="line"><span class="line__in">WE FIND</span></span>
+        <span class="line"><span class="line__in">WHAT'S <span class="redact"><span class="redact__text">HIDDEN.</span><i class="bar"></i></span></span></span>
+      </h1>
+      <p class="hero__sub">For companies, counsel and defense contractors. Authorized access. Public sources. Defensible reports.</p>
+      <div class="hero__cta">
+        <a class="btn btn--red magnetic" href="#contact"><span>Start a confidential engagement</span></a>
+        <a class="btn btn--ghost magnetic" href="#services"><span>What we do</span></a>
+      </div>
+    </div>
+    <div class="hero__scroll mono" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    <div class="hero__hint mono" aria-hidden="true"><span class="hint__dot"></span>HOLD TO SCAN</div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" data-theme="light" aria-hidden="true">
+    <div class="marquee__track mono">
+      <span>OSINT</span><b>✦</b><span>RED TEAM</span><b>✦</b><span>THREAT INTEL</span><b>✦</b><span>TSCM</span><b>✦</b><span>DUE DILIGENCE</span><b>✦</b><span>INCIDENT RESPONSE</span><b>✦</b><span>CMMC / NIST 800-171</span><b>✦</b><span>COMPETITIVE INTELLIGENCE</span><b>✦</b><span>BRAND PROTECTION</span><b>✦</b>
+      <span>OSINT</span><b>✦</b><span>RED TEAM</span><b>✦</b><span>THREAT INTEL</span><b>✦</b><span>TSCM</span><b>✦</b><span>DUE DILIGENCE</span><b>✦</b><span>INCIDENT RESPONSE</span><b>✦</b><span>CMMC / NIST 800-171</span><b>✦</b><span>COMPETITIVE INTELLIGENCE</span><b>✦</b><span>BRAND PROTECTION</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- ============ REEL (pinned statements) ============ -->
+  <section class="reel" id="reel" data-theme="dark" aria-label="What we believe">
+    <div class="reel__stage">
+      <div class="scene scene--1" data-theme="dark">
+        <p class="scene__tag mono">// 01 — NETWORKS</p>
+        <h2 class="scene__title"><span class="line"><span class="line__in">EVERY</span></span><span class="line"><span class="line__in">NETWORK</span></span><span class="line"><span class="line__in">LEAKS.</span></span></h2>
+      </div>
+      <div class="scene scene--2" data-theme="light">
+        <p class="scene__tag mono">// 02 — COMPANIES</p>
+        <h2 class="scene__title"><span class="line"><span class="line__in">EVERY COMPANY</span></span><span class="line"><span class="line__in">HAS A <em>FOOTPRINT.</em></span></span></h2>
+      </div>
+      <div class="scene scene--3" data-theme="dark">
+        <p class="scene__tag mono">// 03 — CLAIMS</p>
+        <h2 class="scene__title"><span class="line"><span class="line__in">EVERY CLAIM</span></span><span class="line"><span class="line__in">LEAVES A <em>RECORD.</em></span></span></h2>
+      </div>
+      <div class="scene scene--4" data-theme="red">
+        <p class="scene__tag mono">// 04 — US</p>
+        <h2 class="scene__title"><span class="line"><span class="line__in">WE READ</span></span><span class="line"><span class="line__in">ALL THREE.</span></span></h2>
+      </div>
+      <div class="reel__ui mono" aria-hidden="true">
+        <span class="reel__count"><b id="reelNum">01</b> / 04</span>
+        <span class="reel__bar"><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES (horizontal pinned) ============ -->
+  <section class="services" id="services" data-theme="light" aria-labelledby="servicesTitle">
+    <div class="services__pin">
+      <header class="services__head">
+        <p class="eyebrow mono" data-scramble="// SERVICES">// SERVICES</p>
+        <h2 id="servicesTitle" class="h2">CYBER. INTELLIGENCE. <span class="red">DEFENSE.</span></h2>
+        <p class="mono services__all"><a href="/services/">Every service has its own page &rarr;</a></p>
+        <p class="services__hint mono" aria-hidden="true"><span id="svcCount">01</span> / 10 &nbsp; KEEP SCROLLING &rarr;</p>
+      </header>
+      <div class="track">
+        <article class="card">
+          <span class="card__no mono">01</span><span class="card__tag mono">CYBER</span>
+          <h3>Penetration Testing &amp; Red Team</h3>
+          <p>Adversary emulation against networks, applications, cloud and people. Written authorization and a signed scope, every time.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">02</span><span class="card__tag mono">CYBER</span>
+          <h3>Threat Intelligence &amp; Dark-Web Monitoring</h3>
+          <p>Leaked credentials, brand abuse, ransomware chatter and early warning on what is being said and sold about you.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">03</span><span class="card__tag mono">CYBER</span>
+          <h3>Incident Response &amp; Forensics</h3>
+          <p>Containment, evidence handling and root cause when it has already happened. Chain of custody that holds up for counsel.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">04</span><span class="card__tag mono">CYBER / PHYSICAL</span>
+          <h3>Counter-Surveillance &amp; TSCM</h3>
+          <p>Technical sweeps for bugs, rogue devices and wireless implants in offices, boardrooms and executive vehicles.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">05</span><span class="card__tag mono">INTELLIGENCE</span>
+          <h3>OSINT Investigations</h3>
+          <p>Open-source and public-record research on people, companies, domains and claims. Sourced, dated and reproducible.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">06</span><span class="card__tag mono">INTELLIGENCE</span>
+          <h3>Competitive Intelligence</h3>
+          <p>What your market is really doing: filings, patents, hiring, procurement awards and exposed infrastructure. Public sources only.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">07</span><span class="card__tag mono">INTELLIGENCE</span>
+          <h3>Due Diligence &amp; Background</h3>
+          <p>Vendors, partners, executives and acquisition targets. Verify before you sign, and know what you cannot yet verify.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">08</span><span class="card__tag mono">INTELLIGENCE</span>
+          <h3>Executive &amp; Brand Protection</h3>
+          <p>Digital-footprint reduction, impersonation takedowns and doxxing-risk reviews for leadership and their families.</p>
+        </article>
+        <article class="card">
+          <span class="card__no mono">09</span><span class="card__tag mono">INTELLIGENCE</span>
+          <h3>Research &amp; Disclosure Integrity</h3>
+          <p>Check the methods, funding and conflict-of-interest statements behind studies and reports before they drive decisions.</p>
+        </article>
+        <article class="card card--red">
+          <span class="card__no mono">10</span><span class="card__tag mono">DEFENSE &amp; GOVERNMENT</span>
+          <h3>Defense-Sector Support</h3>
+          <p>NIST 800-171 and CMMC readiness, insider-risk programs, supply-chain risk and geopolitical briefings for contractors and primes.</p>
+        </article>
+      </div>
+      <div class="services__progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPETITIVE INTEL ============ -->
+  <section class="comp" id="competitive" data-lens data-theme="dark" aria-labelledby="compTitle">
+    <div class="wrap">
+      <p class="eyebrow mono" data-scramble="// COMPETITIVE INTELLIGENCE">// COMPETITIVE INTELLIGENCE</p>
+      <h2 id="compTitle" class="h1 reveal-lines">
+        <span class="line"><span class="line__in">KNOW YOUR</span></span>
+        <span class="line"><span class="line__in">COMPETITORS.</span></span>
+        <span class="line"><span class="line__in red">LEGALLY.</span></span>
+      </h2>
+      <p class="lede">Most of what a rival does leaves a public trail. We find it, connect it and tell you what it means. We do not break in, impersonate or buy stolen data, and we put that in the contract.</p>
+
+      <div class="comp__cols">
+        <div class="comp__col">
+          <h3 class="mono col__title">WE LOOK AT</h3>
+          <ul class="list list--do">
+            <li>Regulatory and corporate filings</li>
+            <li>Patents, trademarks and standards activity</li>
+            <li>Job postings and hiring patterns</li>
+            <li>Procurement and contract awards</li>
+            <li>Domains, certificates and exposed infrastructure</li>
+            <li>Code repositories and conference talks</li>
+            <li>Press, social and public-record trails</li>
+          </ul>
+        </div>
+        <div class="comp__col">
+          <h3 class="mono col__title col__title--red">WE NEVER</h3>
+          <ul class="list list--dont">
+            <li><span>Access systems without authorization</span><i></i></li>
+            <li><span>Pose as an employee or customer</span><i></i></li>
+            <li><span>Buy or use stolen data</span><i></i></li>
+            <li><span>Record private conversations</span><i></i></li>
+            <li><span>Touch trade secrets</span><i></i></li>
+            <li><span>Hand you a finding we cannot source</span><i></i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASE FILE ============ -->
+  <section class="case" id="case" data-lens data-theme="light" aria-labelledby="caseTitle">
+    <div class="wrap">
+      <p class="eyebrow mono" data-scramble="// CASE FILE 0417">// CASE FILE 0417</p>
+      <h2 id="caseTitle" class="h1 reveal-lines">
+        <span class="line"><span class="line__in">VERIFYING A STUDY</span></span>
+        <span class="line"><span class="line__in">THE PUBLIC WAS TOLD</span></span>
+        <span class="line"><span class="line__in">TO <span class="red">TRUST.</span></span></span>
+      </h2>
+
+      <div class="dossier">
+        <div class="stamp stamp--a mono">ILLUSTRATIVE</div>
+        <div class="stamp stamp--b mono">CONFIDENTIAL</div>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Research &amp; disclosure review</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Delivered</dd></div>
+        </dl>
+        <p class="dossier__brief">A peer-reviewed modeling paper was being cited as proof of a sweeping claim about human health. The question: does the evidence actually say that, and who stands behind it?</p>
+
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><span class="f__text">The paper modeled a hypothetical national supply system, not human diets.</span><i class="bar"></i></p></li>
+          <li><span class="mono f__no">F-02</span><p><span class="f__text">An optimizer produced diets above 4,700 kcal a day, mostly corn and grain, none of them realistic.</span><i class="bar"></i></p></li>
+          <li><span class="mono f__no">F-03</span><p><span class="f__text">The authors' own reply said it was never meant to model realistic diets.</span><i class="bar"></i></p></li>
+          <li><span class="mono f__no">F-04</span><p><span class="f__text">A later paper by the same authors disclosed an industry advisory role. The start date was unknown.</span><i class="bar"></i></p></li>
+          <li><span class="mono f__no">F-05</span><p><span class="f__text">No funding statement could be found in the full text.</span><i class="bar"></i></p></li>
+        </ol>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced critique, a draft public comment, and a factual disclosure inquiry filed with the journal. Questions on the record. No accusations.</p>
+        </div>
+        <p class="case__more"><a class="btn btn--red magnetic" href="case-canker-sores.html"><span>Read case file 0502: canker sores</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="process" id="process" data-lens data-theme="dark" aria-labelledby="procTitle">
+    <div class="wrap process__wrap">
+      <div class="process__head">
+        <p class="eyebrow mono" data-scramble="// PROCESS">// PROCESS</p>
+        <h2 id="procTitle" class="h1 reveal-lines">
+          <span class="line"><span class="line__in">HOW WE</span></span>
+          <span class="line"><span class="line__in red">WORK.</span></span>
+        </h2>
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><path id="emblemPath" d="M45 10H55V45H90V55H55V90H45V55H10V45H45Z"/></svg>
+          <span class="emblem__ring"></span>
+          <p class="emblem__label mono" id="emblemLabel">01 / SCOPE</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <span class="steps__line" aria-hidden="true"><i></i></span>
+        <li class="step"><span class="step__no mono" data-scramble="01">01</span><div><h3>SCOPE</h3><p>We agree the question, the legal boundaries and what a finished answer looks like. In writing.</p></div></li>
+        <li class="step"><span class="step__no mono" data-scramble="02">02</span><div><h3>COLLECT</h3><p>Public sources and authorized access only. Every step is logged with a timestamp and a source.</p></div></li>
+        <li class="step"><span class="step__no mono" data-scramble="03">03</span><div><h3>VERIFY</h3><p>Two independent sources per claim. What we cannot confirm is labeled as unconfirmed.</p></div></li>
+        <li class="step"><span class="step__no mono" data-scramble="04">04</span><div><h3>REPORT</h3><p>Plain language, fully sourced, written to survive a hostile reader and a courtroom.</p></div></li>
+        <li class="step"><span class="step__no mono" data-scramble="05">05</span><div><h3>ACT</h3><p>Takedowns, disclosures, remediation and briefings. We stay until the problem is closed.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" data-theme="light" aria-labelledby="contactTitle">
+    <div class="wrap contact__wrap">
+      <div class="contact__copy" data-lens>
+        <p class="eyebrow mono" data-scramble="// CONTACT">// CONTACT</p>
+        <h2 id="contactTitle" class="h1 reveal-lines">
+          <span class="line"><span class="line__in">ENGAGE</span></span>
+          <span class="line"><span class="line__in red">US.</span></span>
+        </h2>
+        <p class="lede">Tell us what you are worried about. We reply within one business day, and we can move to an encrypted channel on request.</p>
+        <ul class="contact__list mono">
+          <li><span>EMAIL</span><a href="mailto:contact@blackhatandco.com" data-email>contact@blackhatandco.com</a></li>
+          <li><span>SIGNAL / PGP</span><em>Available on request</em></li>
+          <li><span>HOURS</span><em>Mon–Fri, with 24/7 incident line for clients</em></li>
+        </ul>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-org">Organization</label><input id="f-org" name="org" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="f-type">Engagement</label>
+          <select id="f-type" name="type">
+            <option>Cyber security assessment</option>
+            <option>Incident response</option>
+            <option>OSINT investigation</option>
+            <option>Competitive intelligence</option>
+            <option>Due diligence</option>
+            <option>Counter-surveillance sweep</option>
+            <option>Defense-sector support</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="f-msg">What is going on?</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+        <p class="form__note mono">Do not send passwords, secrets or evidence through this form.</p>
+        <button class="btn btn--red btn--lg magnetic" type="submit"><span>Send securely</span></button>
+        <p class="form__status mono" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="footer__mark" aria-hidden="true"><span class="footer__word">BLACKHAT</span><span class="footer__amp">&amp;</span><span class="footer__word">CO.</span></div>
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="#top" aria-label="Blackhat &amp; Co. — back to top">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/case-canker-sores.html">Case file 0502</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#top">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/MorphSVGPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/main.js?v=5"></script>
+<script type="module" src="js/gl.js?v=4"></script>
+<script type="module" src="js/fx.js?v=4"></script>
+</body>
+</html>
