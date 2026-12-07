@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/pages.css?v=1">
+<link rel="stylesheet" href="css/pages.css?v=2">
 </head>
 <body>
 
@@ -92,7 +92,7 @@
   <nav class="nav__links" aria-label="Primary">
     <a href="#services" data-hover-scramble>Services</a>
     <a href="#competitive" data-hover-scramble>Competitive intel</a>
-    <a href="#case" data-hover-scramble>Case file</a>
+    <a href="/cases/" data-hover-scramble>Case files</a>
     <a href="#process" data-hover-scramble>Process</a>
   </nav>
   <a class="btn btn--red nav__cta magnetic" href="#contact"><span>Engage</span></a>
@@ -268,8 +268,47 @@
   </section>
 
   <!-- ============ CASE FILE ============ -->
-  <section class="case" id="case" data-lens data-theme="light" aria-labelledby="caseTitle">
-    <div class="wrap">
+  <section class="case" id="case" data-lens data-theme="light" aria-labelledby="casesTitle">
+    <div class="wrap cf-wrap" id="cases">
+      <p class="eyebrow mono" data-scramble="// CASE FILES">// CASE FILES</p>
+      <h2 id="casesTitle" class="h1 reveal-lines">
+        <span class="line"><span class="line__in">OUR CASE</span></span>
+        <span class="line"><span class="line__in">FILES<span class="red">.</span></span></span>
+      </h2>
+      <p class="lede cf-lede">Our own research, built from public sources, with the data, the corrections and the limits published alongside it.</p>
+      <ul class="cf-grid">
+        <li><a class="cf" href="/case-dog-ageing.html">
+          <span class="cf__tag mono">CASE FILE 0503 &middot; OWN RESEARCH &middot; DEC 2026</span>
+          <h3>What limits how long our dogs live?</h3>
+          <p>Eleven iterations, 61 charts and a ranked list of what could be done next. No treatment has a lifespan result in dogs yet; this maps where the evidence is thin.</p>
+          <span class="cf__stat mono">87-page report &middot; film &middot; data</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+        <li><a class="cf" href="/case-canker-sores.html">
+          <span class="cf__tag mono">CASE FILE 0502 &middot; OWN RESEARCH &middot; DEC 2026</span>
+          <h3>Canker sores: the evidence map</h3>
+          <p>What 6,332 papers, 185 trials, 94 gene regions and 21 million drug safety reports say about the most common mouth condition with no cure.</p>
+          <span class="cf__stat mono">34-page report &middot; film</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+        <li><a class="cf" href="#case-0417">
+          <span class="cf__tag mono">CASE FILE 0417 &middot; ILLUSTRATIVE</span>
+          <h3>Verifying a study the public was told to trust</h3>
+          <p>A modelling paper was cited as proof of a sweeping health claim. Does the evidence say that, and who stands behind it?</p>
+          <span class="cf__stat mono">Anonymised example</span>
+          <span class="cf__go mono">Read below &darr;</span>
+        </a></li>
+        <li><a class="cf cf--cta" href="#contact">
+          <span class="cf__tag mono">YOUR QUESTION</span>
+          <h3>What do you need verified or mapped?</h3>
+          <p>Public sources only. Sourced, with the limits stated.</p>
+          <span class="cf__go mono">Start a confidential engagement &rarr;</span>
+        </a></li>
+      </ul>
+      <p class="cf-all"><a class="btn btn--red magnetic" href="/cases/"><span>All case files</span></a></p>
+    </div>
+
+    <div class="wrap" id="case-0417">
       <p class="eyebrow mono" data-scramble="// CASE FILE 0417">// CASE FILE 0417</p>
       <h2 id="caseTitle" class="h1 reveal-lines">
         <span class="line"><span class="line__in">VERIFYING A STUDY</span></span>
@@ -379,7 +418,7 @@
       <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
       <span>BLACKHAT &amp; CO.</span>
     </a>
-    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/case-canker-sores.html">Case file 0502</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a></nav>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a></nav>
     <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
     <a class="mono footer__top" href="#top">BACK TO TOP &uarr;</a>
   </div>
@@ -393,7 +432,7 @@
 <script src="vendor/MorphSVGPlugin.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/main.js?v=5"></script>
-<script type="module" src="js/gl.js?v=4"></script>
-<script type="module" src="js/fx.js?v=4"></script>
+<script type="module" src="js/gl.js?v=5"></script>
+<script type="module" src="js/fx.js?v=5"></script>
 </body>
 </html>

@@ -58,25 +58,42 @@ import * as THREE from '../vendor/three.module.min.js';
       accA[i * 4] = rnd() < 0.035 ? 1 : 0;
     }
 
-    // 1) fedora
+    // 1) detective fedora: short snap brim (down at the front, slight lift at the back),
+    //    tall tapered oval crown, teardrop crease on top, two front pinches, red band
     {
       const p = rnd(); let v, a = 0;
-      if (p < 0.42) { // brim
-        const r = Math.sqrt(1.05 * 1.05 + rnd() * (2.3 * 2.3 - 1.05 * 1.05)), t = rnd() * Math.PI * 2;
-        const x = Math.cos(t) * r, z = Math.sin(t) * r * 0.9, k = (r - 1.05) / 1.25, side = (x / r) * (x / r);
-        let y = k * k * (0.42 * side - 0.1); if (z > 0) y -= 0.16 * k * k * (z / r);
+      const CR = 1.0, CZ = 0.84, H = 1.25;                       // crown radius, oval depth, height
+      // crown radius at height h (0..1) and angle t (front = +z = PI/2), with the front pinches
+      const crownR = (h, t) => {
+        const taper = 1 - 0.13 * h;
+        const pinchH = Math.max(0, (h - 0.5) / 0.5);
+        const d1 = t - (Math.PI / 2 - 0.62), d2 = t - (Math.PI / 2 + 0.62);
+        const pinch = 1 - 0.17 * pinchH * (Math.exp(-(d1 * d1) / 0.09) + Math.exp(-(d2 * d2) / 0.09));
+        return CR * taper * pinch;
+      };
+      if (p < 0.36) { // snap brim
+        const R0 = CR * 0.99, R1 = 1.68;
+        const r = Math.sqrt(R0 * R0 + rnd() * (R1 * R1 - R0 * R0)), t = rnd() * Math.PI * 2;
+        const x = Math.cos(t) * r, z = Math.sin(t) * r * 0.92, k = (r - R0) / (R1 - R0), fz = z / r;
+        let y = 0.03 * k;                                           // nearly flat
+        if (fz > 0) y -= 0.26 * k * k * fz;                         // snapped down at the front
+        else y += 0.12 * k * k * -fz;                               // slight lift at the back
         v = [x, y, z];
-      } else if (p < 0.82) { // crown sides
-        const h = rnd(), t = rnd() * Math.PI * 2, rad = 1.04 * (1 - 0.12 * h);
-        let z = Math.sin(t) * rad * 0.86; if (h > 0.65 && z > 0) z *= 1 - 0.3 * ((h - 0.65) / 0.35);
-        v = [Math.cos(t) * rad, h * 1.3, z];
-        if (h < 0.2) a = 1; // red band
-      } else { // pinched top with centre crease
-        const r = Math.sqrt(rnd()) * 0.9, t = rnd() * Math.PI * 2;
-        const x = Math.cos(t) * r, z = Math.sin(t) * r * 0.76;
-        v = [x, 1.3 - 0.3 * Math.exp(-(x * x) / 0.08) - 0.06 * r, z];
+      } else if (p < 0.8) { // crown sides
+        const h = rnd(), t = rnd() * Math.PI * 2, rr = crownR(h, t);
+        // soften the top edge so it rolls into the crease
+        const roll = h > 0.88 ? (h - 0.88) / 0.12 : 0;
+        const rad = rr * (1 - 0.1 * roll * roll);
+        v = [Math.cos(t) * rad, h * H, Math.sin(t) * rad * CZ];
+        if (h > 0.04 && h < 0.24) a = 1;                            // red hat band
+      } else { // top with teardrop centre crease (deeper toward the front)
+        const rn = Math.sqrt(rnd()), t = rnd() * Math.PI * 2, rr = crownR(1, t) * 0.9 * rn;
+        const x = Math.cos(t) * rr, z = Math.sin(t) * rr * CZ;
+        const front = 0.55 + 0.45 * Math.max(0, Math.min(1, (z + CZ) / (2 * CZ)));
+        const crease = 0.34 * Math.exp(-(x * x) / 0.05) * front * (1 - 0.6 * rn * rn);
+        v = [x, H - 0.05 - crease - 0.05 * rn * rn, z];
       }
-      v[1] -= 0.45; v = v.map(n => n * 1.15); rotX(v, 0.14); rotY(v, -0.5);
+      v[1] -= 0.5; v = v.map(n => n * 1.25); rotX(v, 0.16); rotY(v, -0.55);
       put(hat, i, v); accA[i * 4 + 1] = a;
     }
 
@@ -258,12 +275,12 @@ import * as THREE from '../vendor/three.module.min.js';
     hero:     { m: 0, x: 0.22, y: 0.0, my: -0.3, s: 1.0, a: 1.0, spin: 1 },
     marquee:  { m: 0, x: 0.22, y: 0.0, my: -0.3, s: 1.0, a: 1.0, spin: 1 },
     reel:     { m: 1, x: 0.0, y: 0.0, s: 1.0, a: 0.0, spin: 1 },
-    services: { m: 1, x: 0.39, y: 0.31, s: 0.44, a: 0.9, spin: 1 },
+    services: { m: 1, x: 0.39, y: 0.31, s: 0.44, a: 0.9, spin: 0 },
     comp:     { m: 2, x: 0.26, y: 0.02, s: 0.95, a: 0.85, spin: 0 },
     case:     { m: 3, x: 0.0, y: -0.12, s: 1.15, a: 0.55, spin: 1 },
     process:  { m: 4, x: 0.0, y: 0.0, s: 1.0, a: 0.5, spin: 1 },
-    contact:  { m: 5, x: 0.38, y: 0.3, s: 0.42, a: 0.45, spin: 1 },
-    footer:   { m: 5, x: 0.0, y: 0.08, s: 0.85, a: 0.6, spin: 1 }
+    contact:  { m: 5, x: 0.38, y: 0.3, s: 0.42, a: 0.45, spin: 0 },
+    footer:   { m: 5, x: 0.0, y: 0.08, s: 0.85, a: 0.6, spin: 0 }
   };
   const blocks = [
     ['.hero', 'hero', 'dark'], ['.marquee', 'marquee', 'light'], ['.reel', 'reel', 'dark'], ['.services', 'services', 'light'],

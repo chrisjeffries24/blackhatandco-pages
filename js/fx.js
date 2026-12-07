@@ -187,12 +187,16 @@ import * as THREE from '../vendor/three.module.min.js';
     }
     P.has = true; P.x = e.clientX; P.y = e.clientY; P.lx = e.clientX; P.ly = e.clientY;
     L.tx = e.clientX; L.ty = e.clientY;
-    const t = e.target;
+    lensTarget(e.target);
+  }, { passive: true });
+  function lensTarget(t) {
     const zone = t && t.closest && t.closest('[data-lens]');
     // headings already warp; keep the lens for body text so the two effects don't stack
     const blocked = t && t.closest && t.closest('a,button,input,select,textarea,label,.card,.warp-on');
     L.target = zone && !blocked ? 1 : 0;
-  }, { passive: true });
+  }
+  // scrolling moves content under a still pointer: re-check what the lens is over
+  window.addEventListener('scroll', () => { if (P.has) lensTarget(document.elementFromPoint(P.x, P.y)); }, { passive: true });
   document.addEventListener('mouseleave', () => { L.target = 0; P.x = P.y = -9999; });
 
   /* ================= RESIZE ================= */
