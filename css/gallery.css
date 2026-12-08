@@ -1,0 +1,43 @@
+/* Case-file gallery, who/what/when blocks, covers and on-page data. Builds on style.css variables. */
+.credit{font-size:.66rem;color:var(--grey);margin-top:8px;text-transform:none}
+
+.casegal{list-style:none;padding:0;margin:0;display:grid;gap:clamp(40px,6vw,88px)}
+.casecard{border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.casecard__img{display:block;overflow:hidden}
+.casecard__img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.casecard__img:hover img{transform:scale(1.02)}
+.casecard__body{padding:clamp(20px,3.4vw,44px)}
+.casecard__tag{color:var(--red);font-size:.7rem}
+.casecard h2{margin-top:10px;font-size:clamp(1.8rem,4.2vw,3.8rem);line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;font-weight:700;overflow-wrap:break-word}
+.casecard .btn{margin-top:24px;color:#fff}
+.casecard .credit{display:block;margin-top:16px}
+
+.fivew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:28px;margin-top:22px;border-top:2px solid var(--ink)}
+.fivew div{padding:14px 0;border-bottom:1px solid var(--line-light)}
+.fivew dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.fivew dd{margin:6px 0 0;font-size:1.02rem;line-height:1.4}
+
+.h1.h1--long,.cs-hero .h1.h1--long{font-size:clamp(2rem,4.8vw,4.6rem);line-height:1}
+.cs-cover{margin:clamp(24px,4vw,44px) 0 0}
+.cs-cover img{display:block;width:100%;max-height:600px;object-fit:cover}
+
+.statrow{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.statrow li{border:1px solid var(--ink);padding:18px}
+.statrow strong{display:block;font-size:clamp(2.2rem,5vw,4rem);line-height:1;color:var(--red);letter-spacing:-.03em}
+.statrow span{display:block;margin-top:8px;font-size:.92rem;line-height:1.35}
+
+.datafig{margin:34px 0 0}
+.datafig h3{font-size:clamp(1.1rem,1.8vw,1.5rem);line-height:1.15;margin-bottom:12px}
+.datafig img{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#fff}
+.datafig figcaption{margin-top:10px;font-size:1rem;line-height:1.45;max-width:78ch}
+.datafig .nums{display:block;margin-top:6px;color:#555;font-size:.9rem}
+
+.studytable{margin-top:18px;overflow-x:auto;max-height:640px;overflow-y:auto;border:1px solid var(--ink)}
+.studytable table{border-collapse:collapse;min-width:960px;width:100%;font-size:.84rem;line-height:1.35}
+.studytable th,.studytable td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line-light)}
+.studytable th{position:sticky;top:0;background:var(--ink);color:var(--paper);font-weight:600}
+.studytable a{text-decoration:underline}
+
+.cf-grid--big{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.cf-grid--big .cf__img{display:block;width:calc(100% + 44px);max-width:none;margin:-24px -22px 4px;aspect-ratio:3/2;object-fit:cover}
+.cf-grid--big .cf h3{font-size:clamp(1.5rem,2.4vw,2.2rem)}
