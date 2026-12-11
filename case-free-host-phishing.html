@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half of One Public Phishing List Sits on Free Hosting | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated threat-intelligence case file. 393 of 802 addresses on a public phishing list were on free hosting. A random sample checked against public scans, and two shared servers traced behind a wildcard address service. Sources, confidence and limits stated.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-free-host-phishing.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Half of One Public Phishing List Sits on Free Hosting | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated threat-intelligence case file. 393 of 802 addresses on a public phishing list were on free hosting. A random sample checked against public scans, and two shared servers traced behind a wildcard address service. Sources, confidence and limits stated.">
+<meta property="og:url" content="https://blackhatandco.com/case-free-host-phishing.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/free-host-phishing-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/free-host-phishing-share.jpg">
+<meta name="twitter:title" content="Half of One Public Phishing List Sits on Free Hosting | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated threat-intelligence case file. 393 of 802 addresses on a public phishing list were on free hosting. A random sample checked against public scans, and two shared servers traced behind a wildcard address service. Sources, confidence and limits stated.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0509 &mdash; Threat intelligence</p>
+      <h1 id="csTitle" class="h1 h1--long">Half of one public phishing list<br><span class="red">sits on free hosting.</span></h1>
+      <p class="lede">On 11 December 2026 a free public phishing list held 802 addresses. 393 of them were on hosting that anyone can sign up for without owning a domain. We checked a random 80 against public scans, then followed one odd family of addresses to the two servers behind it. We never opened any of the sites.</p>
+      <figure class="cs-cover"><img src="/img/cases/free-host-phishing.jpg" alt="A two-storey wooden shop front on a small-town main street, photographed in black and white"><figcaption class="credit mono">Photo: <a href="https://commons.wikimedia.org/wiki/File:EAST_SIDE,_FACING_MAIN_STREET_-_Town_of_Locke,_Commercial_Building,_13963_River_Road,_Locke,_Sacramento_County,_CA_HABS_CAL,34-LOCKE,1-9-2.tif" rel="noopener">Jet Lowe</a>, public domain (Library of Congress, Historic American Buildings Survey), cropped. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Unidentified operators, probably many. We attribute nothing to any person or group. Google&rsquo;s Blogger, Vercel and the two Singapore server owners named below are named only because they host the addresses; we found no sign that they knew.</dd></div>
+          <div><dt>What</dt><dd>393 addresses on a public phishing list that sit on free or shared hosting, mostly named after Facebook, Instagram, crypto wallets and streaming services. Plus one family of 25 addresses that a wildcard service points at six servers, two of which carry most of them.</dd></div>
+          <div><dt>When</dt><dd>List captured at 19:08 UTC on 11 December 2026. The sampled pages were last scanned a median of four days earlier. The two servers were scanned between 12 November and 11 December.</dd></div>
+          <div><dt>Where</dt><dd>The big platforms are US-based services. The two servers are in Singapore, on networks run by Alibaba Cloud and Scloud Pte Ltd.</dd></div>
+          <div><dt>Why it matters</dt><dd>A free host needs no domain, no registrar and no payment, so there is nothing to catch at sign-up. Reporting is one page at a time: Blogger&rsquo;s form takes a single address per report.</dd></div>
+          <div><dt>How we know</dt><dd>A free list, the public scan index of urlscan.io, registration records and DNS over HTTPS. We never connected to the listed sites.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>49%</strong><span>of 802 listed addresses on free or shared hosting</span></li>
+          <li><strong>262</strong><span>of those 393 are on Blogger or Vercel alone</span></li>
+          <li><strong>72 / 80</strong><span>sampled addresses had a public scan on record</span></li>
+          <li><strong>18 of 25</strong><span>wildcard-address names point at just two servers</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated phishing infrastructure survey</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only. Nothing was bought, logged into or visited.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. Many of these pages will be gone by the time you read this.</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by anyone else. <!--REPORTS-->Nobody named has been contacted.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> How much of a free, public phishing list lives on hosting that costs the operator nothing, which services carry it, and does any of it trace back to shared infrastructure that someone could be asked to switch off?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Downloaded the free phishing list from phishunt.io (CC0) at 19:08 UTC and kept the file. Its own terms call entries suspicion, not verdicts, so we treated every entry as a lead.</li>
+          <li>Sorted each address by hosting suffix (for example <code>vercel.app</code>) against a hand-made table of 39 shared-hosting suffixes (21 of them appear in the list), and by brand word in the name. The table is in the script, so you can change it.</li>
+          <li>Drew a random sample of 80 of the shared-hosting addresses (fixed seed, so it can be repeated) and asked urlscan.io&rsquo;s public search what it had recorded for each: when it last scanned the page, the page title and the HTTP status.</li>
+          <li>Noticed that the third-largest platform, cPanel&rsquo;s temporary address service, puts the server&rsquo;s IP address inside the name. Grouped those names by server, looked each server up in the registration records (RDAP), and asked urlscan for everything it had seen on the two busiest.</li>
+          <li>Tested the wildcard directly: asked DNS for a made-up name under each server&rsquo;s address and checked that it came back pointing at that server.</li>
+          <li>Wrote all of it as one short Python script, using only Python&rsquo;s standard library. Failed lookups are reported as failures, never as &ldquo;nothing found&rdquo;.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means independent sources agree. <b>Medium</b> means consistent with the facts but another explanation fits. <b>Low</b> means a guess we think worth testing.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> 393 of the 802 listed addresses (49%) sit under 21 free or shared hosting suffixes. Blogger (<code>blogspot.com</code>) has 159 and Vercel (<code>vercel.app</code>) has 103, together 262: two-thirds of the shared-hosting group and a third of the whole list. Next come cPanel temporary addresses (25), GitBook (18), Weebly (16) and Cloudflare Pages (14). The other 409 addresses are on domains of their own. The 49% is a floor: our suffix table is hand-made, and a service missing from it counts as &ldquo;own domain&rdquo;. Source: <a href="https://phishunt.io/" rel="noopener">the list</a>, our <code>feed_classified.csv</code> in the download.</p></li>
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> The two big platforms carry different kinds of lure. 137 of Blogger&rsquo;s 159 addresses name Facebook or Instagram, with names such as facebook-login-pages[.]blogspot[.]com and facebooksecurityhelp[.]blogspot[.]com. Vercel&rsquo;s 103 are spread wider: Instagram 35, Facebook 10, Netflix 10, Binance 6, Coinbase 6, MetaMask 5 and Trezor 5, with names such as metamask-login[.]vercel[.]app and binance-promo-code[.]vercel[.]app. A brand word in a name means the name is a look-alike, not that the page asks for a password.</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>Medium.</b> Of the 80 sampled addresses, 72 had at least one public scan, and the latest was a median of four days before we captured the list (53 within a week, none older than 28 days). 66 of the 72 returned HTTP 200 at the last scan. Of the 66 scanned addresses whose name carries a brand word, 57 had a page title naming that brand. So most of the sample was live and presenting itself as the brand recently. We could not confirm login forms: urlscan shows saved page copies only to logged-in users, and the anonymous request returned HTTP 403. The list is also noisy. In the sample, one Blogger address carried a page title that was just another site&rsquo;s address (a .co.za domain), one dpdns.org address returned the default nginx welcome page, and a eu.org address titled with Chinese text for &ldquo;Microsoft geek&rdquo; may be a fan or tutorial site. We did not remove them; the 57 is out of what the list gave us.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>High.</b> The cPanel temporary address service works as a wildcard. A name ending <code>.8-219-97-148.cpanel.site</code> resolves to the IP address 8.219.97.148, whatever comes before it. We tested a made-up label under each of the two busiest servers and DNS returned that server&rsquo;s address both times. Anyone with a cPanel server therefore gets unlimited, free, brand-named web addresses (<code>netflix-signin-update-payment-secured-billing-mainapp</code>) with nothing to register. 25 of the listed addresses use the service and point at six servers; 10 are on one and 8 on another.</p></li>
+          <li><span class="mono f__no">F-05</span><p><b>High for what the records show; Medium that it is phishing.</b> 8.219.97.148 belongs to a network of Alibaba Cloud (Singapore); the abuse contact in its record is abuse@alibaba-inc.com. urlscan has 96 scans of 32 hostnames on it between 12 November and 10 December. 24 of those 32 name a brand (Netflix 9, Amazon 8, Apple 4, Microsoft 3), in the style of billing and sign-in pages; six more sit on plesk.page, a similar service. The cpanel.site pages were nearly empty when scanned (median response 28 bytes), so we cannot say what a visitor saw. 165.154.255.254 belongs to Scloud Pte Ltd (Singapore); its record lists enquiry@scloud.sg as the abuse contact. urlscan has 161 scans on it, and we read the first 100, covering 36 hostnames between 18 November and 11 December. 27 of the 36 name a brand: 22 say &ldquo;cashapp&rdquo; and 5 Netflix. Across all 36, the last scans returned HTTP 500 for 21, 200 for 12 and 403 for 3, from an Apache server. Because only 100 of 161 scans were read, counts for this server are minimums. Sources: <a href="https://rdap.org/ip/8.219.97.148" rel="noopener">record</a> and <a href="https://urlscan.io/search/#ip%3A%228.219.97.148%22" rel="noopener">scans</a> for the first server; <a href="https://rdap.org/ip/165.154.255.254" rel="noopener">record</a> and <a href="https://urlscan.io/search/#ip%3A%22165.154.255.254%22" rel="noopener">scans</a> for the second.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>Low.</b> Each server&rsquo;s names follow one recipe: a brand plus words such as secure, verify, billing and recovery, sometimes with <code>www.www.www</code> in front. That looks like one operator per server, but several customers sharing a cPanel host, or one operator using both, fit the same facts. We have no evidence for either and did not look for a person.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High for what the pages say.</b> We read the reporting routes on 11 December. <a href="https://vercel.com/abuse" rel="noopener">Vercel&rsquo;s abuse page</a> is a short page that publishes no email address, no instructions for many addresses and no response time. <a href="https://www.blogger.com/report" rel="noopener">Blogger&rsquo;s report form</a> asks for one address per report and says reports go to human reviewers. For 262 addresses that is 262 separate reports. By contrast, the two server owners publish abuse email addresses. We did not file any form report.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> What any of these pages showed to a visitor: we never opened them and urlscan&rsquo;s saved copies are login-only. Whether the pages collect passwords. How anyone is lured to them. How long each stays up once reported: urlscan records when it last scanned a page, not when it came down, so we have no takedown times. Who runs any of them. We found no evidence that Google, Vercel, cPanel, Alibaba or Scloud knew of these addresses; running a free service or a server for rent is not wrongdoing. We entered nothing into any page. If you got a link to one of these addresses, go to the service by typing its own address instead.</p></div>
+
+        <h2>Timeline (UTC)</h2>
+        <div class="studytable"><table><thead><tr><th>When</th><th>Event</th><th>Source</th></tr></thead><tbody>
+          <tr><td>12 Nov 16:48</td><td>First scan of a brand-named hostname on 8.219.97.148</td><td>urlscan.io</td></tr>
+          <tr><td>18 Nov 07:10</td><td>First scan of a brand-named hostname on 165.154.255.254</td><td>urlscan.io</td></tr>
+          <tr><td>18&ndash;20 Nov</td><td>Most &ldquo;cashapp&rdquo; hostnames on that server answer HTTP 500</td><td>urlscan.io</td></tr>
+          <tr><td>10 Dec 21:43</td><td>Last scan seen on 8.219.97.148</td><td>urlscan.io</td></tr>
+          <tr><td>11 Dec 19:08</td><td>Phishing list captured: 802 addresses</td><td>phishunt.io</td></tr>
+          <tr><td>11 Dec 19:13</td><td>Last scan seen on 165.154.255.254</td><td>urlscan.io</td></tr>
+        </tbody></table></div>
+
+        <h2>Indicators</h2>
+        <p>Written with brackets so they are not clickable. The CSV in the download holds all 68 hostnames seen on the two servers, with first and last scan, last status and scan ID. A server address is listed because the scans show it carrying mostly brand-named hostnames; a cPanel server can host other customers, so treat these as leads for the owner, not a block list for everyone.</p>
+        <div class="studytable"><table><thead><tr><th>Type</th><th>Indicator</th><th>Confidence</th><th>Note</th></tr></thead><tbody>
+          <tr><td>IP address</td><td>8.219.97.148</td><td>Medium</td><td>Alibaba Cloud (Singapore). 32 hostnames, 24 brand-named, scanned 12 Nov to 10 Dec</td></tr>
+          <tr><td>IP address</td><td>165.154.255.254</td><td>Medium</td><td>Scloud Pte Ltd (Singapore). 36 hostnames, 27 brand-named, scanned 18 Nov to 11 Dec; 22 name Cash App</td></tr>
+          <tr><td>Hostname</td><td>netflix-signin-update-payment-secured-billing-mainapp[.]8-219-97-148[.]cpanel[.]site</td><td>Medium</td><td>Resolves to 8.219.97.148</td></tr>
+          <tr><td>Hostname</td><td>appleid-support-security-verify[.]8-219-97-148[.]cpanel[.]site</td><td>Medium</td><td>Resolves to 8.219.97.148</td></tr>
+          <tr><td>Hostname</td><td>cashapp-account-security-check[.]165-154-255-254[.]cpanel[.]site</td><td>Medium</td><td>Resolves to 165.154.255.254; HTTP 500 at last scan</td></tr>
+          <tr><td>Domain suffix</td><td>cpanel[.]site</td><td>High</td><td>Wildcard service; not malicious in itself. Never block the suffix</td></tr>
+        </tbody></table></div>
+
+        <h2>Tactics (MITRE ATT&amp;CK)</h2>
+        <ul class="cs-list">
+          <li><a href="https://attack.mitre.org/techniques/T1583/006/" rel="noopener">T1583.006 Acquire Infrastructure: Web Services</a>. High. Free Blogger, Vercel, GitBook and similar accounts used as the place the page lives (F-01, F-02).</li>
+          <li><a href="https://attack.mitre.org/techniques/T1583/001/" rel="noopener">T1583.001 Acquire Infrastructure: Domains</a>. Medium. Brand-named hostnames made through a wildcard address service with nothing to register (F-04). A close fit rather than an exact one, since no domain is bought.</li>
+          <li><a href="https://attack.mitre.org/techniques/T1608/005/" rel="noopener">T1608.005 Stage Capabilities: Link Target</a>. Medium. Pages apparently set up as the destination of a link (F-03). We have not seen the link or how it is delivered, so we map no delivery technique.</li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has the classified list, the sample results, the cluster summary, the indicator CSV, every raw reply with the time we captured it, and <code>freehost.py</code>. The script contacts none of the listed sites. Run <code>count</code>, <code>verify --sample 80</code> and <code>cluster</code> on a copy of the feed to reproduce this page&rsquo;s numbers. The feed changes daily, so a later copy will give different totals.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Free-host-phishing-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/free-host-phishing-count" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/freehost.py"><span>freehost.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li>Everything rests on a free list, public records and a third party&rsquo;s scans. We did not see the pages ourselves, by design.</li>
+          <li>The list&rsquo;s own terms say its entries are suspicion, not a verdict. We have not shown that every address is phishing, and the F-03 examples show it is not.</li>
+          <li>One list, captured once, on one day. A different day or list would give a different share. Do not read 49% as a measure of the whole internet.</li>
+          <li>The sample is 80 addresses, so the sample percentages carry real uncertainty. For 72 of 80 the true share with a public scan could plausibly lie between about 80% and 95%.</li>
+          <li>The suffix table and the brand word list are ours and hand-made. The brand match looks for words inside the name, so &ldquo;google&rdquo; or &ldquo;apple&rdquo; inside a longer word counts.</li>
+          <li>For the Singapore servers we read 96 of 96 scans for one and 100 of 161 for the other, so the second server&rsquo;s counts are floors.</li>
+          <li>&ldquo;Last scanned&rdquo; is not &ldquo;taken down&rdquo;. We have no takedown timings.</li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ul class="cs-list">
+          <li><a href="https://phishunt.io/" rel="noopener">phishunt.io</a> free phishing feed, CC0, and its <a href="https://phishunt.io/tos/" rel="noopener">terms</a>. Captured 19:08 UTC on 11 December 2026 and included in the download.</li>
+          <li>Registration records: <a href="https://rdap.org/ip/8.219.97.148" rel="noopener">8.219.97.148</a>, <a href="https://rdap.org/ip/165.154.255.254" rel="noopener">165.154.255.254</a>.</li>
+          <li>Scans: <a href="https://urlscan.io/search/#ip%3A%228.219.97.148%22" rel="noopener">urlscan search, 8.219.97.148</a>, <a href="https://urlscan.io/search/#ip%3A%22165.154.255.254%22" rel="noopener">urlscan search, 165.154.255.254</a>. The sample is per hostname: search <code>page.domain:&quot;&lt;hostname&gt;&quot;</code>.</li>
+          <li>Reporting routes read on 11 December 2026: <a href="https://vercel.com/abuse" rel="noopener">Vercel abuse</a>, <a href="https://vercel.com/legal/acceptable-use-policy" rel="noopener">Vercel acceptable use policy</a> (phishing is prohibited in section 2), <a href="https://www.blogger.com/report" rel="noopener">Blogger report form</a>.</li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A passive survey of a free phishing list showing how much of it hides on free hosting, a repeatable sample check, and a trace of one wildcard address service to two named servers, with confidence on every claim and a list of what we could not see.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>When a look-alike of your brand shows up on a free host, there is no registrar to call and often no email address to write to. You need to know fast which platform it is on, whether it belongs to a larger batch, and who runs the server behind it. We work that out from public data, without touching the other side, and say how sure we are.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
