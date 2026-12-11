@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our First Alert Rules Never Raised a False Alarm. They Missed 9 of 14 Threats | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated protective-intelligence case. A browser-based pipeline reads six official agency newsrooms, cleans and de-duplicates what it finds, and raises short alerts on threats aimed at public bodies and their staff. We measured it against hand labels.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-watchpost.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Our First Alert Rules Never Raised a False Alarm. They Missed 9 of 14 Threats | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated protective-intelligence case. A browser-based pipeline reads six official agency newsrooms, cleans and de-duplicates what it finds, and raises short alerts on threats aimed at public bodies and their staff. We measured it against hand labels.">
+<meta property="og:url" content="https://blackhatandco.com/case-watchpost.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/watchpost-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/watchpost-share.jpg">
+<meta name="twitter:title" content="Our First Alert Rules Never Raised a False Alarm. They Missed 9 of 14 Threats | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated protective-intelligence case. A browser-based pipeline reads six official agency newsrooms, cleans and de-duplicates what it finds, and raises short alerts on threats aimed at public bodies and their staff. We measured it against hand labels.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+<style>.cs-body code{overflow-wrap:anywhere}.cs-body pre.alerts{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.5;background:rgba(127,127,127,.12);padding:14px 16px;margin:14px 0;overflow-x:auto}</style>
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0514 &mdash; Protective intelligence</p>
+      <h1 id="csTitle" class="h1 h1--long">Our first alert rules never raised a false alarm.<br><span class="red">They missed 9 of 14 threats.</span></h1>
+      <p class="lede">We built a small pipeline that reads six official newsrooms in a real browser, cleans and de-duplicates the headlines, and raises a one-line alert when one describes a threat aimed at a public body or its staff: swatting, bomb threats, white-powder letters, threats to election workers. We wrote the rules before we saw the data. On 348 headlines the first rules raised 5 alerts and all 5 were relevant. They also missed 9 of the 14 relevant headlines we found by hand. We rewrote the rules on those misses, which lifts the score on this same sample but proves nothing about new headlines. We did not build the part that watches forums for doxxing, and we say why.</p>
+      <figure class="cs-cover"><img src="/img/cases/watchpost.jpg" alt="A meerkat standing upright on a rock, looking straight at the camera, against a soft brown background"><figcaption class="credit mono">Photo: &ldquo;Meerkat&rdquo; by <a href="https://www.flickr.com/photos/26782864@N00/10512048686" rel="noopener">wwarby</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>; background extended. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Five public bodies that publish news, read through six pages: the FBI (two of them, the IC3 advisories and the press releases), the US Justice Department, CISA, the UK National Cyber Security Centre and Europol. We watch their headlines. We watch no person and no private organisation.</dd></div>
+          <div><dt>What</dt><dd>A Python and Playwright pipeline: fetch the listing pages, pull out each item, clean titles and dates, drop duplicates, match against a watchlist of threats to public bodies and their staff, and print short alerts. Then a hand-labelled test of how good the alerts are.</dd></div>
+          <div><dt>When</dt><dd>Headlines dated from 15 January 2021 (IC3) to 11 December 2026. The final run was at 21:17 to 21:19 UTC on 11 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>The United States, the United Kingdom and Europe, through the agencies&rsquo; own public websites. Nothing else was visited.</dd></div>
+          <div><dt>Why it matters</dt><dd>A protective-intelligence team watches for threats against an organisation&rsquo;s people and sites. The public record is the cheapest place to start, but it is only useful if the alerts are few, short, sourced and checked against a count of what they miss.</dd></div>
+          <div><dt>How we know</dt><dd>Every alert links to the agency page it came from. We counted the alerts, labelled every headline by hand, and published the labels, the rules and the script.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>348</strong><span>headlines from 20 listing pages on six sources, after removing 12 repeats</span></li>
+          <li><strong>5 of 5</strong><span>first-rule alerts that were relevant (precision 100%)</span></li>
+          <li><strong>5 of 14</strong><span>relevant headlines the first rules caught (recall 36%)</span></li>
+          <li><strong>13 of 15</strong><span>after rewriting the rules on the same sample (not a fair test)</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated protective-intelligence pipeline</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only: six agency newsroom listing pages, each agency&rsquo;s robots.txt, and the agencies&rsquo; own headlines.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. A snapshot, not a live feed.</dd></div>
+          <div><dt>REVIEW</dt><dd>Labelled by one person, who also wrote the rules. Not checked by anyone else. No agency was contacted.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> Can a small, polite, browser-based script turn public agency newsrooms into short, sourced alerts about threats to public bodies and their staff, and how many of the relevant headlines does it miss?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Chose sources that are official, public and about organisations: five agencies, read through six pages. We chose none that name private people, and none that need a login.</span></li>
+          <li><span>Read each site&rsquo;s robots.txt before loading its pages, and let the script skip any page it forbids. The script identifies itself honestly (<code>watchpost/1.0 (research pipeline; reads public listing pages; respects robots.txt)</code>), waits three seconds between page loads, loads each listing page once per run, never opens an individual article, and stops asking a site after a 401, 403 or 429.</span></li>
+          <li><span>Loaded each listing page in a real browser (Playwright driving Microsoft Edge), and, for comparison, once with a plain HTTP request. The table under F-01 shows the difference.</span></li>
+          <li><span>Cleaned what came back: took the title and date of each item, removed type labels such as &ldquo;News&rdquo;, turned every date into one format, removed repeats, and flagged the same headline appearing on two sites.</span></li>
+          <li><span><b>Wrote the watchlist (call it v1) before looking at any data.</b> It has two rules: HIGH when a threat word (swatting, doxxing, bomb threat, white powder, threaten, harass, hoax and a few more) appears with a named public target (election officials, judges, schools, hospitals, state and local); MEDIUM for cyber words (ransomware, DDoS, leak, hacktivist) near a public target.</span></li>
+          <li><span>Ran it, read all 348 headlines, and wrote down by hand which ones are relevant, using a rule fixed in advance (see the box below). Then counted what the rules caught and missed.</span></li>
+          <li><span>Only then rewrote the rules (v2) to fix the misses, and re-scored v2 on the same headlines. We report both, and we do not treat v2&rsquo;s score as a test.</span></li>
+          <li><span>Ran the script twice more with the saved list of seen items, to check that nothing is alerted twice.</span></li>
+        </ul>
+        <div class="cs-note"><p><strong>The labelling rule.</strong> A headline counts as relevant if it describes threats, harassment, doxxing, swatting, hoaxes, intimidation or violence aimed at public officials, public workers or public institutions (election offices, schools, hospitals, courts, emergency services), or cyber operations aimed at those officials, bodies or election systems. We judged from the headline alone. Every headline not listed as relevant counts as not relevant. One person did the labelling and had already seen the first alerts, which can bias the labels towards the rules. The labels are in the download so you can disagree with them.</p></div>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the number comes straight from the run. <b>Medium</b> means it depends on a judgement we explain. <b>Low</b> means a guess worth testing.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> A plain request cannot read four of the six newsrooms. For NCSC, Europol and the Justice Department a plain request returns the page (HTTP 200) but none of the article links our pattern looks for are in it; the browser, which runs the page&rsquo;s JavaScript, finds 18, 12 and 12. CISA refuses the plain request outright (HTTP 403) and serves the same page to a browser that identifies itself in the same way: 10 items. Only IC3 and the FBI&rsquo;s press page work with a plain request. This is the case for using a browser at all.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Source</th><th>Listing pages loaded</th><th>Unique items</th><th>Dates covered</th><th>robots.txt</th><th>Plain request, first page</th><th>Browser, first page</th></tr></thead><tbody>
+          <tr><td><a href="https://www.ic3.gov/PSA" rel="noopener">IC3</a></td><td>6</td><td>150</td><td>15 Jan 2021 to 5 Dec 2026</td><td>read</td><td>200, 29 items</td><td>29 items</td></tr>
+          <tr><td><a href="https://www.ncsc.gov.uk/section/keep-up-to-date/ncsc-news" rel="noopener">NCSC</a></td><td>1</td><td>18</td><td>17 Jun 2026 to 9 Dec 2026</td><td>none (HTTP 404)</td><td>200, 0 items</td><td>18 items</td></tr>
+          <tr><td><a href="https://www.cisa.gov/news-events/news" rel="noopener">CISA</a></td><td>1</td><td>10</td><td>23 Sep 2026 to 2 Dec 2026</td><td>read in the browser (plain request gave 403)</td><td>HTTP 403, 0 items</td><td>10 items</td></tr>
+          <tr><td><a href="https://www.fbi.gov/news/press-releases" rel="noopener">FBI</a></td><td>1</td><td>50</td><td>7 Dec 2026 to 10 Dec 2026</td><td>read</td><td>200, 50 items</td><td>50 items</td></tr>
+          <tr><td><a href="https://www.europol.europa.eu/media-press/newsroom" rel="noopener">Europol</a></td><td>10</td><td>108</td><td>24 Mar 2026 to 11 Dec 2026</td><td>read</td><td>200, 0 items</td><td>12 items</td></tr>
+          <tr><td><a href="https://www.justice.gov/news" rel="noopener">DOJ</a></td><td>1</td><td>12</td><td>10 Dec 2026 to 11 Dec 2026</td><td>read</td><td>200, 0 items</td><td>12 items</td></tr>
+        </tbody></table></div>
+        <p class="mono">&ldquo;Items&rdquo; are links to individual news items found with a pattern per site, so a plain-request count of 0 means none of those links were in the HTML the server sent. We did not test what else the plain page held. The NCSC returns 404 for robots.txt, so it states no rules; we treated that as no restrictions. CISA&rsquo;s robots.txt, which the script read in the browser because plain HTTP got 403, allows its news listing; its only blanket block is for one named crawler (PetalBot).</p>
+        <ol class="findings" start="2">
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> The six sources returned 360 listings, which cleaned down to 348 headlines. All 12 repeated listings came from Europol, whose ten listing pages returned 120 items but only 108 different addresses. Two Justice Department stories also appear as FBI press releases under the same title; the script keeps both and marks the second as a duplicate of the first. The FBI page gives dates only in a form such as 12.10.2026, which can mean 12 October or 10 December. Nothing on that page settles it, so the script checks the same story on another source. The two stories shared with the Justice Department both match month-first, so all 50 FBI dates were read that way (7 to 10 December 2026, which fits a page showing the newest releases). That is two data points, so we rate the FBI dates Medium. One IC3 item has no date, and one link labelled &ldquo;versi&oacute;n en espa&ntilde;ol&rdquo; was being counted as a headline until we added a filter for it.</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>High for the counts; Medium for what they show.</b> The first rules (v1, written before we saw the data) raised 5 alerts. We judged all 5 relevant, a precision of 100%. With only 5 alerts the plausible range is wide: a 95% Wilson interval of 57% to 100%. They caught 5 of the 14 relevant headlines, a recall of 36% (interval 16% to 61%). Every alert came from IC3, the FBI&rsquo;s advisory page.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Level</th><th>Date</th><th>Headline (link to the agency page)</th><th>Why it matched</th><th>Our label</th></tr></thead><tbody>
+          <tr><td>HIGH</td><td>23 Oct 2026</td><td><a href="https://www.ic3.gov/PSA/2026/PSA261023-2" rel="noopener">Suspicious Letters Containing White Powder Mailed to State and Local Election Officials, Media Organizations, and Public and Private Polling Companies</a></td><td>election officials + state and local + white powder</td><td>Relevant</td></tr>
+          <tr><td>HIGH</td><td>15 Oct 2026</td><td><a href="https://www.ic3.gov/PSA/2026/PSA261015" rel="noopener">FBI Cautions About Threats to Election Workers Ahead of the November 2026 Midterm Election</a></td><td>election workers + threats to</td><td>Relevant</td></tr>
+          <tr><td>MEDIUM</td><td>31 Jul 2024</td><td><a href="https://www.ic3.gov/PSA/2024/PSA240731" rel="noopener">DDoS Attacks: Could Hinder Access to Election Information, Would Not Prevent Voting</a></td><td>ddos + election</td><td>Relevant</td></tr>
+          <tr><td>HIGH</td><td>12 Jan 2024</td><td><a href="https://www.ic3.gov/PSA/2024/PSA240112" rel="noopener">Malicious Actors Threaten U.S. Synagogues, Schools, Hospitals, and Other Institutions With Bomb Threats</a></td><td>bomb threats + hospitals + schools + threaten</td><td>Relevant</td></tr>
+          <tr><td>HIGH</td><td>15 Jan 2021</td><td><a href="https://www.ic3.gov/PSA/2021/PSA210115" rel="noopener">Iranian Cyber Actors Continue to Threaten US Election Officials</a></td><td>election officials + threaten</td><td>Relevant</td></tr>
+        </tbody></table></div>
+        <p>A line from the pipeline looks like this (level, date, source, headline, the words that matched, link):</p>
+        <pre class="alerts mono">[HIGH] 2026-10-23 | ic3_psa | Suspicious Letters Containing White Powder Mailed to State and Local Election Officials, Media Organization... | why: election officials + state and local + white powder | https://www.ic3.gov/PSA/2026/PSA261023-2
+[HIGH] 2026-10-15 | ic3_psa | FBI Cautions About Threats to Election Workers Ahead of the November 2026 Midterm Election | why: election workers + threats to | https://www.ic3.gov/PSA/2026/PSA261015
+[MEDIUM] 2024-07-31 | ic3_psa | DDoS Attacks: Could Hinder Access to Election Information, Would Not Prevent Voting | why: ddos + election | https://www.ic3.gov/PSA/2024/PSA240731</pre>
+        <ol class="findings" start="4">
+          <li><span class="mono f__no">F-04</span><p><b>High for the misses; Medium for the labels.</b> The 9 misses were not random. Each had a plain reason, listed below. Most came from words the rules never contained, which is what you would expect from rules written without looking at real headlines. Two swatting advisories were missed because we asked for a named target next to &ldquo;swatting&rdquo;, although swatting is already an attack on a person or a public service.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Date</th><th>Source</th><th>Missed headline</th><th>Why v1 missed it</th><th>With v2</th></tr></thead><tbody>
+          <tr><td>7 Dec 2026</td><td>FBI</td><td><a href="https://www.fbi.gov/contact-us/field-offices/minneapolis/news/sioux-falls-woman-convicted-of-assaulting-a-federal-officer" rel="noopener">Sioux Falls Woman Convicted of Assaulting a Federal Officer</a></td><td>v1 had no word for assault on an officer.</td><td>Caught by v2</td></tr>
+          <tr><td>5 Dec 2026</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2026/PSA261205" rel="noopener">Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector</a></td><td>The headline says &ldquo;attacks against US government&rdquo;; no rule treats &ldquo;attacks&rdquo; as a trigger, in v1 or v2.</td><td>Still missed</td></tr>
+          <tr><td>16 Oct 2026</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2026/PSA261016" rel="noopener">Cyber Threat Actors Use a Variety of Techniques to Target Election and Campaign Officials</a></td><td>&ldquo;Target&rdquo; was not a trigger word in v1, only &ldquo;threaten&rdquo; and &ldquo;threats to&rdquo;.</td><td>Caught by v2</td></tr>
+          <tr><td>4 Aug 2026</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2026/PSA260804" rel="noopener">Ongoing Threats of Swatting and Indicators for Community Members</a></td><td>v1 required a named target next to &ldquo;swatting&rdquo;; the headline names none.</td><td>Caught by v2</td></tr>
+          <tr><td>19 Dec 2025</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2025/PSA251219" rel="noopener">Senior U.S. Officials Continue to be Impersonated in Malicious Messaging Campaign</a></td><td>&ldquo;Impersonated&rdquo; was not a trigger word.</td><td>Caught by v2</td></tr>
+          <tr><td>15 May 2025</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener">Senior US Officials Impersonated in Malicious Messaging Campaign</a></td><td>&ldquo;Impersonated&rdquo; was not a trigger word.</td><td>Caught by v2</td></tr>
+          <tr><td>29 Apr 2025</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2025/PSA250429" rel="noopener">Threat Actors Use "Swatting" to Target Victims Nationwide</a></td><td>Same: &ldquo;swatting&rdquo; with no target word in the headline.</td><td>Caught by v2</td></tr>
+          <tr><td>15 Aug 2024</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2024/PSA240815" rel="noopener">Just So You Know: Ransomware Disruptions during Voting Periods Will Not Impact the Security and Resiliency of Vote Casting or Counting</a></td><td>v1 knew &ldquo;election&rdquo; but not &ldquo;voting&rdquo;.</td><td>Caught by v2</td></tr>
+          <tr><td>17 Feb 2021</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2021/PSA210217" rel="noopener">Telephony Denial of Service Attacks Can Disrupt Emergency Call Center Operations</a></td><td>&ldquo;Denial of service&rdquo; and &ldquo;emergency call&rdquo; were in neither list.</td><td>Caught by v2</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="5">
+          <li><span class="mono f__no">F-05</span><p><b>High for the counts; not a fair test.</b> After adding triggers for those misses, v2 raised 15 alerts, 13 relevant (precision 87%, interval 62% to 96%) and caught 13 of 14 (recall 93%, interval 69% to 99%). We tuned v2 on these same headlines, so these figures are optimistic and show only that the misses were fixable. The two false alerts are below. Broadening the rules cost two false alerts for eight extra catches; each new trigger word is a trade of that kind.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Date</th><th>Source</th><th>False alert from v2</th><th>Why it matched</th></tr></thead><tbody>
+          <tr><td>9 Mar 2026</td><td>IC3</td><td><a href="https://www.ic3.gov/PSA/2026/PSA260309" rel="noopener">Criminals Impersonating City and County Officials in Phishing Emails for Planning and Zoning Permits</a></td><td>city + county + impersonating</td></tr>
+          <tr><td>9 Dec 2026</td><td>FBI</td><td><a href="https://www.fbi.gov/contact-us/field-offices/kansascity/news/former-ray-county-sheriff-pleads-guilty-to-assaulting-pre-trial-detainee" rel="noopener">Former Ray County Sheriff Pleads Guilty to Assaulting Pre-Trial Detainee</a></td><td>assaulting + county</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="6">
+          <li><span class="mono f__no">F-06</span><p><b>High.</b> The test is really a test of one source. 13 of the 14 relevant headlines are IC3 advisories, and IC3 supplied 150 of the 348 headlines over almost six years. The FBI press page and the Justice Department page, by contrast, gave only the newest few days (FBI 7 to 10 December, DOJ 10 to 11 December), and the browser could read only the first page of the Justice Department list (see F-08). The 14 labelled threats say little about how the rules would do on those sources, where most news is prosecutions, not warnings.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High for what was tested.</b> The script saves the address of every item it has seen. Two later runs, at 21:14 and 21:17 UTC on 11 December, each re-read all pages and raised no new item and no new alert. That shows the saved list stops repeat alerts. It does not show that new threats are caught, because nothing new was published in those few minutes.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>High.</b> In our first run the script, which then had no stop rule, asked the Justice Department for nine further listing pages and got no items from any of them (the report file of that run was overwritten by a later run, so this rests on our console log). We checked one by hand and it was refused with HTTP 403 (&ldquo;Access Denied&rdquo;). We did not push on. The script now stops asking any site after a 401, 403 or 429, and the configuration lists the Justice Department&rsquo;s first page only. The Justice Department coverage is therefore two days, not a history. A real deployment would use the department&rsquo;s own feeds or ask for access, not push past the block.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> How the rules would do on headlines we have not read. How the alerts compare with what a paid threat-intelligence service would raise. Whether headline-only matching misses threats described only in the body of an article, which it must, since we never opened one. Whether another person would label the 348 headlines the same way. How many relevant items exist on sources we did not read.</p></div>
+
+        <h2>What we did not build, and why</h2>
+        <p>The original idea for this work included watching for chatter, including doxxing, aimed at an organisation. We built none of that, on purpose. Finding doxxing chatter means reading forums, chat services and paste sites where the posts name private people: staff, family members, home addresses. Collecting that is collecting data about private people, often against the sites&rsquo; own terms, and for an organisation it should happen only on its instruction, with its lawyers&rsquo; sign-off, and with a rule for what to do with the names it turns up. We also do not visit sites we suspect of hosting stolen or harmful material (the rule behind every case on this site). So the public part is all we claim: reading what agencies say about threats against public bodies, in headlines, with links. The pipeline&rsquo;s structure (fetch, clean, de-duplicate, match, alert, remember) would carry a client&rsquo;s own sources, but we have not tested it on any.</p>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has <code>watchpost.py</code>, the two configuration files (the six sources and the watchlist v2) and the first watchlist (<code>watchlist_v1.json</code>), and the data from the final run: <code>items.jsonl</code> (all 348 headlines with their links and the alert, if any), the hand labels with the rule above (<code>labels.json</code>), the two evaluations and the run reports. Run <code>python watchpost.py run</code> to repeat the collection, <code>rematch</code> to apply a watchlist to saved items without touching the network, and <code>evaluate</code> to score a watchlist against the labels. You need Python 3.9 or later, <code>playwright</code> and <code>beautifulsoup4</code>. Headlines change daily, so a later run will not match ours.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Watchpost-pipeline-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/watchpost" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/watchpost.py"><span>watchpost.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>One snapshot of six listing pages, taken on 11 December 2026. Five of the six sources show only recent weeks or months, not the years IC3 shows.</span></li>
+          <li><span>Matching reads the headline and any teaser text the listing shows, which for most sources is none. It never reads an article.</span></li>
+          <li><span>One person wrote the rules and labelled the headlines, and labelled after seeing the first alerts. Precision and recall rest on 14 relevant items and 5 alerts, so the intervals are wide.</span></li>
+          <li><span>v2 was tuned on the data it is scored on. Treat v2&rsquo;s figures as an upper bound until it has run on new headlines.</span></li>
+          <li><span>We read each site&rsquo;s robots.txt. We did not read each agency&rsquo;s terms of use for automated access. We copied no article text; the download holds headlines, dates and links only.</span></li>
+          <li><span>CISA refuses a plain scripted request and serves a browser. We read that as the site serving its public listing to ordinary browsers, as its robots.txt allows. If an agency objects, the source can be removed from the configuration in one line.</span></li>
+          <li><span>The pattern for finding article links is written per site and will break when a site changes its markup. The script then finds fewer items; it does not warn you beyond the item count in the run report.</span></li>
+          <li><span>Dates for the FBI press page rest on two cross-checks (F-02).</span></li>
+          <li><span>No one reviewed this page, and we contacted none of the agencies.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ul class="cs-list">
+          <li><span>FBI IC3, <a href="https://www.ic3.gov/PSA" rel="noopener">Public Service Announcements</a>, with the yearly archive pages for 2021 to 2025, and its robots.txt. Each alert and each missed headline above links to its own advisory.</span></li>
+          <li><span>UK NCSC, <a href="https://www.ncsc.gov.uk/section/keep-up-to-date/ncsc-news" rel="noopener">News</a>.</span></li>
+          <li><span>US CISA, <a href="https://www.cisa.gov/news-events/news" rel="noopener">News</a>, and its <a href="https://www.cisa.gov/robots.txt" rel="noopener">robots.txt</a>.</span></li>
+          <li><span>FBI, <a href="https://www.fbi.gov/news/press-releases" rel="noopener">Press releases</a>.</span></li>
+          <li><span>Europol, <a href="https://www.europol.europa.eu/media-press/newsroom" rel="noopener">Newsroom</a>, ten listing pages.</span></li>
+          <li><span>US Department of Justice, <a href="https://www.justice.gov/news" rel="noopener">News</a>, first page only.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A repeatable, polite pipeline from six agency newsrooms to short, sourced alerts, a documented reason for using a browser, and a hand-labelled measure of its misses that shows the first rules were precise but blind to most of what they should have caught.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>An alert that is never wrong but sees a third of the threats gives false comfort, and an alert that fires on everything gets ignored. We can build the same pipeline around the sources you choose, write the watchlist with you before looking at any data, measure it against your own labelled examples, and keep a record of what it misses. We would not collect posts about private people without your written instruction and legal advice.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
