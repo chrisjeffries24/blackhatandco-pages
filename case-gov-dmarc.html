@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>93% of Federal Mail Domains Ask Inboxes to Reject Spoofed Email. The Rest of .gov: 40% | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated email-security survey. We asked public DNS about all 17,244 domains in the US .gov registry and counted, by type of government, how many tell receivers to reject or quarantine spoofed email. Totals only: we name no domain.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-gov-dmarc.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="93% of Federal Mail Domains Ask Inboxes to Reject Spoofed Email. The Rest of .gov: 40% | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated email-security survey. We asked public DNS about all 17,244 domains in the US .gov registry and counted, by type of government, how many tell receivers to reject or quarantine spoofed email. Totals only: we name no domain.">
+<meta property="og:url" content="https://blackhatandco.com/case-gov-dmarc.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/gov-dmarc-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/gov-dmarc-share.jpg">
+<meta name="twitter:title" content="93% of Federal Mail Domains Ask Inboxes to Reject Spoofed Email. The Rest of .gov: 40% | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated email-security survey. We asked public DNS about all 17,244 domains in the US .gov registry and counted, by type of government, how many tell receivers to reject or quarantine spoofed email. Totals only: we name no domain.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+<style>.cs-body code{overflow-wrap:anywhere}</style>
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0512 &mdash; Email security</p>
+      <h1 id="csTitle" class="h1 h1--long">93% of federal mail domains ask inboxes to reject spoofed email.<br><span class="red">The rest of .gov: 40%.</span></h1>
+      <p class="lede">On 11 December 2026 we asked public DNS about every domain in the US .gov registry: 17,244 of them. 13,399 publish a mail server. Of those, 42.3% tell the world&rsquo;s inboxes to quarantine or reject mail that fails a spoofing check, and 7,728 do not. Federal agency domains, which a 2017 directive covers, are at 93%. All other governments are at 40%. We name no domain, sent no email and touched no mail server.</p>
+      <figure class="cs-cover"><img src="/img/cases/gov-dmarc.jpg" alt="Five different letterboxes in a row beside a driveway: a brick pillar box with a round hole, and four metal boxes of different shapes and colours"><figcaption class="credit mono">Photo: <a href="https://commons.wikimedia.org/wiki/File:NZ_letter_box_27b.jpg" rel="noopener">Sarang</a>, public domain via Wikimedia Commons, cropped. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The owners of US .gov domains: federal agencies, states, counties, cities, tribes, school and special districts. All are public bodies. We name no domain and no body, and we show only totals for groups of 20 domains or more. We attribute nothing to any attacker.</dd></div>
+          <div><dt>What</dt><dd>For each .gov domain, whether it publishes a mail server, whether it has a DMARC policy (the public instruction that tells receivers what to do with mail that fails a spoofing check), what that policy says, and whether it has an SPF record.</dd></div>
+          <div><dt>When</dt><dd>The registry&rsquo;s list was downloaded at 19:59 UTC on 11 December 2026. The lookups ran from 20:02 to 20:33 UTC that evening.</dd></div>
+          <div><dt>Where</dt><dd>The United States. The questions went to two public DNS resolvers (Cloudflare and Google), not to the governments&rsquo; own servers.</dd></div>
+          <div><dt>Why it matters</dt><dd>Anyone can write any address in the &ldquo;From&rdquo; line. Without an enforcing policy, a receiving inbox is not asked to stop mail that falsely claims to come from a government, whether city hall or a federal agency.</dd></div>
+          <div><dt>How we know</dt><dd>The registry&rsquo;s own public list (CC0) and about 52,000 public DNS questions. We never connected to a website or mail server.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>17,244</strong><span>.gov domains in the registry&rsquo;s list; 13,399 publish a mail server</span></li>
+          <li><strong>42.3%</strong><span>of those ask receivers to quarantine or reject spoofed mail</span></li>
+          <li><strong>93.4%</strong><span>of federal executive-branch mail domains do; 40.3% of all other governments</span></li>
+          <li><strong>5,170</strong><span>city mail domains do not, two-thirds of all that do not</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated email-security survey</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only: the .gov registry&rsquo;s list and public DNS. No mail was sent and nothing was tested against a live mailbox.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. DNS changes daily, so a later run gives different totals.</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by anyone else. Nobody was contacted, and nothing was sent to any government or to CISA.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> Across every US .gov domain, how many have told the world&rsquo;s inboxes to reject mail that fails a spoofing check, how does that differ by type of government, and does the 2017 federal directive show in the numbers?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Read the licence first. The registry publishes the full list of .gov domains under CC0 (see Sources). We downloaded it, with its type for each domain, and kept the file.</span></li>
+          <li><span>For every domain we asked a public DNS resolver three questions: its mail servers (MX), its DMARC record (the TXT record at <code>_dmarc.</code> followed by the domain) and its other TXT records, from which we read the SPF record.</span></li>
+          <li><span>Wherever a resolver answered with a failure, we asked again and then asked a second resolver. A persistent failure is counted as a failure of the domain&rsquo;s own DNS (finding F-08), never as &ldquo;no record&rdquo;. For those we also asked again with DNSSEC checking switched off, to see why.</span></li>
+          <li><span>Classified each DMARC record as <em>reject</em>, <em>quarantine</em> (both enforce), <em>p=none</em> (monitor only), <em>no record</em> or <em>invalid</em>, and counted by type of government. Any group of fewer than 20 domains is left out of every by-type table.</span></li>
+          <li><span>Kept the per-domain results in a private file. It names domains, so we publish only its SHA-256 fingerprint and the totals. The script and the registry list are in the download, so anyone can rerun the scan and check our totals.</span></li>
+        </ul>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the numbers come straight from the DNS answers we recorded. <b>Medium</b> means consistent with the facts but another explanation fits. <b>Low</b> means a guess we think worth testing. A domain is called &ldquo;enforcing&rdquo; when its policy is quarantine or reject.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> Of the 17,244 listed domains, 17,242 gave us usable answers and 2 failed twice in our own lookups and were set aside. Of the 17,242: 316 (1.8% of the list) could not be resolved by either resolver (F-08), 3 do not exist in DNS at all, and 16,923 resolve normally. Of those 16,923, 13,399 publish a mail server, 3,486 publish none and 38 publish the explicit &ldquo;no mail here&rdquo; marker. The headline numbers below are for the 13,399 that publish a mail server, because those are the domains whose mail people receive.</p></li>
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> Of the 13,399 mail-declaring domains, 2,493 (18.6%) publish a reject policy, 3,178 (23.7%) quarantine, 3,486 (26.0%) have a record that only monitors (p=none), 4,195 (31.3%) have no DMARC record at the name we checked, and 47 (0.4%) have a record that receivers would ignore. So 5,671 (42.3%) ask inboxes to act on spoofed mail and 7,728 (57.7%) do not. For those, a spoofed message from the domain is not blocked by a receiver that follows DMARC; some receivers apply their own filters, and we sent no test mail, so we have not shown that any spoof reaches an inbox.</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>High for the numbers; Medium on the cause.</b> The federal executive branch stands apart. Of its 529 mail-declaring domains, 494 (93.4%) enforce, 473 of them at reject. Of the 12,816 mail-declaring domains of all other governments, 5,160 (40.3%) enforce and 2,007 (15.7%) are at reject. In 2017 CISA&rsquo;s <a href="https://www.cisa.gov/news-events/directives/bod-18-01-enhance-email-and-web-security" rel="noopener">BOD 18-01</a> required agencies to set DMARC to reject for all second-level domains within a year (by 16 October 2018) and to send aggregate reports to DHS. 989 of the 1,140 federal executive domains that resolve (86.8%) name DHS&rsquo;s reporting address, against 20 domains anywhere else. The gap fits a mandate, but it also fits the central reporting and support that come with one, which we did not measure, so we do not claim the directive alone explains it. Eight years after the deadline, 118 of 1,140 federal executive domains are still not at reject: 72 have no record, 16 only monitor, 23 quarantine and 7 have an invalid record.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>High.</b> Outside the federal executive branch the numbers are fairly even and low. Counties are the best of the large groups (46.5% enforcing), then states and territories (42.7%), cities (38.3%) and special districts (37.4%). Cities are the largest group by far: 8,381 mail-declaring domains, of which 5,170 do not enforce. That is 66.9% of all 7,728 non-enforcing mail domains in .gov. Federal legislative-branch domains (29.3% enforcing, 41 domains) sit below most local governments; we did not find BOD 18-01 naming them. Small groups, such as the 45 school districts and the 24 interstate bodies, move a lot with a few domains, so read them loosely.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Domain type</th><th>Mail-declaring domains</th><th>Reject</th><th>Quarantine</th><th>Monitor only (p=none)</th><th>No record</th><th>Enforcing</th></tr></thead><tbody>
+          <tr><td>Federal - Executive</td><td>529</td><td>89.4%</td><td>4.0%</td><td>2.8%</td><td>3.2%</td><td><b>93.4%</b></td></tr>
+          <tr><td>Federal - Legislative</td><td>41</td><td>22.0%</td><td>7.3%</td><td>31.7%</td><td>39.0%</td><td><b>29.3%</b></td></tr>
+          <tr><td>State or territory</td><td>705</td><td>22.6%</td><td>20.1%</td><td>28.9%</td><td>27.8%</td><td><b>42.7%</b></td></tr>
+          <tr><td>County</td><td>2,499</td><td>19.5%</td><td>27.0%</td><td>26.4%</td><td>26.8%</td><td><b>46.5%</b></td></tr>
+          <tr><td>City</td><td>8,381</td><td>13.7%</td><td>24.6%</td><td>27.0%</td><td>34.4%</td><td><b>38.3%</b></td></tr>
+          <tr><td>Tribal</td><td>253</td><td>20.2%</td><td>24.9%</td><td>28.5%</td><td>26.5%</td><td><b>45.1%</b></td></tr>
+          <tr><td>Special district</td><td>909</td><td>15.3%</td><td>22.1%</td><td>25.3%</td><td>36.9%</td><td><b>37.4%</b></td></tr>
+          <tr><td>School district</td><td>45</td><td>26.7%</td><td>24.4%</td><td>33.3%</td><td>13.3%</td><td><b>51.1%</b></td></tr>
+          <tr><td>Interstate</td><td>24</td><td>25.0%</td><td>12.5%</td><td>37.5%</td><td>25.0%</td><td><b>37.5%</b></td></tr>
+          <tr><td><b>All mail-declaring domains</b></td><td><b>13,399</b></td><td>18.6%</td><td>23.7%</td><td>26.0%</td><td>31.3%</td><td><b>42.3%</b></td></tr>
+        </tbody></table></div>
+        <p class="mono">Shares are of each group&rsquo;s mail-declaring domains. Rows do not add to 100% because a small number of records are invalid. Federal judicial-branch domains are not shown: the group is too small once split.</p>
+        <ol class="findings" start="5">
+          <li><span class="mono f__no">F-05</span><p><b>High for the count; Low on why.</b> 3,486 mail-declaring domains (26.0%) have published a DMARC record but set it to monitor only. A p=none policy asks receivers to do nothing except send reports, and is meant as a first step. We cannot tell how long each has been there, so we cannot say how many are on the way to enforcement and how many have stopped.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>High.</b> Almost everyone has the older check, SPF, and fewer have the one that matters. 94.4% of mail-declaring domains publish an SPF policy ending in fail or softfail, against 42.3% that enforce DMARC. Only 484 (3.6%) have neither. SPF checks the hidden sender address used between mail servers, not the &ldquo;From&rdquo; address a person sees, so on its own it does not stop a message that shows a government&rsquo;s name. DMARC is what ties the two together (<a href="https://www.rfc-editor.org/rfc/rfc7489" rel="noopener">RFC 7489</a>). 6,750 mail-declaring domains (50.4%) publish a reporting address, so about half would at least receive reports of spoofing.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High for the numbers; Medium on the risk.</b> 3,524 resolving domains publish no mail server or an explicit &ldquo;no mail&rdquo; marker. They are mostly websites. A domain that sends no mail can still be named as the sender of fake mail, and a reject policy is the way to say &ldquo;nothing real ever comes from here&rdquo;. Federal executive domains do this: 90.2% of their 611 no-mail domains enforce. For other governments the share is much lower (table below), and for states and territories it is 7.1% of 748 no-mail domains.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Domain type (no mail server published)</th><th>Domains</th><th>Enforcing</th><th>Of which reject</th></tr></thead><tbody>
+          <tr><td>Federal - Executive</td><td>611</td><td>90.2%</td><td>89.9%</td></tr>
+          <tr><td>Federal - Legislative</td><td>76</td><td>44.7%</td><td>39.5%</td></tr>
+          <tr><td>State or territory</td><td>748</td><td>7.1%</td><td>6.1%</td></tr>
+          <tr><td>County</td><td>520</td><td>15.4%</td><td>9.4%</td></tr>
+          <tr><td>City</td><td>1,244</td><td>17.0%</td><td>5.8%</td></tr>
+          <tr><td>Tribal</td><td>34</td><td>17.6%</td><td>14.7%</td></tr>
+          <tr><td>Special district</td><td>243</td><td>15.6%</td><td>7.0%</td></tr>
+          <tr><td>School district</td><td>29</td><td>17.2%</td><td>17.2%</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="8">
+          <li><span class="mono f__no">F-08</span><p><b>High for the counts; Medium that they are lasting.</b> 316 domains (1.8% of the list) failed with a server error at both resolvers. For 302 of them the resolver&rsquo;s own explanation is &ldquo;No Reachable Authority&rdquo;: it could reach no name server that answered for the domain. For 14 the answer comes back once DNSSEC checking is switched off, so the DNSSEC records at the domain do not match what the .gov zone publishes for it; resolvers that check DNSSEC cannot reach them at all. By type: cities 149, counties 44, states and territories 44, federal executive 32, special districts 27, tribal 10; every other group fewer than 10. We scanned once, and the SERVFAIL checks ran within minutes of the scan, so some of these may be short outages. Mail to these domains cannot be delivered while they fail, and we could not assess their DMARC at all, so they are in none of the percentages above.</p></li>
+          <li><span class="mono f__no">F-09</span><p><b>Medium for what the record says; Low for what receivers do with it.</b> The registry itself publishes a DMARC record for the whole .gov zone: <code>v=DMARC1; p=reject; sp=none; np=reject; rua=mailto:dotgov_dmarc@cisa.dhs.gov; psd=y</code> (queried at 20:02 UTC). It uses the <a href="https://www.rfc-editor.org/rfc/rfc9091" rel="noopener">public suffix extension</a> of DMARC. As we read it, np=reject asks receivers to reject mail from .gov names that do not exist, and sp=none asks for no action on registered domains that have no record of their own. The published extension (RFC 9091, experimental) is now marked obsolete in favour of a newer document, and we did not test how any receiver treats the record. We therefore count a domain with no record of its own as not enforcing, and we say so.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> Whether any spoofed message would actually reach an inbox: we sent none, and receivers add their own filters. Whether a domain&rsquo;s mail provider signs its mail (DKIM), which needs a selector we do not know. The policy for subdomains (the <code>sp</code> tag) and the percentage tag (<code>pct</code>), which we read but do not weigh. Whether a domain with a mail server is used for mail at all, or whether a domain with none still accepts it. Who owns or runs any domain: types are the registry&rsquo;s own labels, and we did not check them. How long any domain has been at its current policy. And which domains: we kept the per-domain file private, so a reader cannot pick out a particular government from this page.</p></div>
+
+        <h2>Timeline (UTC)</h2>
+        <div class="studytable"><table><thead><tr><th>When</th><th>Event</th><th>Source</th></tr></thead><tbody>
+          <tr><td>16 Oct 2017</td><td>CISA issues BOD 18-01: DMARC at least p=none within 90 days and p=reject within a year</td><td>CISA</td></tr>
+          <tr><td>16 Oct 2018</td><td>One-year deadline for p=reject on all federal second-level domains</td><td>CISA, BOD 18-01</td></tr>
+          <tr><td>10 Dec 2026 23:58</td><td>Last change to the registry&rsquo;s published list before our copy</td><td>cisagov/dotgov-data commit</td></tr>
+          <tr><td>11 Dec 2026 19:59</td><td>Our copy of the list downloaded (17,244 domains)</td><td>Our own record</td></tr>
+          <tr><td>11 Dec 2026 20:02&ndash;20:33</td><td>Lookups for every domain</td><td>Cloudflare and Google DNS</td></tr>
+          <tr><td>11 Dec 2026 20:36&ndash;20:38</td><td>Second look at the 316 failing domains, with DNSSEC checking on and off</td><td>Cloudflare DNS</td></tr>
+        </tbody></table></div>
+
+        <h2>Indicators</h2>
+        <p>None. This case names no domain, address or file. The only literal record is the registry&rsquo;s own, in F-09.</p>
+
+        <h2>Tactics (MITRE ATT&amp;CK)</h2>
+        <ul class="cs-list">
+          <li><span><a href="https://attack.mitre.org/techniques/T1566/" rel="noopener">T1566 Phishing</a>. Medium. Mail that falsely carries a government&rsquo;s name is an obvious lure for phishing, and a domain that does not ask receivers to reject it makes the lure easier. We observed the missing policy, not any phishing, and we map no sub-technique.</span></li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has <code>govdmarc.py</code>, the registry list as we received it with the time we fetched it, the totals (<code>summary.json</code>), the SERVFAIL diagnosis, the registry&rsquo;s own record, the logs of each run and the SHA-256 fingerprint of the private per-domain file. Run <code>scan</code> on the list and then <code>summarise</code> to reproduce the totals. The scan makes about 52,000 DNS queries, so it takes roughly half an hour. DNS changes daily, so a later run will differ.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Gov-DMARC-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/gov-dmarc-count" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/govdmarc.py"><span>govdmarc.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>One list, scanned once, on one evening, from two public resolvers. A different day would give different numbers.</span></li>
+          <li><span>&ldquo;Enforcing&rdquo; means a quarantine or reject policy is published at the domain. It says what the owner asked receivers to do, not what any receiver does. We never tested a spoof.</span></li>
+          <li><span>We checked the DMARC record at the registered domain only. The registry&rsquo;s list holds registered domains, not subdomains, so this is the right name, but a mail-sending subdomain with its own policy is outside what we measured.</span></li>
+          <li><span>&ldquo;Publishes a mail server&rdquo; is read from MX records alone. Some domains that publish none may still take mail, and some that publish one may not use it.</span></li>
+          <li><span>Domain types are the registry&rsquo;s labels as registrants gave them. Some federal executive entries may not be agencies the directive covers, and we did not check each one.</span></li>
+          <li><span>Groups of fewer than 20 domains are hidden from every by-type table, and failing-domain counts under 10 are not shown by type. The totals still include them.</span></li>
+          <li><span>The per-domain results file names domains and is private. Our totals can be checked by rerunning the script on the list, and the fingerprint shows we have not changed the file since the scan.</span></li>
+          <li><span>2 domains failed twice in our own lookups and are excluded; 316 failed at both resolvers and are reported separately.</span></li>
+          <li><span>The DMARC standard we cite (RFC 7489) is marked obsolete in favour of newer documents. We checked the policy values and tags we use against it and did not test the newer rules for finding a policy.</span></li>
+          <li><span>No reports were sent and no one reviewed this page. Fixing a policy is the owner&rsquo;s decision, and we have named nobody to fix.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ul class="cs-list">
+          <li><span>.gov registry data: <a href="https://github.com/cisagov/dotgov-data" rel="noopener">cisagov/dotgov-data</a>, <code>current-full.csv</code>, licensed CC0 1.0 (its LICENSE file). Downloaded at 19:59 UTC on 11 December 2026 and included in the download.</span></li>
+          <li><span>CISA, <a href="https://www.cisa.gov/news-events/directives/bod-18-01-enhance-email-and-web-security" rel="noopener">BOD 18-01: Enhance Email and Web Security</a>, 16 October 2017. The page does not state whether the directive is still in force; we cite it for what it required.</span></li>
+          <li><span>DMARC: <a href="https://www.rfc-editor.org/rfc/rfc7489" rel="noopener">RFC 7489</a> (tags p, sp, pct, rua, and policy discovery) and <a href="https://www.rfc-editor.org/rfc/rfc9091" rel="noopener">RFC 9091</a> (public suffix domains, the np tag). Both pages say they are obsolete and point to newer documents.</span></li>
+          <li><span>DNS over HTTPS: <a href="https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/" rel="noopener">Cloudflare JSON API</a> and <a href="https://developers.google.com/speed/public-dns/docs/doh/json" rel="noopener">Google Public DNS JSON API</a>.</span></li>
+          <li><span>MITRE ATT&amp;CK <a href="https://attack.mitre.org/techniques/T1566/" rel="noopener">T1566</a>.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A repeatable, totals-only measurement of email-spoofing protection across every US .gov domain, showing a 93% to 40% gap between federal executive agencies and the rest of government, with confidence on each claim and a list of what we could not see.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>If your organisation&rsquo;s name can be written in a &ldquo;From&rdquo; line without anything asking inboxes to stop it, your staff, customers and suppliers can be written to in your name. We measure that from public DNS without touching your mail, and can do the same for a set of your suppliers, branches or peers, reported as totals so no one is singled out.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
