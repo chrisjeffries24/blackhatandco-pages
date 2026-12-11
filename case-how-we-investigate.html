@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Never Open the Site. Here Is What That Costs Us. | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated methodology note. The twelve rules we follow when investigating scam infrastructure from public data without touching it, where each was tested in our first two case files, what it cost us, and the mistakes we caught.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-how-we-investigate.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="We Never Open the Site. Here Is What That Costs Us. | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated methodology note. The twelve rules we follow when investigating scam infrastructure from public data without touching it, where each was tested in our first two case files, what it cost us, and the mistakes we caught.">
+<meta property="og:url" content="https://blackhatandco.com/case-how-we-investigate.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/how-we-investigate-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/how-we-investigate-share.jpg">
+<meta name="twitter:title" content="We Never Open the Site. Here Is What That Costs Us. | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated methodology note. The twelve rules we follow when investigating scam infrastructure from public data without touching it, where each was tested in our first two case files, what it cost us, and the mistakes we caught.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0510 &mdash; Methodology</p>
+      <h1 id="csTitle" class="h1 h1--long">We never open the site.<br><span class="red">Here is what that costs us.</span></h1>
+      <p class="lede">Two case files in, we follow twelve rules for looking at scam infrastructure without touching it. This page lists them, shows where each was tested in cases <a href="/case-teams-names-bank-kit.html">0508</a> and <a href="/case-free-host-phishing.html">0509</a>, and says what it cost: things we could not see, and mistakes we caught before publishing.</p>
+      <figure class="cs-cover"><img src="/img/cases/how-we-investigate.jpg" alt="A uniformed observer in a beret holding binoculars, photographed in black and white in the 1940s"><figcaption class="credit mono">Photo: Goodchild A (F/O), <a href="https://commons.wikimedia.org/wiki/File:The_Royal_Observer_Corps,_1939-1945._CH11345.jpg" rel="noopener">Royal Air Force official photographer</a>, public domain via Wikimedia Commons, cropped. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Blackhat &amp; Co. No client and no target. The rules are aimed at organisations and campaigns, never at private people.</dd></div>
+          <div><dt>What</dt><dd>The rules we follow when we investigate phishing and other scam infrastructure from public data, with the evidence for each from our own work.</dd></div>
+          <div><dt>When</dt><dd>Written on 11 December 2026 from our first two case files. Terms and services we cite were read that day and can change.</dd></div>
+          <div><dt>Where</dt><dd>Nowhere in particular. The questions go to four public services run by others: a registration lookup, a public DNS resolver, a certificate log and a public page-scan index.</dd></div>
+          <div><dt>Why it matters</dt><dd>Anyone hiring an investigator should know it will not tip off the other side, break a data licence or name the wrong person, and should know what that caution costs.</dd></div>
+          <div><dt>How we know</dt><dd>From the records of our own two cases. Each rule links to the page or script where it was used.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>0</strong><span>suspect sites visited, in either case</span></li>
+          <li><strong>1 of 3</strong><span>phishing feeds we weighed were usable under their terms</span></li>
+          <li><strong>2</strong><span>public scripts anyone can rerun</span></li>
+          <li><strong>4</strong><span>abuse emails sent, each approved before it went</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated methodology note</dd></div>
+          <div><dt>SOURCES</dt><dd>Our own two case files, and each service&rsquo;s own documentation or terms.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. We will add rules as later cases test them.</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by anyone else. Nobody named was contacted.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> Which rules let us find out about a scam site from public data, without visiting it or leaving a trace on it, and what do those rules cost in what we can honestly say?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Went back through the two published cases and their scripts and wrote down every decision about how to look, what to trust and whom to tell.</li>
+          <li>Turned each decision into a rule only where we could point to the place it was used and what it changed.</li>
+          <li>Re-read the terms and documentation of every service we name, on 11 December 2026, instead of relying on memory. Where a page did not say what we remembered, we left the claim out.</li>
+          <li>Wrote down what each rule costs: a question it stops us answering, or work it adds.</li>
+        </ul>
+
+        <h2>The rules</h2>
+        <p class="mono">Each rule says what we do, why, where it was tested and what it costs. Confidence here is about the evidence from our own two cases: <b>High</b> means we saw it matter, <b>Medium</b> means it is reasoned and consistent with what we saw, <b>Low</b> means it is our practice but untested.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">R-01</span><p><b>High.</b> <b>We never open the suspect site.</b> The operator can log who visits and can show different people different pages, and an unknown page can be hostile to the visitor. In case 0508 a scan at 13:28 UTC recorded a harmless-looking company page on a domain that had shown a bank login page about an hour earlier; a visit of ours would have seen one page and could not have told us which kind of site it was (<a href="/case-teams-names-bank-kit.html">0508, F-07</a>). Cost: in case 0509 we could not say what the cpanel.site hostnames on one server showed a visitor (their responses were a median of 28 bytes), and we say so (<a href="/case-free-host-phishing.html">0509, F-05</a>).</p></li>
+          <li><span class="mono f__no">R-02</span><p><b>High.</b> <b>We ask third parties, and we know what each can and cannot say.</b> The table below gives the four. Because DNS questions go to a public resolver over HTTPS, our address does not reach the suspects&rsquo; own name servers. Cost: every one of these services can see our questions. They are ordinary, publicly documented services, and we keep our own details out of the requests (R-12), but it is not invisible.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Service</th><th>What it answers</th><th>What it cannot</th><th>Used in</th></tr></thead><tbody>
+          <tr><td><a href="https://rdap.org/" rel="noopener">RDAP</a> (registration lookup)</td><td>When a domain was registered, the registrar, name servers; who holds an IP range and its abuse contact</td><td>Who is behind a domain. Names are often hidden, and we do not look for them</td><td>0508, 0509</td></tr>
+          <tr><td><a href="https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/" rel="noopener">Cloudflare DNS over HTTPS</a></td><td>What a name points to now; whether a wildcard really resolves to a server</td><td>History. It shows today&rsquo;s answer only</td><td>0508, 0509</td></tr>
+          <tr><td><a href="https://sslmate.com/certspotter" rel="noopener">Cert Spotter</a> (certificate logs)</td><td>When certificates were issued, and for which names</td><td>Whether a site is malicious. A certificate says a name was added somewhere, nothing more</td><td>0508</td></tr>
+          <tr><td><a href="https://urlscan.io/docs/api/" rel="noopener">urlscan.io search</a></td><td>What its own scanner saw, and when: title, status, files, server</td><td>What a visitor sees today. Saved page copies are shown only to logged-in users; our anonymous request got HTTP 403</td><td>0508, 0509</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="3">
+          <li><span class="mono f__no">R-03</span><p><b>High.</b> <b>A listed address is a lead, not a verdict.</b> The free list we use says in <a href="https://phishunt.io/tos/" rel="noopener">its own terms</a> that entries are suspicion. The check went both ways. In 0508 the list rated three domains &ldquo;noise&rdquo; while public scans showed a copy of a bank login page on each. In 0509 a sample of 80 listed addresses included a default web-server welcome page and a page whose title was just another site&rsquo;s address. Cost: we cannot publish &ldquo;these 393 are phishing&rdquo;; we publish &ldquo;these 393 were listed&rdquo;.</p></li>
+          <li><span class="mono f__no">R-04</span><p><b>High.</b> <b>We read a feed&rsquo;s licence before we use it.</b> We are a commercial firm and we publish what we find. <a href="https://openphish.com/terms.html" rel="noopener">OpenPhish&rsquo;s terms</a> for its free feed bar use for commercial purposes (the list of examples includes threat intelligence) and bar passing the data to third parties without written consent. The <a href="https://abuse.ch/terms-of-use/" rel="noopener">abuse.ch terms</a> offer URLhaus free under fair-use limits sized for non-commercial purposes, and its API needs a personal key (<a href="https://abuse.ch/blog/community-first/" rel="noopener">abuse.ch announcement</a>). That left phishunt, which publishes under CC0. Cost: a smaller, plainer source. The plain-text feed we used in 0509 holds addresses only, with no listing times. On 11 December, MalwareBazaar&rsquo;s API also answered HTTP 401 without a key and ThreatFox&rsquo;s old export address answered 410 Gone, so we did not use them either.</p></li>
+          <li><span class="mono f__no">R-05</span><p><b>High.</b> <b>We keep every raw reply and write down the clock.</b> Each lookup is saved as received with the time we made it, so a finding can be checked after the site has gone. All times on our pages are UTC. A scan time is when the scanner ran, not when a page went live or came down, and we say that wherever it matters. Cost: bigger downloads (the 0509 archive holds 88 files) and no takedown timings.</p></li>
+          <li><span class="mono f__no">R-06</span><p><b>High.</b> <b>A failed lookup is never reported as &ldquo;nothing found&rdquo;.</b> Both scripts record a failure as a failure. This mattered in 0509: our first version tried to read saved page copies to check for a password field, got HTTP 403 for every one, and recorded each as &ldquo;unread&rdquo;. A silent version would have reported &ldquo;no password field&rdquo; for all of them. We dropped the check and the claim, and the script now says why the option is off (<a href="https://github.com/chrisjeffries24/free-host-phishing-count" rel="noopener">freehost.py</a>).</p></li>
+          <li><span class="mono f__no">R-07</span><p><b>High.</b> <b>We say how sure we are, and what we could not see.</b> Every finding carries High, Medium or Low, defined on the page, and every case has a plain note on what we could not see. In 0509 the two Singapore servers carry brand-named hostnames (High) but the pages were nearly empty when scanned, so that they are phishing is only Medium. In 0508 the same-operator link between three domains is Medium, and we say we do not know who.</p></li>
+          <li><span class="mono f__no">R-08</span><p><b>High.</b> <b>We check every number against the data before it goes on the page, and we keep the corrections.</b> An early draft of 0508 overstated how many certificates had been issued; we recounted against the certificate logs and corrected it before publishing. Before 0509 went live we found that a draft called all 32 hostnames on one server brand-named when the count was 24 of 32, and that it described a table of 21 shared-hosting suffixes where our script holds 39 (21 of them appear in the list). Both were fixed against the data files. Cost: time, and the occasional smaller headline number than the first draft had.</p></li>
+          <li><span class="mono f__no">R-09</span><p><b>High.</b> <b>We aim at organisations and campaigns, not people.</b> We do not try to find who runs a site. 0508 says outright that we found no name, address or payment trail &ldquo;and we did not look for one&rdquo; (<a href="/case-teams-names-bank-kit.html">0508, F-05</a>). In 0509 we left out of the examples any address that looked as if it carried a person&rsquo;s name or handle, and we named the two server owners only because they appear in public registration records, with a line saying we have no evidence they knew. Cost: we never answer &ldquo;who did this?&rdquo;.</p></li>
+          <li><span class="mono f__no">R-10</span><p><b>High.</b> <b>We report only to a party that can act, at an address it publishes, and the wording is approved before it goes.</b> In 0508 we emailed the registrar and Banco do Brasil, using the address on the bank&rsquo;s own security page, and skipped Cloudflare because it had already put a warning page on the domains. In 0509 we emailed the owners of the two servers at the abuse contacts in their registration records. We did not file anything with Blogger or Vercel: <a href="https://www.blogger.com/report" rel="noopener">Blogger&rsquo;s form</a> takes one address per report, and <a href="https://vercel.com/abuse" rel="noopener">Vercel&rsquo;s abuse page</a> publishes no email address or batch route. Reports go out only after the page they link to is live. Cost: no replies so far and no way to time a takedown.</p></li>
+          <li><span class="mono f__no">R-11</span><p><b>Medium.</b> <b>We write indicators so they cannot be clicked, and we do not list what innocent sites share.</b> Domains and addresses are written with brackets. In 0508 we listed no IP addresses because the domains sat behind Cloudflare addresses that thousands of unrelated sites share. In 0509 we did list two server addresses, with a note that a cPanel server can host other customers and that the list is a lead for the owner, not a block list. Medium because the two cases made the opposite call and we judged each separately; we do not yet have a firmer test.</p></li>
+          <li><span class="mono f__no">R-12</span><p><b>Medium.</b> <b>We keep our own details out of the requests.</b> The scripts identify themselves with a generic name and version (<code>passive-pivot/1.0</code>, <code>freehost-count/1.0</code>), use no account and no key, pause between calls and back off when told to slow down. Medium because we have no way to see what the services keep.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What these rules cannot do.</strong> They cannot prove what a page shows a visitor, what happens to details typed into it, how victims are reached, or who is behind it. They cannot time a takedown. They depend on another party&rsquo;s scan having happened: a site nobody scanned is invisible to us, and a cluster can be bigger than the part we saw. A well-resourced investigator with legal authority and a safe lab can answer some of those questions by visiting. We do not, and a client who needs that answer should know it before hiring us.</p></div>
+
+        <h2>Where each rule was tested</h2>
+        <div class="studytable"><table><thead><tr><th>Rule</th><th>Case 0508 (bank kit)</th><th>Case 0509 (free hosting)</th></tr></thead><tbody>
+          <tr><td>R-01 Never open the site</td><td>Page content changed between scans (F-07)</td><td>cpanel.site pages with median 28-byte replies, content unknown (F-05)</td></tr>
+          <tr><td>R-03 Lead, not verdict</td><td>List rated them &ldquo;noise&rdquo;; scans said otherwise</td><td>Noise found in the sample (F-03)</td></tr>
+          <tr><td>R-04 Licence first</td><td>phishunt chosen over OpenPhish and URLhaus</td><td>Same feed; a copy is included in the repository, as its CC0 licence allows</td></tr>
+          <tr><td>R-06 Failure is not empty</td><td>Failed lookups reported as failures</td><td>HTTP 403 on page copies recorded as &ldquo;unread&rdquo;, claim dropped</td></tr>
+          <tr><td>R-08 Check numbers</td><td>Certificate counts corrected</td><td>Server counts and suffix count corrected</td></tr>
+          <tr><td>R-10 Report to who can act</td><td>Registrar and bank; Cloudflare skipped</td><td>Two server owners; two web forms not filed</td></tr>
+        </tbody></table></div>
+
+        <h2>Read the scripts</h2>
+        <p>Both scripts use only Python&rsquo;s standard library and contact none of the suspect sites. Each repository holds the script, a README with its limits, and the output from the case.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="https://github.com/chrisjeffries24/phishing-cluster-pivot" rel="noopener"><span>Case 0508 script</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/free-host-phishing-count" rel="noopener"><span>Case 0509 script</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li>These rules come from two cases. They are a record of what we do and why, not a standard anyone has reviewed.</li>
+          <li>Services change. We read every terms or documentation page cited on 11 December 2026. OpenPhish&rsquo;s terms say they may change; the others can too.</li>
+          <li>Our reading of a licence is not legal advice. A client with a legal question should ask a lawyer.</li>
+          <li>The confidence grades describe our own evidence. They are not statistics.</li>
+          <li>Passive is not invisible. The services we ask can see our questions, and we have not tried to find out what they keep.</li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ul class="cs-list">
+          <li>Our own case files: <a href="/case-teams-names-bank-kit.html">0508</a> and <a href="/case-free-host-phishing.html">0509</a>, with their data downloads.</li>
+          <li>Feed terms read on 11 December 2026: <a href="https://phishunt.io/tos/" rel="noopener">phishunt.io</a>, <a href="https://openphish.com/terms.html" rel="noopener">OpenPhish</a>, <a href="https://abuse.ch/terms-of-use/" rel="noopener">abuse.ch</a> and <a href="https://abuse.ch/blog/community-first/" rel="noopener">its authentication announcement</a>.</li>
+          <li>Services: <a href="https://rdap.org/" rel="noopener">RDAP</a>, <a href="https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/" rel="noopener">Cloudflare DNS over HTTPS (JSON)</a>, <a href="https://sslmate.com/certspotter" rel="noopener">Cert Spotter</a>, <a href="https://urlscan.io/docs/api/" rel="noopener">urlscan.io API</a>.</li>
+          <li>Reporting routes read on 11 December 2026: <a href="https://vercel.com/abuse" rel="noopener">Vercel abuse</a>, <a href="https://www.blogger.com/report" rel="noopener">Blogger report form</a>.</li>
+          <li>Scripts: <a href="https://github.com/chrisjeffries24/phishing-cluster-pivot" rel="noopener">phishing-cluster-pivot</a>, <a href="https://github.com/chrisjeffries24/free-host-phishing-count" rel="noopener">free-host-phishing-count</a>.</li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>Twelve working rules for investigating scam infrastructure from a distance, each tied to where it was used and what it cost, with the corrections we made along the way and a plain list of what the method cannot do.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>You are trusting an investigator with a live problem and often with a name. We tell you how we look, what we will not do, what we will not be able to tell you, and where we have been wrong before. If you need answers that only a visit can give, we will say so at the start.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
