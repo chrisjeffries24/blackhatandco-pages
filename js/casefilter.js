@@ -4,7 +4,7 @@
   if (!list) return;
   var cards = [].slice.call(list.querySelectorAll('.casecard[data-type]'));
   var LABEL = {
-    'phishing': 'Phishing infrastructure', 'threat-data': 'Threat data and exposure', 'actor': 'Threat actor profiles', 'influence': 'Influence operations',
+    'phishing': 'Phishing infrastructure', 'threat-data': 'Threat data and exposure', 'actor': 'Threat actor profiles', 'exposure': 'Exposure scans', 'influence': 'Influence operations',
     'method': 'Method and tooling', 'health': 'Health evidence'
   };
   var counts = {};

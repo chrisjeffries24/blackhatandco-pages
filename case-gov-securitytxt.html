@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1,321 Federal Domains. 30 Publish a Current security.txt | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated exposure-scan case. We asked every US federal .gov domain for its security.txt, the small public file that says who to tell about a security hole: 41 of 1,321 serve a valid one, 30 of them unexpired, and 89% of the pages that answered &ldquo;200 OK&rdquo; were not files at all. Totals only, no domain named.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-gov-securitytxt.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1,321 Federal Domains. 30 Publish a Current security.txt | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated exposure-scan case. We asked every US federal .gov domain for its security.txt, the small public file that says who to tell about a security hole: 41 of 1,321 serve a valid one, 30 of them unexpired, and 89% of the pages that answered &ldquo;200 OK&rdquo; were not files at all. Totals only, no domain named.">
+<meta property="og:url" content="https://blackhatandco.com/case-gov-securitytxt.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/gov-securitytxt-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/gov-securitytxt-share.jpg">
+<meta name="twitter:title" content="1,321 Federal Domains. 30 Publish a Current security.txt | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated exposure-scan case. We asked every US federal .gov domain for its security.txt, the small public file that says who to tell about a security hole: 41 of 1,321 serve a valid one, 30 of them unexpired, and 89% of the pages that answered &ldquo;200 OK&rdquo; were not files at all. Totals only, no domain named.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0517 &mdash; Exposure scan</p>
+      <h1 id="csTitle" class="h1 h1--long">1,321 federal domains.<br><span class="red">30 publish a current security.txt.</span></h1>
+      <p class="lede">If you find a hole in a US federal website, how do you find out who to tell? There is a small public file for that, <code>security.txt</code>, defined in RFC 9116 and served from a fixed address. We asked every federal <code>.gov</code> domain for it, once, over HTTPS, and counted what came back. 41 serve a valid one, 30 of those have not expired, and nearly nine in ten of the pages that answered &ldquo;200 OK&rdquo; were ordinary web pages, not files. We report totals only. No domain or agency is named.</p>
+      <figure class="cs-cover"><img src="/img/cases/gov-securitytxt.jpg" alt="A weathered wooden signpost with four carved arms in front of green gorse and a blue sky"><figcaption class="credit mono">Photo: &ldquo;Crossroads&rdquo; by <a href="https://www.flickr.com/photos/64097751@N00/1127762669" rel="noopener">Dominic&rsquo;s pics</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, via Flickr (cropped)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The 1,321 domains on the .gov registry&rsquo;s public list of federal domains (executive, legislative and judicial branch). We look at the domains as a group and name none of them, nor any agency, and no person was looked up.</dd></div>
+          <div><dt>What</dt><dd>Whether each domain serves a <code>security.txt</code> file, whether it has the two fields RFC 9116 says must be there, and whether it is out of date. One request per path, nothing else asked of any site.</dd></div>
+          <div><dt>When</dt><dd>One scan run on 11 December 2026, from 22:35 to 23:27 UTC. The list was downloaded the same evening.</dd></div>
+          <div><dt>Where</dt><dd>Public web addresses only: <code>/.well-known/security.txt</code>, then <code>/security.txt</code> if the first gave no file. No login, no form, no port scan, no other path.</dd></div>
+          <div><dt>Why it matters</dt><dd>A researcher who finds a flaw and cannot tell who to report it to is likely to stay quiet or go public. The file is the cheapest fix, and it is easy to count.</dd></div>
+          <div><dt>How we know</dt><dd>The rules and one amendment were written before the full scan and are in a file you can download. The script behind every number is public, and the summary it writes is the source for each figure on this page.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>1,321</strong><span>federal domains asked, once, over HTTPS</span></li>
+          <li><strong>41</strong><span>serve a valid security.txt (3.1%)</span></li>
+          <li><strong>30</strong><span>of those are current, not expired (2.3%)</span></li>
+          <li><strong>89%</strong><span>of &ldquo;200 OK&rdquo; answers were web pages, not files</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated exposure scan of a public list of domains</dd></div>
+          <div><dt>SOURCES</dt><dd>The .gov registry&rsquo;s published list of federal domains (cisagov/dotgov-data, CC0 1.0); the RFC 9116 text; CISA Binding Operational Directive 20-01.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. Sites change daily, so a later scan will differ.</dd></div>
+          <div><dt>REVIEW</dt><dd>Designed, run and checked by one person. No agency was contacted and no one has reviewed this page.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> When someone finds a security hole on a US federal website, can they find out who to tell without guessing? How many federal domains publish a security.txt, how many of those are usable, and what goes wrong?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Chose the file because it is a published standard (RFC 9116, April 2022) with two required fields and a fixed location, so &ldquo;usable&rdquo; can be defined before counting. RFC 9116 is an Informational RFC, not a mandatory rule.</span></li>
+          <li><span>Checked what the rules actually require of agencies. CISA&rsquo;s Binding Operational Directive 20-01 (2 September 2020) tells federal executive-branch agencies to publish a vulnerability disclosure policy at <code>/vulnerability-disclosure-policy</code> on their main site, and to update the security contact held at the .gov registry. As far as we read it, it does not require a security.txt. We read its requirements section and not the closing FAQ. So this is a count of a voluntary convention, not of compliance.</span></li>
+          <li><span>Took the list of federal domains from the registry&rsquo;s own public file. It holds second-level domains only, so we asked the bare domain, not <code>www.</code>.</span></li>
+          <li><span>Wrote the questions, the six classes (valid, missing a required field, wrong content type, not a file, absent, no answer) and the publication rule before sending any request. A &ldquo;valid&rdquo; file here means HTTP 200, a <code>text/plain</code> content type, at least one <code>Contact</code> field and exactly one readable <code>Expires</code> field. Whether it has expired is counted separately.</span></li>
+          <li><span>Tested on twelve domains first. A third of them gave no HTTPS answer at the bare domain, so before the full scan we added one rule, written into the pre-registration with its date: where the bare domain gives no answer on either path, ask <code>www.</code> once. Results from that step are reported apart from the rest.</span></li>
+          <li><span>Ran the scan with a client that says what it is, six requests at a time, a 15-second timeout, at most 64 KB read from any response, and one retry for network errors. At most two plain GET requests were sent to a domain, plus two more to its <code>www.</code> host where the bare domain did not answer.</span></li>
+          <li><span>Kept the per-domain results on our own machine. The public files hold totals only, and any breakdown group smaller than 20 domains is hidden. The per-domain file is fingerprinted, so a later rerun can be compared.</span></li>
+        </ul>
+        <div class="cs-note"><p><strong>Reading the counts.</strong> A domain with no file has not broken a rule. It may publish its contact in another way: a policy page, a form, or the registry&rsquo;s own record. The figures say how often a researcher can find the answer in the one standard place, nothing more.</p></div>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the number comes straight from the responses we recorded. <b>Medium</b> means it depends on a choice we made in how to count, or on a reading of what the number means. <b>Low</b> means a difference too small to trust.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> Of 1,321 federal domains, 41 serve a valid security.txt (3.1%) and 5 more serve a file missing a required field, 46 files in all (3.5%). 30 of the 41 valid files have not expired, which is 2.3% of all domains. Counting only the 1,001 domains that answered over HTTPS at all, the shares are 4.1% for valid, 3.0% for valid and current, and 4.6% for any file.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>What /.well-known/security.txt returned</th><th>Domains</th></tr></thead><tbody>
+          <tr><td>A valid file (both required fields, plain text)</td><td>28</td></tr>
+          <tr><td>A file missing a required field</td><td>4</td></tr>
+          <tr><td>HTTP 200 but not a file (a web page, or text with no field)</td><td>266</td></tr>
+          <tr><td>Answered, no file (404, 403 and so on)</td><td>631</td></tr>
+          <tr><td>No answer over HTTPS</td><td>392</td></tr>
+        </tbody></table></div>
+        <p class="mono">The table above is the bare domain, first path only. The next one adds the legacy path and the <code>www.</code> step, which add files, and is the one the percentages use.</p>
+        <div class="studytable"><table><thead><tr><th>Final class per domain</th><th>Domains</th><th>Share of 1,321</th></tr></thead><tbody>
+          <tr><td>A valid file</td><td>41</td><td>3.1%</td></tr>
+          <tr><td>A file missing a required field</td><td>5</td><td>0.4%</td></tr>
+          <tr><td>HTTP 200 but not a file</td><td>288</td><td>21.8%</td></tr>
+          <tr><td>Answered, no file</td><td>667</td><td>50.5%</td></tr>
+          <tr><td>No answer over HTTPS, apex or www</td><td>320</td><td>24.2%</td></tr>
+          <tr><td><b>Total</b></td><td><b>1,321</b></td><td><b>100%</b></td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="2">
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> 298 domains answered the first request with &ldquo;200 OK&rdquo;. Only 32 of those are files. The other 266 are not: 259 are web pages and 7 are plain text with no security.txt field in it. Those are most likely sites that return a normal page for any address, including ones that do not exist. A check that counts &ldquo;200&rdquo; as &ldquo;present&rdquo; would report about nine times too many files. We counted a response as a file only if it carried a recognised field line.</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>High.</b> Of the 46 files, 32 are at the address RFC 9116 asks for, <code>/.well-known/security.txt</code>. 12 are only at the older top-level path, which the RFC allows as a second copy but not as a replacement. Two are only on the <code>www.</code> host, because the bare domain gave no answer.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>High.</b> 320 domains (24.2%) gave no HTTPS answer on any path we tried. The bare domain alone failed for 392: 253 did not resolve in DNS, 74 timed out, 54 failed the TLS handshake, 9 reset the connection and 2 refused it. We then asked <code>www.</code> once for 391 of them (the other answered on the legacy path) and 320 still gave nothing. Many of these are probably domains with no public website, such as mail-only or parked names. We did not check, so we cannot say how many.</p></li>
+          <li><span class="mono f__no">F-05</span><p><b>High.</b> The files themselves are often stale or incomplete. 11 of the 46 had expired when we read them (23.9%), and all 11 were otherwise valid. Five files lack a required field: four have no <code>Expires</code> and one has no <code>Contact</code>. RFC 9116 treats an expired file as stale data, so a researcher should not rely on it.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>Medium.</b> The RFC recommends an expiry less than a year ahead. 11 files set it further out, and one of those is dated more than ten years ahead. Eight files share one identical expiry date, which looks like one template or platform issuing them. That last point is our inference from the dates, not something we confirmed. These three figures were counted after we saw the data and were not in the pre-registration.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High.</b> Among the 41 valid files, 33 carry a <code>Policy</code> link (80%), 21 a <code>Preferred-Languages</code> line, 19 a <code>Hiring</code> link, 14 a <code>Canonical</code> address, 4 an <code>Encryption</code> key and 4 an <code>Acknowledgments</code> page. None is digitally signed, which the RFC recommends. We counted a signature by its header and did not check that it verifies.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>Medium.</b> Contact details are mostly email (34 of 41 files), then a web page (19) and one phone number; some files list more than one kind. Where the contact points is telling: in 22 files it is an address on a different <code>.gov</code> domain, in 14 on the same domain and in 5 outside <code>.gov</code> altogether (a file with several contacts is counted once, under the first of same domain, other <code>.gov</code>, outside). That pattern fits an agency routing reports through a parent department or a shared service, but we did not check that and name no one.</p></li>
+          <li><span class="mono f__no">F-09</span><p><b>Medium.</b> The answer exists elsewhere for most domains. The registry lists a security contact for 1,189 of the 1,321 (90%), the record BOD 20-01 had agencies update. Of the 934 of those that answered over HTTPS, 895 (95.8%) do not serve a valid security.txt. So for most federal domains the &ldquo;who do I tell&rdquo; answer sits in the registry&rsquo;s spreadsheet, not on the site where a researcher would look first. We did not read any of the contact addresses into our results.</p></li>
+          <li><span class="mono f__no">F-10</span><p><b>Low.</b> By branch, 40 of 1,172 executive-branch domains serve a valid file (3.4%), 1 of 122 legislative (0.8%) and 0 of 25 judicial. The directive covers the executive branch only, which may explain the gap, but the counts are small and we make nothing of them.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Branch (registry&rsquo;s label)</th><th>Domains</th><th>Valid file</th><th>Share</th><th>No answer</th></tr></thead><tbody>
+          <tr><td>Executive branch</td><td>1,172</td><td>40</td><td>3.4%</td><td>275</td></tr>
+          <tr><td>Legislative branch</td><td>122</td><td>1</td><td>0.8%</td><td>34</td></tr>
+          <tr><td>Judicial branch</td><td>25</td><td>0</td><td>0.0%</td><td>10</td></tr>
+        </tbody></table></div>
+        <p class="mono">Two domains the registry labels simply &ldquo;Federal&rdquo; are in the total but not in this table, because a group of fewer than 20 is hidden. &ldquo;Valid file&rdquo; here includes expired ones.</p>
+        <ol class="findings" start="11">
+          <li><span class="mono f__no">F-11</span><p><b>Low.</b> 613 of the 929 domains that answered at the bare address ended up on a different host. We recorded only whether the final host differed, so a hop from the bare domain to <code>www.</code> counts as different, and we cannot say how many went anywhere else. The RFC says a researcher should note such redirects before trusting a file.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> Whether a 403 meant &ldquo;no file&rdquo; or &ldquo;your request was blocked&rdquo;: 165 domains answered 403, and some may sit behind a firewall that refuses automated clients, though 442 answered an ordinary 404. Whether the domains with no answer have a website at all. Whether the contact in any file works. Whether any file is checked by the agency that issues it.</p></div>
+
+        <h2>What a good check looks like</h2>
+        <ul class="cs-list">
+          <li><span>Define &ldquo;present&rdquo; by what is in the file, not by the status code. A soft 404 turns a count of 32 into a count of 298.</span></li>
+          <li><span>Separate &ldquo;no file&rdquo; from &ldquo;no answer&rdquo;, and say how many of each, because they mean different things.</span></li>
+          <li><span>Count expiry as well as existence. A security.txt that expired a year ago points a researcher at an address nobody may read.</span></li>
+          <li><span>Write the rules and the amendments down before the full run, and mark any figure you added after seeing the data.</span></li>
+          <li><span>Report totals, hide small groups, and keep the per-domain list private. The aim is the state of the practice, not a list of who has not done it.</span></li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has the script, the pre-registration (with its dated amendment), the summary the script wrote, the scan log, and a fingerprint of the private per-domain file. It does not contain the registry list itself, which holds agency contact addresses, or any domain from the results. The registry list is public under CC0 and the script reads it from there. The scan sends a few thousand requests and took us 52 minutes at a polite pace, and a rerun will not give the same totals.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Gov-securitytxt-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/gov-securitytxt" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/govsecuritytxt.py"><span>govsecuritytxt.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>One scan, one day, from one network. A request blocked or rate-limited looks like an error or an absence.</span></li>
+          <li><span>We asked the bare domain, and <code>www.</code> only where the bare domain did not answer. A file served only on <code>www.</code> by a domain that does answer at the bare address would be missed.</span></li>
+          <li><span>We did not check the policy page BOD 20-01 requires at <code>/vulnerability-disclosure-policy</code>. A low security.txt count says nothing about whether an agency has a disclosure policy, and that check would be a better test of compliance than this one.</span></li>
+          <li><span>We checked the content type and the two required fields. We did not check the character set, line endings, whether a signature verifies, whether a <code>Canonical</code> address matches, or whether any link or address works.</span></li>
+          <li><span>We did not read each site&rsquo;s <code>robots.txt</code> or terms of use. The path is defined for researchers to fetch, we fetched it once per domain and the client says what it is, but that is a gap in our process. The client string gives no contact address.</span></li>
+          <li><span>The list is the registry&rsquo;s own and includes domains that are inactive, redirects, mail-only or reserved. We did not filter them.</span></li>
+          <li><span>The registry lists second-level domains only, so agency sub-sites on their own hostnames are out of scope.</span></li>
+          <li><span>Absence is not a failure to comply with anything. This measures a voluntary practice.</span></li>
+          <li><span>No one reviewed this page.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <p>Read on 11 December 2026.</p>
+        <ul class="cs-list">
+          <li><span>E. Foudil and Y. Shafranovich, <a href="https://www.rfc-editor.org/rfc/rfc9116" rel="noopener">RFC 9116: A File Format to Aid in Security Vulnerability Disclosure</a>, April 2022 (Informational).</span></li>
+          <li><span>CISA, <a href="https://www.cisa.gov/news-events/directives/bod-20-01-develop-and-publish-vulnerability-disclosure-policy" rel="noopener">Binding Operational Directive 20-01: Develop and Publish a Vulnerability Disclosure Policy</a>, 2 September 2020. We read the requirements and not the closing FAQ.</span></li>
+          <li><span>CISA, <a href="https://github.com/cisagov/dotgov-data" rel="noopener">cisagov/dotgov-data</a>, the .gov registry&rsquo;s published domain lists, licensed CC0 1.0. We used <code>current-federal.csv</code>, which lists second-level domains and the registrant, with an optional security contact.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A reproducible, polite, totals-only scan of every federal domain that shows how rarely the standard &ldquo;who to tell&rdquo; file is there and usable: 41 valid files in 1,321 domains, 30 of them current, a status-code check that would have overcounted about nine times, and for nine in ten domains an answer that lives in a registry spreadsheet and not where a researcher looks first.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>This is the kind of check we can run on your own estate, with your permission: what you publish about yourself, how much of it is stale, and where a person who found a problem would end up. We keep requests light, count what is in the response and not the status code, write the rules first, and give you totals you can act on without handing a list of weaknesses to anyone else.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
