@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China Is 70% of the Accounts Google Removed and 12% of the Campaigns | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated influence-operations case. We read all 27 of Google&rsquo;s quarterly takedown bulletins, split them into 943 entries and counted what they say, and what they leave out: China is 70% of the channels and 12% of the campaigns; Russia is the reverse.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-influence-takedowns.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="China Is 70% of the Accounts Google Removed and 12% of the Campaigns | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated influence-operations case. We read all 27 of Google&rsquo;s quarterly takedown bulletins, split them into 943 entries and counted what they say, and what they leave out: China is 70% of the channels and 12% of the campaigns; Russia is the reverse.">
+<meta property="og:url" content="https://blackhatandco.com/case-influence-takedowns.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/influence-takedowns-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/influence-takedowns-share.jpg">
+<meta name="twitter:title" content="China Is 70% of the Accounts Google Removed and 12% of the Campaigns | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated influence-operations case. We read all 27 of Google&rsquo;s quarterly takedown bulletins, split them into 943 entries and counted what they say, and what they leave out: China is 70% of the channels and 12% of the campaigns; Russia is the reverse.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+<style>.cs-body code{overflow-wrap:anywhere}</style>
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0515 &mdash; Influence operations</p>
+      <h1 id="csTitle" class="h1 h1--long">China is 70% of the accounts Google removed.<br><span class="red">It is 12% of the campaigns.</span></h1>
+      <p class="lede">Google publishes a short bulletin every quarter listing the coordinated influence operations it shut down. We read all 27 of them, from the first quarter of 2020 to the third quarter of 2026, split them into 943 entries and counted. Add up the YouTube channels and China is 70% of the 435,844. Count the entries, which is closer to counting campaigns, and China is 12% and Russia is 33%. Both are true; they answer different questions. Google&rsquo;s own words describe 168,689 of those channels (39%), all in China-linked entries, as spam, and none of the 943 entries says how many people saw anything. In 2026 about one entry in three stopped naming a country at all. A takedown list is a record of what a platform removed and chose to tell us, and this case is about how to read one.</p>
+      <figure class="cs-cover"><img src="/img/cases/influence-takedowns.jpg" alt="Two very large white horn loudspeakers on tall stands facing out over an empty paved square, with a few small figures walking past under a blue sky"><figcaption class="credit mono">Photo: &ldquo;Popovka Beach, Loudspeakers, Megaphones, Crimea&rdquo; by <a href="https://commons.wikimedia.org/wiki/File:Popovka_Beach,_Loudspeakers,_Megaphones,_Crimea.jpg" rel="noopener">Vyacheslav Argenberg</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; scaled. Illustration only; it has no connection to any campaign in the bulletins.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Google&rsquo;s Threat Analysis Group, which writes the bulletins. The campaigns are named only by the country or kind of actor Google gives. No bulletin entry names a channel or a person, and we looked at none.</dd></div>
+          <div><dt>What</dt><dd>A Python script that downloads the bulletins, splits each into its entries (assets removed, country linked, languages, who the content praised or attacked), and answers seven questions we wrote down before computing anything.</dd></div>
+          <div><dt>When</dt><dd>Bulletins for Q1 2020 to Q3 2026, downloaded between 21:37 and 21:40 UTC on 11 December 2026. The Q4 2026 bulletin does not exist yet, so 2026 is three quarters.</dd></div>
+          <div><dt>Where</dt><dd>Google&rsquo;s public blog. The removals are mainly YouTube channels, with some Ads accounts, Blogger blogs and websites removed from Google News and Discover.</dd></div>
+          <div><dt>Why it matters</dt><dd>These lists are the most-quoted public evidence that influence operations are growing and where they come from. Anyone who works with them, in a newsroom, a risk team or a policy office, needs to know what the counts measure and what they cannot.</dd></div>
+          <div><dt>How we know</dt><dd>Every figure comes from the bulletins, each linked below. The script&rsquo;s count of entries and YouTube channels agrees with a separate count of every page in all 27 bulletins. The data, the questions and the script are in the download.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>943</strong><span>entries in 27 bulletins, Q1 2020 to Q3 2026</span></li>
+          <li><strong>70% / 12%</strong><span>China&rsquo;s share of channels / of entries</span></li>
+          <li><strong>13% / 33%</strong><span>Russia&rsquo;s share of channels / of entries</span></li>
+          <li><strong>39%</strong><span>of all channels sit in entries Google calls spam</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated analysis of a public takedown record</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only: Google&rsquo;s 27 quarterly bulletins and its robots.txt, terms of service and Meta&rsquo;s robots.txt (to decide what not to collect).</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. Google edits these pages after publication, so a later download may differ.</dd></div>
+          <div><dt>REVIEW</dt><dd>Written and checked by one person. No one at Google or elsewhere has reviewed it, and no one was contacted.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> What do Google&rsquo;s quarterly influence-operation takedown bulletins show about who is running campaigns, how big they are and whether the problem is growing, and what do they not show?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Chose Google&rsquo;s bulletins because they are public, quarterly, run since 2020 and written in one repeated sentence form, which a script can read reliably. Their robots.txt blocks only its search pages, and Google&rsquo;s terms of service bar automated access only where it breaks a site&rsquo;s robots.txt instructions. The terms also keep Google&rsquo;s rights in its content, so the download holds counts and short phrases and not the bulletin text.</span></li>
+          <li><span>Did not use Meta&rsquo;s threat reports. Meta&rsquo;s robots.txt carries a notice that collecting data from its platform by automated means needs written permission. We opened its threat-reporting page once in a browser, to see what exists and whether it was a better source, and collected nothing from it. Its reports moved from quarterly to half-yearly in 2025, so they would not fit this design.</span></li>
+          <li><span>Downloaded each bulletin once, three seconds apart, with a client that says what it is (<code>influence-takedown-study/1.0 (research; reads public bulletins; respects robots.txt)</code>), after reading robots.txt. Google moved the bulletins from <code>threat-analysis-group/tag-bulletin-qN-YYYY</code> to <code>security/influence-operations-bulletin-qN-2026</code> in 2026, so the script tries both address patterns. It made 56 requests and saved the 27 pages that exist.</span></li>
+          <li><span>Split each page into entries: one sentence each, with the month it sits under. Read the assets removed (YouTube channels, Ads accounts, Blogger blogs, domains blocked from Google News and Discover), the country after &ldquo;linked to&rdquo;, the languages, and who the content was &ldquo;supportive of&rdquo; and &ldquo;critical of&rdquo;.</span></li>
+          <li><span><b>Checked the parser against a second count.</b> For every bulletin we counted by a separate method every phrase of the form &ldquo;N YouTube channels&rdquo; and every sentence starting &ldquo;We terminated&rdquo;, &ldquo;blocked&rdquo;, &ldquo;banned&rdquo; or &ldquo;disabled&rdquo;. The first version of the parser disagreed in two bulletins: it missed entries under a heading that read &ldquo;July 2023&rdquo; rather than &ldquo;July&rdquo;, and its rule for what counts as an entry was too narrow. We fixed both. Now all 27 agree. We also checked that every country the script assigns appears in its own entry&rsquo;s text (it does, all of them), and read 14 random entries against their parsed fields.</span></li>
+          <li><span><b>Wrote the seven questions and their rules before computing any table</b> (the file is in the download). We had already seen the per-quarter channel totals, because the parser check needs them; we state that in the file.</span></li>
+          <li><span>Added one exploratory check after reading entries, on the word &ldquo;spam&rdquo;. It is labelled exploratory below, and it is not one of the seven.</span></li>
+        </ul>
+        <div class="cs-note"><p><strong>Reading the counts.</strong> An entry is one sentence in a bulletin, usually one campaign or one batch of removals. We use the number of entries as a rough count of campaigns. It is not exact: Google could list one campaign in several entries, or two in one. When we say a country is &ldquo;linked&rdquo; to an entry we mean that Google wrote that in the sentence. We cannot check Google&rsquo;s attribution and do not restate it as established fact.</p></div>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the number comes straight from the bulletins. <b>Medium</b> means it depends on a keyword rule or a judgement we explain. <b>Low</b> means a guess worth testing.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> The list is dominated by small entries and a few huge ones. Of the 814 entries that name YouTube channels, the middle one removed 28 channels; the average is 535.4. 507 of the 814 removed fewer than 50 channels and 98 removed 1,000 or more. The ten largest entries hold 21.7% of all channels. Eight of them are China-linked, one is Russia-linked and one, in the third quarter of 2026, is linked to Indonesia.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Rank</th><th>Bulletin</th><th>Linked to (Google&rsquo;s wording)</th><th>YouTube channels removed in that entry</th></tr></thead><tbody>
+          <tr><td>1</td><td>2021 Q4</td><td>China</td><td>15,368</td></tr>
+          <tr><td>2</td><td>2025 Q1</td><td>China</td><td>11,697</td></tr>
+          <tr><td>3</td><td>2024 Q4</td><td>China</td><td>10,291</td></tr>
+          <tr><td>4</td><td>2026 Q3</td><td>Indonesia</td><td>10,134</td></tr>
+          <tr><td>5</td><td>2023 Q2</td><td>China</td><td>9,599</td></tr>
+          <tr><td>6</td><td>2024 Q3</td><td>China</td><td>7,767</td></tr>
+          <tr><td>7</td><td>2022 Q4</td><td>China</td><td>7,599</td></tr>
+          <tr><td>8</td><td>2020 Q4</td><td>China</td><td>7,479</td></tr>
+          <tr><td>9</td><td>2023 Q3</td><td>China</td><td>7,467</td></tr>
+          <tr><td>10</td><td>2024 Q3</td><td>Russia</td><td>7,319</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="2">
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> Which country leads depends on what you count. By channels, China-linked entries are 306,172 of 435,844 (70.2%) and Russia-linked entries 56,393 (12.9%). By entries, Russia has 311 of 943 (33.0%) and China 113 (12.0%). The gap is size: the middle China-linked entry that names channels removed 2,150 of them; the middle Russia-linked one removed 13 and the middle Iran-linked one 5. Iran has 76 entries and 758 channels in all. 70 of the 113 China-linked entries removed 1,000 channels or more, and they hold 98.3% of China&rsquo;s channels. So &ldquo;China is the biggest&rdquo; and &ldquo;Russia is the most frequent&rdquo; are both correct, and a headline that gives only one of them misleads.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Linked to</th><th>Entries</th><th>Share of entries</th><th>YouTube channels</th><th>Share of channels</th></tr></thead><tbody>
+          <tr><td>China</td><td>113</td><td>12.0%</td><td>306,172</td><td>70.2%</td></tr>
+          <tr><td>Russia</td><td>311</td><td>33.0%</td><td>56,393</td><td>12.9%</td></tr>
+          <tr><td>Indonesia</td><td>21</td><td>2.2%</td><td>27,538</td><td>6.3%</td></tr>
+          <tr><td>Azerbaijan</td><td>38</td><td>4.0%</td><td>25,170</td><td>5.8%</td></tr>
+          <tr><td>Not stated in the entry</td><td>120</td><td>12.7%</td><td>5,351</td><td>1.2%</td></tr>
+          <tr><td>India</td><td>37</td><td>3.9%</td><td>5,234</td><td>1.2%</td></tr>
+          <tr><td>Turkey</td><td>14</td><td>1.5%</td><td>1,122</td><td>0.3%</td></tr>
+          <tr><td>Pakistan</td><td>16</td><td>1.7%</td><td>1,052</td><td>0.2%</td></tr>
+          <tr><td>United States</td><td>12</td><td>1.3%</td><td>861</td><td>0.2%</td></tr>
+          <tr><td>All other places named (64)</td><td>261</td><td>27.7%</td><td>6,951</td><td>1.6%</td></tr>
+        </tbody></table></div>
+        <p class="mono">The country is the first one named after &ldquo;linked to&rdquo;. 72 different places are named in all, including two that are regions rather than countries (&ldquo;Latin America&rdquo; and &ldquo;Donbass region&rdquo;). Some entries name two countries; we count them under the first. One entry (2024 Q4) says the campaign was linked to a technology and marketing company and names no country, so it sits under &ldquo;not stated&rdquo;.</p>
+        <ol class="findings" start="3">
+          <li><span class="mono f__no">F-03</span><p><b>Medium.</b> Exploratory, not one of the seven questions. 45 entries use the word &ldquo;spam&rdquo; or &ldquo;spammy&rdquo; about the content. All 45 are China-linked, they fall in 17 of the 27 quarters (Q2 2020 to Q1 2025), and they account for 168,689 channels, 38.7% of every channel in the data. In the Q2 2020 entries we read, Google says the channels mostly posted spammy, non-political content, with a small subset of political material. We did not read every one of the 45 entries closely, so we do not claim all say that, only that all use the word. This matters because the channel count is the headline number: more than a third of it is, by Google&rsquo;s own description, a kind of content that is mostly not political. The rule is a keyword match, which is why this is Medium.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>High.</b> None of the 943 entries reports how many people saw, followed or engaged with anything. Two entries contain a word our check looks for (&ldquo;views&rdquo; and &ldquo;engagement&rdquo;), and we read both: one uses &ldquo;views&rdquo; as in opinions, the other &ldquo;engagement&rdquo; as in military activity. So the bulletins count accounts removed. They do not measure reach or effect, and a figure such as 306,172 channels cannot be turned into an estimate of influence.</p></li>
+        </ol>
+        <ol class="findings" start="5">
+          <li><span class="mono f__no">F-05</span><p><b>High for the counts; Low for what drives them.</b> Entries rise every year: 43, 70, 78, 95, 136, 179, then 342 in the first three quarters of 2026. Channels do not follow: they peak at 103,847 in 2024 and fall to 72,146 in 2025. The first three quarters of 2026 already have 75,669, more than the four quarters of 2025. Take out the single largest China-linked entry in each quarter, so that one batch cannot carry the trend, and the 2026 figure for three quarters (61,874) still exceeds 2025&rsquo;s whole year (44,093). One Indonesia-linked pair of entries accounts for 19,372 of the 41,415 channels in the third quarter of 2026. The bulletins cannot tell us whether more campaigns are running or Google is finding and listing more of them, or splitting them into more entries. All three would produce the same table.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Year</th><th>Entries</th><th>YouTube channels</th><th>Middle entry (channels)</th><th>Channels without the largest China-linked entry each quarter</th><th>Domains blocked from Google News and Discover</th></tr></thead><tbody>
+          <tr><td>2020</td><td>43</td><td>21,146</td><td>16</td><td>10,509</td><td>0</td></tr>
+          <tr><td>2021</td><td>70</td><td>35,663</td><td>9.5</td><td>15,117</td><td>42</td></tr>
+          <tr><td>2022</td><td>78</td><td>55,914</td><td>14.5</td><td>29,987</td><td>195</td></tr>
+          <tr><td>2023</td><td>95</td><td>71,459</td><td>40</td><td>43,678</td><td>166</td></tr>
+          <tr><td>2024</td><td>136</td><td>103,847</td><td>37</td><td>76,552</td><td>1,298</td></tr>
+          <tr><td>2025</td><td>179</td><td>72,146</td><td>29</td><td>44,093</td><td>736</td></tr>
+          <tr><td>2026 (Q1 to Q3 only)</td><td>342</td><td>75,669</td><td>30</td><td>61,874</td><td>220</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="6">
+          <li><span class="mono f__no">F-06</span><p><b>High.</b> The bulletins got less specific about who. From 2020 to 2025, 15 of 601 entries (2.5%) had no country in the &ldquo;linked to&rdquo; slot. In the first three quarters of 2026 it is 105 of 342 (30.7%). Those 105 entries hold 5,096 channels, 6.7% of the year&rsquo;s total, and 78 of them are in the second quarter. In 37 of the 105 the sentence still says the content was supportive of a named government, so a reader may infer a sponsor, but Google does not say so. We cannot tell whether Google stopped attributing, attributed less often, or moved to a format where attribution is stated elsewhere. Anyone who counts campaigns by country in 2026 data will undercount every country by about the same unknown amount.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High.</b> The big actors never go away. China-linked entries appear in 26 of the 27 quarters (every quarter but the first, Q1 2020), Russia in 25, Iran in 24, Azerbaijan in 17, India in 8 and Turkey in 7. 124 entries use the phrase &ldquo;ongoing investigation&rdquo;; 63% of them are China-linked. A campaign that is removed every quarter for six years is evidence that removal does not end it; it is not evidence about how much the campaign achieves.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>Medium.</b> The sentence form &ldquo;supportive of X and critical of Y&rdquo; lets us sort what the content attacked, using fixed keyword buckets we wrote in advance. 385 entries have a &ldquo;critical of&rdquo; clause. Of those, 153 (40%) are critical of Ukraine or its government, 57 of the United States, 51 of &ldquo;the West&rdquo;, NATO, the EU, Europe or France, and 46 of a government or politicians where the linked country is not Russia or China. The buckets overlap, so they do not add to 385. We had planned to call the last bucket &ldquo;domestic government&rdquo; and dropped the word, because a keyword cannot tell a campaign attacking its own government from one attacking another country&rsquo;s. The most common language across all entries is English (in 277 entries), then Russian (216) and Chinese (97); 90 language names appear, some for the same language (Bahasa and Indonesian, Farsi and Persian), which we did not merge.</p></li>
+          <li><span class="mono f__no">F-09</span><p><b>High.</b> The dates on the pages cannot be trusted for timing. 9 bulletins show a publication date before their quarter had ended (2020 Q3, 2020 Q4, 2021 Q2, 2021 Q4, 2022 Q1 and all four of 2024), which fits Google opening a page during the quarter and adding to it. 4 show a &ldquo;last updated&rdquo; date earlier than the publication date (2023 Q1, 2024 Q4, 2026 Q1, 2026 Q2). The 2024 Q4 page says it was last updated in February 2024, which is before the quarter, and is probably a typo for 2025; we have not changed it. The 2025 Q2 page prints no publication date. From 2025 Q1 on, bulletins appear 29 to 45 days after the quarter ends. We therefore assign every entry to the quarter in the bulletin&rsquo;s title, and say nothing about when the activity happened.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> Anything Google did not publish: campaigns it found and did not list, or did not find. How accurate Google&rsquo;s attributions are. What the removed channels contained or how many people watched them. How the same activity looks on other platforms; Meta, X, TikTok and others publish their own reports, and we did not read them. Whether entries in different quarters count the same channels twice. Whether another reader would parse the entries the same way.</p></div>
+
+        <h2>How to read a takedown list</h2>
+        <ul class="cs-list">
+          <li><span>Give two numbers for any country: campaigns (entries) and accounts. Never one without the other.</span></li>
+          <li><span>Treat a channel count as the size of the cleanup, not of the influence.</span></li>
+          <li><span>Do not call a rise &ldquo;growth in influence operations&rdquo; until you can rule out better detection and finer listing. The bulletins cannot.</span></li>
+          <li><span>Use the quarter in the title for timing, never the dates printed on the page.</span></li>
+          <li><span>Before comparing 2026 with earlier years by country, subtract or flag the entries with no country, and say so.</span></li>
+          <li><span>Ask the platform for the one number the list leaves out: how many views the removed accounts had.</span></li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has <code>tagbulletins.py</code>, the pre-registration file, <code>entries.csv</code> (one row per entry: the counts, the country, the languages and the short &ldquo;supportive of&rdquo; and &ldquo;critical of&rdquo; phrases, two keyword flags and the bulletin link), <code>bulletins.csv</code>, <code>capture.json</code> (every request, its status and a fingerprint of each saved page) and <code>summary.json</code> with every figure on this page. It does not hold the bulletin text, which is Google&rsquo;s: run <code>python tagbulletins.py fetch</code> to download the pages yourself (about three minutes), <code>parse</code> to build the tables and <code>analyze</code> to reproduce the figures. You need Python 3.9 or later and <code>beautifulsoup4</code> with <code>lxml</code>. Google edits its pages, so a later download may not match ours.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Influence-takedowns-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/influence-takedowns" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/tagbulletins.py"><span>tagbulletins.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>One platform. Google&rsquo;s bulletins cover Google&rsquo;s services and Google&rsquo;s choices about what to disclose and how to group it. Nothing here is a measure of influence activity in general.</span></li>
+          <li><span>Attribution is Google&rsquo;s statement, which we cannot check. A country named is a country Google linked, not a government we found responsible.</span></li>
+          <li><span>The script reads one repeated sentence form. A change in wording changes what it finds, and the 2026 shift in F-06 is exactly that kind of change. The cross-check catches missed entries and miscounted channels; it would not catch a sentence parsed into the wrong country, which is why we also checked each country against its own text and sampled 14 entries by hand.</span></li>
+          <li><span>The keyword rules (spam, critical-of buckets, engagement words) are blunt. They were written before the analysis, except the spam check, which we added after reading entries.</span></li>
+          <li><span>The bulletins are edited after they are first published, and our copy is one snapshot. The 2026 figures cover three quarters.</span></li>
+          <li><span>We counted entries as a stand-in for campaigns. Google could split or merge them differently from one quarter to the next.</span></li>
+          <li><span>We read robots.txt and Google&rsquo;s terms of service; we did not ask Google for permission or contact anyone there. The pages are Google&rsquo;s, and the download holds counts and short phrases only.</span></li>
+          <li><span>No one reviewed this page.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <p>All 27 bulletins, as Google published them. The table gives the dates as printed on each page, then the entries and YouTube channels we counted in it.</p>
+        <div class="studytable"><table><thead><tr><th>Bulletin</th><th>Published (as printed)</th><th>Last updated (as printed)</th><th>Entries</th><th>YouTube channels</th></tr></thead><tbody>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q1-2020/" rel="noopener">2020 Q1</a></td><td>27 May 2020</td><td>27 May 2020</td><td>7</td><td>277</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q2-2020/" rel="noopener">2020 Q2</a></td><td>5 Aug 2020</td><td>5 Aug 2020</td><td>10</td><td>2,701</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q3-2020/" rel="noopener">2020 Q3</a></td><td>15 Sep 2020</td><td>16 Oct 2020</td><td>6</td><td>3,792</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q4-2020/" rel="noopener">2020 Q4</a></td><td>17 Nov 2020</td><td>26 Jan 2021</td><td>20</td><td>14,376</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q1-2021/" rel="noopener">2021 Q1</a></td><td>20 Apr 2021</td><td>20 Apr 2021</td><td>20</td><td>4,688</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q2-2021/" rel="noopener">2021 Q2</a></td><td>26 May 2021</td><td>29 Jul 2021</td><td>19</td><td>3,092</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q3-2021/" rel="noopener">2021 Q3</a></td><td>29 Oct 2021</td><td>29 Oct 2021</td><td>15</td><td>3,466</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q4-2021/" rel="noopener">2021 Q4</a></td><td>2 Dec 2021</td><td>7 Feb 2022</td><td>16</td><td>24,417</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q1-2022/" rel="noopener">2022 Q1</a></td><td>28 Feb 2022</td><td>12 May 2022</td><td>25</td><td>18,544</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q2-2022/" rel="noopener">2022 Q2</a></td><td>29 Jul 2022</td><td>29 Jul 2022</td><td>14</td><td>7,406</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q3-2022/" rel="noopener">2022 Q3</a></td><td>26 Oct 2022</td><td>26 Oct 2022</td><td>17</td><td>10,301</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q4-2022/" rel="noopener">2022 Q4</a></td><td>25 Jan 2023</td><td>19 Jan 2024</td><td>22</td><td>19,663</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q1-2023/" rel="noopener">2023 Q1</a></td><td>1 May 2023</td><td>27 Apr 2023</td><td>18</td><td>20,126</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q2-2023/" rel="noopener">2023 Q2</a></td><td>31 Jul 2023</td><td>31 Jul 2023</td><td>27</td><td>21,700</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q3-2023/" rel="noopener">2023 Q3</a></td><td>5 Oct 2023</td><td>8 Nov 2023</td><td>21</td><td>19,598</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q4-2023/" rel="noopener">2023 Q4</a></td><td>19 Jan 2024</td><td>19 Jan 2024</td><td>29</td><td>10,035</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q1-2024/" rel="noopener">2024 Q1</a></td><td>6 Mar 2024</td><td>8 Jul 2024</td><td>27</td><td>10,474</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q2-2024/" rel="noopener">2024 Q2</a></td><td>4 Jun 2024</td><td>23 Sep 2024</td><td>28</td><td>11,747</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q3-2024/" rel="noopener">2024 Q3</a></td><td>12 Sep 2024</td><td>14 Jan 2025</td><td>43</td><td>40,162</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q4-2024/" rel="noopener">2024 Q4</a></td><td>17 Dec 2024</td><td>19 Feb 2024</td><td>38</td><td>41,464</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q1-2025/" rel="noopener">2025 Q1</a></td><td>15 May 2025</td><td>15 May 2025</td><td>41</td><td>23,267</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q2-2025/" rel="noopener">2025 Q2</a></td><td>none printed</td><td>21 Jul 2025</td><td>28</td><td>10,910</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q3-2025/" rel="noopener">2025 Q3</a></td><td>13 Nov 2025</td><td>13 Nov 2025</td><td>58</td><td>19,700</td></tr>
+          <tr><td><a href="https://blog.google/threat-analysis-group/tag-bulletin-q4-2025/" rel="noopener">2025 Q4</a></td><td>29 Jan 2026</td><td>29 Jan 2026</td><td>52</td><td>18,269</td></tr>
+          <tr><td><a href="https://blog.google/security/influence-operations-bulletin-q1-2026/" rel="noopener">2026 Q1</a></td><td>8 May 2026</td><td>31 Mar 2026</td><td>91</td><td>15,730</td></tr>
+          <tr><td><a href="https://blog.google/security/influence-operations-bulletin-q2-2026/" rel="noopener">2026 Q2</a></td><td>31 Jul 2026</td><td>30 Jun 2026</td><td>158</td><td>18,524</td></tr>
+          <tr><td><a href="https://blog.google/security/influence-operations-bulletin-q3-2026/" rel="noopener">2026 Q3</a></td><td>30 Oct 2026</td><td>30 Oct 2026</td><td>93</td><td>41,415</td></tr>
+        </tbody></table></div>
+        <ul class="cs-list">
+          <li><span>Google, <a href="https://blog.google/robots.txt" rel="noopener">robots.txt</a> and <a href="https://policies.google.com/terms" rel="noopener">Terms of Service</a> (effective 30 July 2026).</span></li>
+          <li><span>Meta, <a href="https://transparency.meta.com/metasecurity/threat-reporting/" rel="noopener">threat disruptions</a> and <a href="https://transparency.meta.com/robots.txt" rel="noopener">robots.txt</a>, read only to decide not to collect from it.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A reproducible reading of seven years of platform takedown bulletins that shows why one headline number misleads: China is the largest by accounts and Russia by campaigns, a third of the accounts are in entries Google calls spam, nothing in the list measures reach, and the 2026 bulletins stopped naming a country in a third of entries.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Takedown reports, threat-intelligence feeds and vendor dashboards all hand you counts. The useful work is saying which question each count answers, what it leaves out and how it changes when the publisher changes its format. We can read the public record on a campaign, a region or a rival for you, write the questions down before looking, and tell you plainly what the sources cannot show. We do not name or profile private people, and we do not visit sites we suspect of hosting harmful material.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
