@@ -93,8 +93,8 @@
         <dl class="dossier__meta mono">
           <div><dt>ENGAGEMENT</dt><dd>Self-initiated phishing infrastructure trace</dd></div>
           <div><dt>SOURCES</dt><dd>Public only. Nothing was bought, logged into or visited.</dd></div>
-          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026, 17:40 UTC. The sites may be gone by the time you read this.</dd></div>
-          <div><dt>REVIEW</dt><dd>Not checked by anyone else. Nobody named was contacted. Reports to the registrar, Cloudflare, the bank and CERT.br are drafted and not yet sent.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 2, 11 December 2026, 17:55 UTC. The sites may be gone by the time you read this.</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by anyone else. Nobody named was contacted. We have not yet reported the domains ourselves.</dd></div>
         </dl>
         <p class="dossier__brief"><strong>Question.</strong> A free phishing list flagged three Microsoft Teams look-alike domains with no evidence behind the flag. Are they phishing, who or what else belongs to the same campaign, and what can be said about it from public data alone?</p>
 
@@ -118,7 +118,7 @@
           <li><span class="mono f__no">F-05</span><p><b>Medium that they share one operator; unknown who.</b> Registration within five seconds, the same registrar and name servers, certificates in the same minutes and two kit files seen nowhere else all point the same way. We found no name, address, payment trail or other link to any person, and we did not look for one.</p></li>
           <li><span class="mono f__no">F-06</span><p><b>Low.</b> The names say Teams and the page says bank. We do not know why. One idea: a name with no bank word in it would slip past tools that watch for bank names in new domains. Another: the operator bought a batch of Microsoft-themed names and reused them. We have no evidence for either.</p></li>
           <li><span class="mono f__no">F-07</span><p><b>High that it happened; cause unknown.</b> At 13:28 UTC an automatic scan of microsoft-teams-online[.]com recorded a different page: a Portuguese-language cloud services company page, with no bank content. <a href="https://urlscan.io/result/01a2654a-4ae4-778f-8170-579a3739eb0c/" rel="noopener">The scan</a> is public. Either the operator swapped the content after the earlier scans, or the site shows different pages to different visitors. Both are known tactics; we cannot tell which happened.</p></li>
-          <li><span class="mono f__no">F-08</span><p><b>High as of 17:27 UTC.</b> The phishing list recorded urlscan as the only one of its five sources (Google Safe Browsing, OpenPhish, PhishTank, TweetFeed, urlscan) to flag any of the three, and rated all three &ldquo;noise&rdquo;. urlscan&rsquo;s own page showed no Google Safe Browsing classification at about 17:25 UTC. Detection lag is normal for new domains; the gap here was at least five hours.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>High as of 17:27 UTC.</b> The phishing list recorded urlscan as the only one of its five sources (Google Safe Browsing, OpenPhish, PhishTank, TweetFeed, urlscan) to flag any of the three, and rated all three &ldquo;noise&rdquo;. urlscan&rsquo;s own page showed no Google Safe Browsing classification at about 17:25 UTC. Detection lag is normal for new domains; the gap here was at least five hours. At 17:49 UTC, new urlscan scans of all three domains recorded Cloudflare&rsquo;s own &ldquo;Suspected Phishing&rdquo; warning page with HTTP status 403 (<a href="https://urlscan.io/result/01a26638-96ce-714b-9ff0-01346d98630e/" rel="noopener">teams-web</a>, <a href="https://urlscan.io/result/01a26638-8afb-747e-86fc-ab7f3986c8f6/" rel="noopener">webteams</a>, <a href="https://urlscan.io/result/01a26638-a2a4-757d-af3b-603c8a07c7ff/" rel="noopener">teams-online</a>), about five and a half hours after the first scan showed the bank page. We do not know who reported them to Cloudflare or whether the bank page is still behind the warning.</p></li>
           <li><span class="mono f__no">F-09</span><p><b>High.</b> The cluster stops at three in what we could see. Searching for the two kit files and their hashes found no other site, and four Google Meet look-alikes from the same list (teams-google[.]com, googlemeets[.]live, get-googlemeet[.]com, google-meet-app[.]com) share neither registrar, name servers nor registration dates with it. This only covers sites that someone had already scanned, so more may exist.</p></li>
         </ol>
         <div class="cs-note"><p><strong>What we could not see.</strong> How anyone is meant to reach these pages (email, text message, advert): we have no lure. Where entered details go: index.js is the likely place, but urlscan shows stored scripts only to logged-in users and we did not visit the sites. Who runs them. We found no evidence that Cloudflare, the registrar, Microsoft or the bank did anything wrong or knew of these domains; Cloudflare and the registrar provide ordinary services. We did not enter anything into any page. If you banked at Banco do Brasil, use only the address you already trust.</p></div>
@@ -133,6 +133,7 @@
           <tr><td>12:19&ndash;12:26</td><td>Domains first listed by the phishing list, rated &ldquo;noise&rdquo;</td><td>phishunt.io</td></tr>
           <tr><td>13:28:17</td><td>teams-online shows a different, harmless-looking page</td><td>urlscan.io</td></tr>
           <tr><td>~17:25</td><td>urlscan verdict &ldquo;Potentially Malicious&rdquo;; no Safe Browsing classification</td><td>urlscan.io</td></tr>
+          <tr><td>17:49:05&ndash;17:49:12</td><td>All three show a Cloudflare &ldquo;Suspected Phishing&rdquo; warning page (HTTP 403)</td><td>urlscan.io</td></tr>
         </tbody></table></div>
 
         <h2>Indicators</h2>
@@ -162,7 +163,7 @@
           <li>&ldquo;Seen on no other site&rdquo; means no other site in urlscan&rsquo;s public index at 17:40 UTC on 11 December 2026.</li>
           <li>Registration and certificate times come from public records and can differ by a few seconds between sources. Scan times are when the scanner ran, not when the page first went live.</li>
           <li>The phishing list&rsquo;s own terms say its entries are suspicion, not a verdict. Our statement that these pages are copies of a bank login rests on the scans and the file hashes above, not on the list.</li>
-          <li>We have not reported these domains to anyone yet. Reports to the registrar&rsquo;s abuse address, Cloudflare, the bank and Brazil&rsquo;s CERT.br are drafted and unsent.</li>
+          <li>We have not reported these domains to anyone. Cloudflare had already put a warning page on them by 17:49 UTC, so someone else did, or its own systems caught them. Reports to the registrar and the bank are still worth making.</li>
         </ul>
 
         <h2>Sources</h2>
