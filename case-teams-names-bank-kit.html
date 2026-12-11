@@ -93,8 +93,8 @@
         <dl class="dossier__meta mono">
           <div><dt>ENGAGEMENT</dt><dd>Self-initiated phishing infrastructure trace</dd></div>
           <div><dt>SOURCES</dt><dd>Public only. Nothing was bought, logged into or visited.</dd></div>
-          <div><dt>STATUS</dt><dd>Edition 2, 11 December 2026, 17:55 UTC. The sites may be gone by the time you read this.</dd></div>
-          <div><dt>REVIEW</dt><dd>Not checked by anyone else. Nobody named was contacted. We have not yet reported the domains ourselves.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 3, 11 December 2026, 18:05 UTC. The sites may be gone by the time you read this.</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by anyone else. Nobody named was contacted. We reported the domains to the registrar and to the bank at about 18:00 UTC on 11 December; no replies yet.</dd></div>
         </dl>
         <p class="dossier__brief"><strong>Question.</strong> A free phishing list flagged three Microsoft Teams look-alike domains with no evidence behind the flag. Are they phishing, who or what else belongs to the same campaign, and what can be said about it from public data alone?</p>
 
@@ -134,6 +134,7 @@
           <tr><td>13:28:17</td><td>teams-online shows a different, harmless-looking page</td><td>urlscan.io</td></tr>
           <tr><td>~17:25</td><td>urlscan verdict &ldquo;Potentially Malicious&rdquo;; no Safe Browsing classification</td><td>urlscan.io</td></tr>
           <tr><td>17:49:05&ndash;17:49:12</td><td>All three show a Cloudflare &ldquo;Suspected Phishing&rdquo; warning page (HTTP 403)</td><td>urlscan.io</td></tr>
+          <tr><td>~18:00</td><td>Abuse reports emailed to the registrar and to Banco do Brasil</td><td>Our own record</td></tr>
         </tbody></table></div>
 
         <h2>Indicators</h2>
@@ -163,7 +164,7 @@
           <li>&ldquo;Seen on no other site&rdquo; means no other site in urlscan&rsquo;s public index at 17:40 UTC on 11 December 2026.</li>
           <li>Registration and certificate times come from public records and can differ by a few seconds between sources. Scan times are when the scanner ran, not when the page first went live.</li>
           <li>The phishing list&rsquo;s own terms say its entries are suspicion, not a verdict. Our statement that these pages are copies of a bank login rests on the scans and the file hashes above, not on the list.</li>
-          <li>We have not reported these domains to anyone. Cloudflare had already put a warning page on them by 17:49 UTC, so someone else did, or its own systems caught them. Reports to the registrar and the bank are still worth making.</li>
+          <li>Cloudflare had already put a warning page on the domains by 17:49 UTC, so someone else reported them or its own systems caught them. We did not report to Cloudflare. At about 18:00 UTC we emailed the registrar (NiceNIC&rsquo;s abuse address) and Banco do Brasil&rsquo;s own published address for fake pages, with the evidence on this page. We have had no reply yet, and nothing in this file depends on one.</li>
         </ul>
 
         <h2>Sources</h2>
