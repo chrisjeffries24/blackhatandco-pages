@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISA Lists 38 Akira Techniques. Two Other Vendors Back Only 9 | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated threat-actor profile case. We compared CISA&rsquo;s MITRE ATT&amp;CK table for the Akira ransomware group, in both editions, with five security vendors&rsquo; own reports: 9 of its 38 techniques are confirmed first-hand by at least two vendors, 3 on a stricter count, and 11 by none.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-akira-profile.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CISA Lists 38 Akira Techniques. Two Other Vendors Back Only 9 | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated threat-actor profile case. We compared CISA&rsquo;s MITRE ATT&amp;CK table for the Akira ransomware group, in both editions, with five security vendors&rsquo; own reports: 9 of its 38 techniques are confirmed first-hand by at least two vendors, 3 on a stricter count, and 11 by none.">
+<meta property="og:url" content="https://blackhatandco.com/case-akira-profile.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/akira-profile-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/akira-profile-share.jpg">
+<meta name="twitter:title" content="CISA Lists 38 Akira Techniques. Two Other Vendors Back Only 9 | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated threat-actor profile case. We compared CISA&rsquo;s MITRE ATT&amp;CK table for the Akira ransomware group, in both editions, with five security vendors&rsquo; own reports: 9 of its 38 techniques are confirmed first-hand by at least two vendors, 3 on a stricter count, and 11 by none.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+<style>.cs-body code{overflow-wrap:anywhere}</style>
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0516 &mdash; Threat actor profile</p>
+      <h1 id="csTitle" class="h1 h1--long">CISA lists 38 Akira techniques.<br><span class="red">Two other vendors back only 9.</span></h1>
+      <p class="lede">CISA and the FBI&rsquo;s advisory on the Akira ransomware group maps it to MITRE ATT&amp;CK techniques, and the table more than doubled between April 2024 and November 2025. We asked a plain question of every technique in it: does another security company describe this from its own cases? Across five vendors, 9 of the 38 techniques are confirmed first-hand by at least two, 12 by exactly one, and 17 by none. Keep only the three vendors the advisory does not thank and the number is 3.</p>
+      <figure class="cs-cover"><img src="/img/cases/akira-profile.jpg" alt="A rusty chain wound twice round a rusty metal post and hanging loose at the bottom, in front of a blurred empty lot and rooftops"><figcaption class="credit mono">Photo: &ldquo;Close-up of a rusty chain and padlock on a rusty fence. High contrast&rdquo; by <a href="https://commons.wikimedia.org/wiki/File:Close-up_of_a_rusty_chain_and_padlock_on_a_rusty_fence._High_contrast_(51137701114).jpg" rel="noopener">Ivan Radic</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>; cropped. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The Akira ransomware group, as described in a joint advisory by CISA, the FBI and partner agencies, and in reports by five security companies: Cisco Talos, Bitdefender, Arctic Wolf, Rapid7 and Sophos. No victim or person is named and none was looked up.</dd></div>
+          <div><dt>What</dt><dd>A comparison of the advisory&rsquo;s ATT&amp;CK technique table, in its April 2024 and November 2025 editions, with what each vendor says it saw itself. A small Python script counts the agreement from a hand-coded table we publish row by row.</dd></div>
+          <div><dt>When</dt><dd>Pages read on 11 December 2026. The advisory is dated 18 April 2024, revised 13 November 2025. The vendor reports run from October 2024 to September 2025; Sophos&rsquo;s profile carries no date.</dd></div>
+          <div><dt>Where</dt><dd>Public web pages only. We touched no system, no leak site and no malware.</dd></div>
+          <div><dt>Why it matters</dt><dd>ATT&amp;CK tables from advisories feed detection rules, risk reports and board slides, and a technique listed there is usually treated as established. This shows how many of them rest on one source.</dd></div>
+          <div><dt>How we know</dt><dd>Every claim we coded is in <code>claims.csv</code> with the source and section it came from, and every source is linked below. The script reproduces each number on this page from the CSV files.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>38</strong><span>techniques in CISA&rsquo;s table (53 rows; 25 rows and 22 techniques in 2024)</span></li>
+          <li><strong>9</strong><span>confirmed first-hand by two or more of five vendors</span></li>
+          <li><strong>3</strong><span>on the strict count, which drops Talos and Sophos</span></li>
+          <li><strong>11</strong><span>mentioned by none of the five</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated analysis of public threat reporting</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only: CISA&rsquo;s advisory in two editions, MITRE&rsquo;s Akira page and five vendor reports. One more report (Trellix) refused automated access and was not used.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. Advisories and vendor pages are revised after publication, so a later read may differ.</dd></div>
+          <div><dt>REVIEW</dt><dd>Written, coded and checked by one person. No one at CISA or at any vendor has reviewed it, and no one was contacted.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> For each technique in CISA&rsquo;s Akira table, how many other security vendors describe the same behaviour from their own incident response, telemetry or malware analysis, and how did that table grow?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Chose Akira because CISA published a technique table for it twice, nineteen months apart, which lets us watch the table grow, and because several vendors wrote about it in the same period.</span></li>
+          <li><span>Read each page once in a browser. Nothing was scraped and no page text is republished. The repository holds our own short paraphrase of each behaviour, the section it sat under, an ATT&amp;CK technique ID and a class.</span></li>
+          <li><span>Took the 2025 table from the web page (53 rows) and the 2024 table from the April 2024 PDF (25 rows, read off the page images by eye). Every technique ID in the running text of the 2024 edition appears in its own table, and the 2025 rows match a separate hand count of that page, tactic by tactic.</span></li>
+          <li><span>Wrote the rules before counting anything, in a file you can download. Compare at parent-technique level (T1003, not T1003.001). Map a vendor&rsquo;s behaviour to a technique only when it plainly fits. Class every pair as <b>first-hand</b> (the vendor says it saw this itself; &ldquo;we often see&rdquo; counts), <b>general</b> (a profile-level or unattributed statement), <b>relayed</b> (credited to someone else) or <b>could not confirm</b>. Only first-hand counts as corroboration.</span></li>
+          <li><span>Did not count MITRE&rsquo;s Akira page as corroboration, because it cites CISA&rsquo;s 2024 edition. We compared it with CISA separately.</span></li>
+          <li><span>Flagged Cisco Talos and Sophos as possibly not independent of CISA: the 2025 revision thanks Cisco, Sophos and Fortinet for contributions, and does not say what each gave. The headline count keeps them in. A strict count removes them and leaves Bitdefender, Arctic Wolf and Rapid7.</span></li>
+          <li><span>Tried to read the Trellix report that MITRE cites. The site refused automated access (HTTP 403), so we did not read it, did not retry, and did not use it.</span></li>
+        </ul>
+        <div class="cs-note"><p><strong>Reading the counts.</strong> &ldquo;Confirmed&rdquo; here means another company says it saw the same kind of behaviour. It does not mean the behaviour is proved, and a technique with no vendor mention is not shown to be wrong. The advisory draws on FBI investigations that no vendor can see. The vendor side is also mapped to ATT&amp;CK by us, because their pages print no technique IDs, so every mapping is our judgement and is published for checking.</p></div>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the number comes straight from the published pages. <b>Medium</b> means it depends on our coding of vendor pages into techniques. <b>Low</b> means a difference too small to trust.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> The advisory&rsquo;s table grew from 25 rows (22 techniques once sub-techniques are folded into their parent) in April 2024 to 53 rows (38 techniques) in November 2025. Nothing was removed. The 2024 table had no Execution or Lateral Movement rows at all; the 2025 table has four of each. Credential Access went from 2 rows to 9 and Defense Evasion from 1 to 7.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>ATT&amp;CK tactic</th><th>Rows, April 2024</th><th>Rows, November 2025</th></tr></thead><tbody>
+          <tr><td>Initial Access</td><td>5</td><td>5</td></tr>
+          <tr><td>Execution</td><td>0</td><td>4</td></tr>
+          <tr><td>Persistence</td><td>1</td><td>3</td></tr>
+          <tr><td>Privilege Escalation</td><td>0</td><td>1</td></tr>
+          <tr><td>Defense Evasion</td><td>1</td><td>7</td></tr>
+          <tr><td>Credential Access</td><td>2</td><td>9</td></tr>
+          <tr><td>Discovery</td><td>7</td><td>9</td></tr>
+          <tr><td>Lateral Movement</td><td>0</td><td>4</td></tr>
+          <tr><td>Collection</td><td>1</td><td>1</td></tr>
+          <tr><td>Command and Control</td><td>2</td><td>4</td></tr>
+          <tr><td>Exfiltration</td><td>3</td><td>3</td></tr>
+          <tr><td>Impact</td><td>3</td><td>3</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="2">
+          <li><span class="mono f__no">F-02</span><p><b>Medium.</b> Of the 38 techniques, 9 are described first-hand by two or more of the five vendors, 12 by exactly one, 6 only in general or relayed terms, and 11 not at all. The nine with two or more: OS Credential Dumping (T1003), Remote Services (T1021), Command and Scripting Interpreter (T1059), Valid Accounts (T1078), External Remote Services (T1133), Exploit Public Facing Application (T1190), Data Encrypted for Impact (T1486), Inhibit System Recovery (T1490), Credentials from Password Stores (T1555). The full table is below, strongest support first.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>ID</th><th>Technique</th><th>In CISA</th><th>Vendors first-hand (of 5)</th><th>Strict (of 3)</th><th>Which</th><th>Also mentioned, not first-hand</th></tr></thead><tbody>
+          <tr><td>T1133</td><td>External Remote Services</td><td>2024</td><td>4</td><td>3</td><td>Bitdefender, Arctic Wolf, Rapid7, Sophos</td><td>Cisco Talos (general)</td></tr>
+          <tr><td>T1078</td><td>Valid Accounts</td><td>2024</td><td>3</td><td>2</td><td>Bitdefender, Arctic Wolf, Sophos</td><td>Cisco Talos (general), Rapid7 (general)</td></tr>
+          <tr><td>T1486</td><td>Data Encrypted for Impact</td><td>2024</td><td>3</td><td>2</td><td>Cisco Talos, Bitdefender, Arctic Wolf</td><td>Rapid7 (general), Sophos (general)</td></tr>
+          <tr><td>T1003</td><td>OS Credential Dumping</td><td>2024</td><td>2</td><td>1</td><td>Cisco Talos, Bitdefender</td><td>Sophos (general)</td></tr>
+          <tr><td>T1021</td><td>Remote Services</td><td>added 2025</td><td>2</td><td>1</td><td>Cisco Talos, Bitdefender</td><td>&mdash;</td></tr>
+          <tr><td>T1059</td><td>Command and Scripting Interpreter</td><td>added 2025</td><td>2</td><td>1</td><td>Cisco Talos, Bitdefender</td><td>&mdash;</td></tr>
+          <tr><td>T1190</td><td>Exploit Public Facing Application</td><td>2024</td><td>2</td><td>1</td><td>Bitdefender, Sophos</td><td>Cisco Talos (general), Rapid7 (relayed), Arctic Wolf (could not confirm)</td></tr>
+          <tr><td>T1490</td><td>Inhibit System Recovery</td><td>2024</td><td>2</td><td>1</td><td>Cisco Talos, Bitdefender</td><td>Rapid7 (general)</td></tr>
+          <tr><td>T1555</td><td>Credentials from Password Stores</td><td>added 2025</td><td>2</td><td>1</td><td>Cisco Talos, Bitdefender</td><td>Sophos (general)</td></tr>
+          <tr><td>T1018</td><td>Remote System Discovery</td><td>2024</td><td>1</td><td>1</td><td>Bitdefender</td><td>Sophos (general)</td></tr>
+          <tr><td>T1027</td><td>Obfuscated Files or Information</td><td>added 2025</td><td>1</td><td>0</td><td>Cisco Talos</td><td>&mdash;</td></tr>
+          <tr><td>T1036</td><td>Masquerading</td><td>added 2025</td><td>1</td><td>0</td><td>Cisco Talos</td><td>&mdash;</td></tr>
+          <tr><td>T1046</td><td>Network Service Discovery</td><td>added 2025</td><td>1</td><td>1</td><td>Bitdefender</td><td>Sophos (general)</td></tr>
+          <tr><td>T1048</td><td>Exfiltration Over Alternative Protocol</td><td>2024</td><td>1</td><td>1</td><td>Bitdefender</td><td>&mdash;</td></tr>
+          <tr><td>T1105</td><td>Ingress Tool Transfer</td><td>added 2025</td><td>1</td><td>0</td><td>Cisco Talos</td><td>&mdash;</td></tr>
+          <tr><td>T1136</td><td>Create Account</td><td>2024</td><td>1</td><td>1</td><td>Bitdefender</td><td>Cisco Talos (general)</td></tr>
+          <tr><td>T1219</td><td>Remote Access Software</td><td>2024</td><td>1</td><td>1</td><td>Bitdefender</td><td>Sophos (general)</td></tr>
+          <tr><td>T1550</td><td>Use Alternate Authentication Material</td><td>added 2025</td><td>1</td><td>1</td><td>Bitdefender</td><td>&mdash;</td></tr>
+          <tr><td>T1560</td><td>Archive Collected Data</td><td>2024</td><td>1</td><td>1</td><td>Bitdefender</td><td>Sophos (general)</td></tr>
+          <tr><td>T1562</td><td>Impair Defenses</td><td>2024</td><td>1</td><td>0</td><td>Cisco Talos</td><td>Sophos (general)</td></tr>
+          <tr><td>T1572</td><td>Protocol Tunneling</td><td>added 2025</td><td>1</td><td>1</td><td>Bitdefender</td><td>&mdash;</td></tr>
+          <tr><td>T1016</td><td>System Network Configuration Discovery</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1057</td><td>Process Discovery</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1068</td><td>Exploitation for Privilege Escalation</td><td>added 2025</td><td>0</td><td>0</td><td>none</td><td>Cisco Talos (general)</td></tr>
+          <tr><td>T1069</td><td>Permission Groups Discovery</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1082</td><td>System Information Discovery</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>Sophos (general)</td></tr>
+          <tr><td>T1087</td><td>Account Discovery</td><td>added 2025</td><td>0</td><td>0</td><td>none</td><td>Sophos (general)</td></tr>
+          <tr><td>T1090</td><td>Proxy</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1098</td><td>Account Manipulation</td><td>added 2025</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1110</td><td>Brute Force</td><td>added 2025</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1222</td><td>File and Directory Permissions Modification</td><td>added 2025</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1482</td><td>Domain Trust Discovery</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>Sophos (general)</td></tr>
+          <tr><td>T1537</td><td>Transfer Data to Cloud Account</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1566</td><td>Phishing</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1567</td><td>Exfiltration Over Web Service</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>Sophos (general)</td></tr>
+          <tr><td>T1569</td><td>System Services</td><td>added 2025</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1604</td><td>Proxy Through Victim</td><td>added 2025</td><td>0</td><td>0</td><td>none</td><td>&mdash;</td></tr>
+          <tr><td>T1657</td><td>Financial Theft</td><td>2024</td><td>0</td><td>0</td><td>none</td><td>Cisco Talos (general), Sophos (general)</td></tr>
+        </tbody></table></div>
+        <p class="mono">&ldquo;Strict&rdquo; counts only Bitdefender, Arctic Wolf and Rapid7. CISA prints the name of T1486 as &ldquo;Date Encrypted for Impact&rdquo; in both editions; ATT&amp;CK&rsquo;s name is &ldquo;Data Encrypted for Impact&rdquo;, which is what we show.</p>
+        <ol class="findings" start="3">
+          <li><span class="mono f__no">F-03</span><p><b>Medium.</b> On the strict count the number falls from 9 to 3: valid accounts (T1078), external remote services (T1133) and data encrypted for impact (T1486), which is the front door and the last step of one campaign. That campaign is the mid-2025 wave of Akira intrusions through SonicWall VPN appliances, which Bitdefender, Arctic Wolf and Rapid7 all write about. The count also leans on a single vendor: Bitdefender is first-hand for 17 of the 38 techniques by itself, and removing it takes the nine down to 3. Removing Talos takes it to 4, Sophos to 8, Arctic Wolf or Rapid7 changes nothing.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Vendor report</th><th>Date as printed</th><th>CISA techniques it describes first-hand</th><th>Techniques with two or more vendors if this one is removed</th></tr></thead><tbody>
+          <tr><td><a href="https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-ransomware-group-targets-sonicwall" rel="noopener">Bitdefender</a></td><td>2025-08-07</td><td>17</td><td>3</td></tr>
+          <tr><td><a href="https://blog.talosintelligence.com/akira-ransomware-continues-to-evolve/" rel="noopener">Cisco Talos</a></td><td>2024-10-21</td><td>10</td><td>4</td></tr>
+          <tr><td><a href="https://arcticwolf.com/resources/blog/september-2025-update-ongoing-akira-ransomware-campaign/" rel="noopener">Arctic Wolf</a></td><td>2025-09-22 and 2025-09-26</td><td>3</td><td>9</td></tr>
+          <tr><td><a href="https://www.sophos.com/en-us/threat-profiles/gold-sahara" rel="noopener">Sophos</a></td><td>undated</td><td>3</td><td>8</td></tr>
+          <tr><td><a href="https://www.rapid7.com/blog/post/dr-akira-ransomware-group-utilizing-sonicwall-devices-for-initial-access/" rel="noopener">Rapid7</a></td><td>2025-09-10 (update note 2025-09-18)</td><td>1</td><td>9</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="4">
+          <li><span class="mono f__no">F-04</span><p><b>Medium.</b> Eleven techniques have no mention in any of the five reports: System Network Configuration Discovery (T1016), Process Discovery (T1057), Permission Groups Discovery (T1069), Proxy (T1090), Account Manipulation (T1098), Brute Force (T1110), File and Directory Permissions Modification (T1222), Transfer Data to Cloud Account (T1537), Phishing (T1566), System Services (T1569), Proxy Through Victim (T1604). Phishing is the one worth noting. CISA has listed it since April 2024 as an additional way in, and none of the five, in the parts we coded, describes an Akira intrusion that began with a phishing email. That is an absence in five reports, not evidence that it does not happen.</p></li>
+          <li><span class="mono f__no">F-05</span><p><b>Low.</b> The rows CISA added in 2025 are not clearly better or worse supported than the 2024 ones. 9 of the 16 added techniques (56%) have at least one vendor first-hand, against 12 of 22 (55%) for the 2024 ones. With two or more it is 3 of 16 against 6 of 22. These groups are small and the gap is a few techniques.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>Medium for the first, Low for the rest.</b> Vendors describe five techniques that CISA&rsquo;s table lacks. Windows Management Instrumentation (T1047) is first-hand from two of them: Talos says it often sees shadow copies deleted through WMI, and Bitdefender saw lateral movement through WMI. The other four are single general mentions: files taken from network shares (T1039, Rapid7, source not stated), SharePoint files downloaded for extortion (T1213, Sophos), administrator accounts deleted before the ransomware runs (T1531, Sophos) and DLL side-loading (T1574, Sophos).</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High.</b> MITRE&rsquo;s Akira page lists 10 techniques (9 at parent level). Five are also in CISA&rsquo;s table; four are not: WMI (T1047), file and directory discovery (T1083), native API (T1106) and network share discovery (T1135). The page describes what the encryptor program does on a machine, while CISA&rsquo;s table describes what the intruders do in the network, so the two cover different layers. MITRE cites CISA&rsquo;s 2024 edition, so agreement between them is not independent confirmation.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>Medium.</b> The vendors do not settle how Akira gets in. Bitdefender and Sophos each say they saw SonicWall VPN appliances exploited. Arctic Wolf says it has not confirmed the method, calls a zero-day plausible and notes SonicWall points to a 2024 flaw; Rapid7 passes on SonicWall&rsquo;s advisory. CISA&rsquo;s 2025 revision says the group likely abused that flaw. We count exploit-public-facing-application (T1190) as two vendors first-hand, and the disagreement is why that is a weaker two than it looks.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> The FBI investigations behind the advisory. Whether any vendor&rsquo;s cases are the same intrusions as another&rsquo;s. Which techniques Akira uses that no one has published. Anything in the Trellix report, and in the pages these reports link to. Whether the vendors&rsquo; own wording matches how we mapped it: we mapped it, they did not.</p></div>
+
+        <h2>How to read a technique list</h2>
+        <ul class="cs-list">
+          <li><span>Ask of each technique who saw it. An advisory table can be one source repeated in several places.</span></li>
+          <li><span>Count independent sources, not citations. A page that cites the advisory adds nothing to it.</span></li>
+          <li><span>Check what slice of the group&rsquo;s activity each source covers. Three of the five vendors here cover one VPN campaign, so they can say little about phishing, brute force or what comes before the VPN.</span></li>
+          <li><span>Treat table length as a record of what was added, not of what the group does. Fifty-three rows is not a bigger threat than twenty-five.</span></li>
+          <li><span>When you build detections from the list, start with the techniques several sources share, keep the single-source ones on a second tier, and ask the publisher for the evidence behind any that matter to you.</span></li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has <code>corroborate.py</code>, the pre-registration file, and the data: both editions of CISA&rsquo;s table (<code>cisa_2024-04_techniques.csv</code>, <code>cisa_2025-11_techniques.csv</code>), MITRE&rsquo;s page (<code>mitre_s1129_techniques.csv</code>), <code>sources.csv</code>, <code>claims.csv</code> (66 coded claims, each with source, section, our paraphrase, technique and class) and the results. It holds technique IDs and names and our own wording, and no page text. Run <code>python scripts/corroborate.py</code> to reproduce every number here.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Akira-corroboration-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/akira-corroboration" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/corroborate.py"><span>corroborate.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>Five vendors, chosen by our search, not a sample. A different five would give different counts.</span></li>
+          <li><span>Three of the five write about one 2025 campaign, so the strict count measures how well one campaign is documented more than how well Akira is.</span></li>
+          <li><span>The vendor side is our mapping of described behaviour to ATT&amp;CK, with no IDs printed by the vendors. It is one person&rsquo;s judgement. Published coding lets you recode a row and rerun the script.</span></li>
+          <li><span>We compared at parent-technique level, which makes the table look more corroborated than it would at sub-technique level.</span></li>
+          <li><span>The 2024 table was read by eye from page images, and the 2025 table from the web page. A checked count by tactic agrees for the 2025 table, but a mistyped ID would not show up in a count.</span></li>
+          <li><span>We cannot see how much each vendor contributed to the advisory. The Talos and Sophos flag is a precaution, not a finding of overlap.</span></li>
+          <li><span>Vendor reports are revised after publication, and Rapid7&rsquo;s page shows an &ldquo;updated&rdquo; date in 2026 that its newest dated content does not match.</span></li>
+          <li><span>We read each page once and did not read the vendors&rsquo; terms-of-use pages. We copied no text from them and publish only our own paraphrase and ATT&amp;CK IDs, but that is a gap in our process and we say so.</span></li>
+          <li><span>This measures agreement between public write-ups, not what Akira does, and not how well any defence covers it. MITRE says ATT&amp;CK does not list every possible technique.</span></li>
+          <li><span>No one reviewed this page.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <p>Every page below was read on 11 December 2026.</p>
+        <ul class="cs-list">
+          <li><span>CISA et al., <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a" rel="noopener">#StopRansomware: Akira Ransomware (AA24-109A)</a>, 18 April 2024, revised 13 November 2025. The 2024 edition was read from the PDF at <a href="https://www.cisa.gov/sites/default/files/2024-04/aa24-109a-stopransomware-akira-ransomware_2.pdf" rel="noopener">cisa.gov</a>.</span></li>
+          <li><span>MITRE, <a href="https://attack.mitre.org/software/S1129/" rel="noopener">Akira, Software S1129</a>. ATT&amp;CK content: &copy; 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.</span></li>
+          <li><span>Cisco Talos, <a href="https://blog.talosintelligence.com/akira-ransomware-continues-to-evolve/" rel="noopener">Akira ransomware continues to evolve</a>, 21 October 2024.</span></li>
+          <li><span>Bitdefender, <a href="https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-ransomware-group-targets-sonicwall" rel="noopener">Technical Advisory: SonicWall Targeted by Ransomware Group</a>, 7 August 2025.</span></li>
+          <li><span>Arctic Wolf, <a href="https://arcticwolf.com/resources/blog/arctic-wolf-observes-july-2025-uptick-in-akira-ransomware-activity-targeting-sonicwall-ssl-vpn/" rel="noopener">July 2025 uptick in Akira activity targeting SonicWall SSL VPN</a> (published 22 September 2025) and <a href="https://arcticwolf.com/resources/blog/september-2025-update-ongoing-akira-ransomware-campaign/" rel="noopener">September 2025 update on the ongoing campaign</a> (26 September 2025), counted as one vendor.</span></li>
+          <li><span>Rapid7, <a href="https://www.rapid7.com/blog/post/dr-akira-ransomware-group-utilizing-sonicwall-devices-for-initial-access/" rel="noopener">Akira Ransomware Group Utilizing SonicWall Devices for Initial Access</a>, 10 September 2025.</span></li>
+          <li><span>Sophos, <a href="https://www.sophos.com/en-us/threat-profiles/gold-sahara" rel="noopener">GOLD SAHARA threat profile</a>, undated.</span></li>
+          <li><span>Not read: Trellix, <a href="https://www.trellix.com/blogs/research/akira-ransomware/" rel="noopener">Akira Ransomware</a>, 29 November 2023 (refused automated access).</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A reproducible check of an advisory against its peers that shows how thin the independent support is: 9 of 38 techniques have two vendors first-hand, 3 on a strict count, 11 have none, the support clusters on one VPN campaign and on one vendor, and the table doubled in nineteen months without the evidence base visibly doubling.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>A threat-actor profile is a claim about someone else&rsquo;s behaviour, and most of what circulates is one source repeated. We can take the profile your team relies on, or the group you are worried about, and trace each claim to who saw it, say how independent the evidence is, and show you which parts to build detections on first and which to hold loosely. Everything is from public sources and written so that you can check it.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
