@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Teams in the Name. A Brazilian Bank&#39;s Login Page Behind It. | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated threat-intelligence case file. Three look-alike domains registered five seconds apart, a copy of a bank login page, and a passive trace of the cluster. Sources, confidence and limits stated.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-teams-names-bank-kit.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Microsoft Teams in the Name. A Brazilian Bank&#39;s Login Page Behind It. | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated threat-intelligence case file. Three look-alike domains registered five seconds apart, a copy of a bank login page, and a passive trace of the cluster. Sources, confidence and limits stated.">
+<meta property="og:url" content="https://blackhatandco.com/case-teams-names-bank-kit.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/bank-kit-phishing-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/bank-kit-phishing-share.jpg">
+<meta name="twitter:title" content="Microsoft Teams in the Name. A Brazilian Bank&#39;s Login Page Behind It. | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated threat-intelligence case file. Three look-alike domains registered five seconds apart, a copy of a bank login page, and a passive trace of the cluster. Sources, confidence and limits stated.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0508 &mdash; Threat intelligence</p>
+      <h1 id="csTitle" class="h1 h1--long">Microsoft Teams in the name.<br><span class="red">A Brazilian bank&rsquo;s login page behind it.</span></h1>
+      <p class="lede">Three domains were registered within five seconds of each other on 11 December 2026. About nine hours later, public scans found each one serving a copy of a bank&rsquo;s customer login page. We traced the cluster without visiting any of the sites.</p>
+      <figure class="cs-cover"><img src="/img/cases/bank-kit-phishing.jpg" alt="Bins of fishing flies and lures in a fly-fishing shop"><figcaption class="credit mono">Photo: <a href="https://commons.wikimedia.org/wiki/File:Colorful_supply_of_fish_lures_and_hooks_at_the_Cutthroat_Anglers_fly-fishing_shop_in_Silverthorne,_Colorado_LCCN2015633689.tif" rel="noopener">Carol M. Highsmith</a>, public domain (Library of Congress), resized. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>An unidentified operator. We do not attribute this to any person or group. The bank whose page was copied is Banco do Brasil; Microsoft is named only in the domain names.</dd></div>
+          <div><dt>What</dt><dd>Three look-alike domains hosting a copy of the bank&rsquo;s online login page, apparently to collect branch and account details.</dd></div>
+          <div><dt>When</dt><dd>Registered 03:08 UTC on 11 December 2026. First public scan showing the bank page: 12:14 UTC. Checked at 17:40 UTC.</dd></div>
+          <div><dt>Where</dt><dd>A Brazilian bank&rsquo;s customers are the apparent target. The sites sit behind Cloudflare, so the real server location is not visible.</dd></div>
+          <div><dt>Why it matters</dt><dd>At the time of checking, four of the five detection feeds a public phishing list tracks had not flagged any of the three.</dd></div>
+          <div><dt>How we know</dt><dd>Domain registration records, DNS, certificate logs and the public scan index of urlscan.io. We never connected to the suspect sites.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>5 s</strong><span>between the three registrations</span></li>
+          <li><strong>6</strong><span>files byte-identical to the real bank&rsquo;s site</span></li>
+          <li><strong>~9 h</strong><span>from registration to a live bank page</span></li>
+          <li><strong>1 of 5</strong><span>tracked feeds had flagged it (urlscan only)</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated phishing infrastructure trace</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only. Nothing was bought, logged into or visited.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026, 17:40 UTC. The sites may be gone by the time you read this.</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by anyone else. Nobody named was contacted. Reports to the registrar, Cloudflare, the bank and CERT.br are drafted and not yet sent.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> A free phishing list flagged three Microsoft Teams look-alike domains with no evidence behind the flag. Are they phishing, who or what else belongs to the same campaign, and what can be said about it from public data alone?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Took a free, openly licensed phishing list (phishunt.io, CC0) and grouped its entries by brand. Its own terms call entries suspicion, not verdicts, so we treated every entry as a lead and looked for independent evidence.</li>
+          <li>Picked the cluster that was newest and most clearly one batch: three Teams-named domains first listed within seven minutes of each other.</li>
+          <li>Looked up registration (RDAP), DNS (over HTTPS, so our address never reached the suspects&rsquo; name servers), certificate logs (Cert Spotter) and the public scans of the sites (urlscan.io).</li>
+          <li>Used the file names and SHA-256 hashes of the files those scans recorded to search for other sites serving the same files, and for the real bank&rsquo;s own copies.</li>
+          <li>Tested four Google Meet look-alikes from the same list against the cluster to see whether they belonged. They did not.</li>
+          <li>Wrote the lookups as a short Python script that repeats them for any list of domains. Failed lookups are reported as failures, never as &ldquo;nothing found&rdquo;.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means independent sources agree. <b>Medium</b> means consistent with the facts but another explanation fits. <b>Low</b> means a guess we think worth testing.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> All three domains were registered between 03:08:36 and 03:08:41 UTC on 11 December 2026, through the same registrar (NICENIC International Group Co., Limited), and all three use the same pair of Cloudflare name servers (algin and millie). Sources: the registration records for <a href="https://rdap.org/domain/microsoft-teams-web.com" rel="noopener">microsoft-teams-web[.]com</a>, <a href="https://rdap.org/domain/microsoft-webteams.com" rel="noopener">microsoft-webteams[.]com</a> and <a href="https://rdap.org/domain/microsoft-teams-online.com" rel="noopener">microsoft-teams-online[.]com</a>.</p></li>
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> Between 12:14 and 12:26 UTC, public scans of each domain recorded a page titled &ldquo;Banco do Brasil&rdquo; with a login form. urlscan labels the result &ldquo;Potentially Malicious&rdquo; and &ldquo;Phishing against: Banco do Brasil&rdquo;. See the scans of <a href="https://urlscan.io/result/01a26511-3c4e-7109-adf6-a392e643e01c/" rel="noopener">teams-web</a>, <a href="https://urlscan.io/result/01a2650d-22b1-76b1-8085-34834f1ce8a8/" rel="noopener">webteams</a> and <a href="https://urlscan.io/result/01a2650b-2a75-7138-a460-f0ba4a39f216/" rel="noopener">teams-online</a>. The form appears to ask for a branch (agência) and an account (conta) number; the screenshot is small, so read it for yourself.</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>High.</b> The page is a copy of the bank&rsquo;s own login page. Six of the files on it (a stylesheet, three images, a logo and a favicon) have the same SHA-256 hashes as files the bank&rsquo;s real site served in a <a href="https://urlscan.io/result/01a1ea57-ca83-7193-a3a1-c4a8c405c597/" rel="noopener">scan of www2[.]bb[.]com[.]br on 17 November 2026</a>. Two files do not match that scan and appear on no other site in urlscan&rsquo;s index: a stylesheet called loginbb.css and a script called index.js. So the operator copied the bank&rsquo;s page and added their own style and script. The page also sets a PHPSESSID cookie, which points to a PHP back end.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>Medium.</b> Wildcard certificates for all three were issued between 11:12 and 11:15 UTC by Google Trust Services or Let&rsquo;s Encrypt (teams-web also has a Sectigo one, logged with a date but no time), and an apex-only certificate for each between 11:46:04 and 11:46:23 UTC. Cloudflare issues such certificates itself when a domain is added to it, so this shows the three domains were added to Cloudflare in the same sitting. It does not on its own show one operator. The name servers fit that story: Cloudflare <a href="https://developers.cloudflare.com/dns/zone-setups/reference/nameserver-assignment" rel="noopener">tries to give one account&rsquo;s domains the same pair</a> but does not guarantee it. Three independent customers sharing a pair is possible, though with the shared files in F-03 we think it unlikely.</p></li>
+          <li><span class="mono f__no">F-05</span><p><b>Medium that they share one operator; unknown who.</b> Registration within five seconds, the same registrar and name servers, certificates in the same minutes and two kit files seen nowhere else all point the same way. We found no name, address, payment trail or other link to any person, and we did not look for one.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>Low.</b> The names say Teams and the page says bank. We do not know why. One idea: a name with no bank word in it would slip past tools that watch for bank names in new domains. Another: the operator bought a batch of Microsoft-themed names and reused them. We have no evidence for either.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High that it happened; cause unknown.</b> At 13:28 UTC an automatic scan of microsoft-teams-online[.]com recorded a different page: a Portuguese-language cloud services company page, with no bank content. <a href="https://urlscan.io/result/01a2654a-4ae4-778f-8170-579a3739eb0c/" rel="noopener">The scan</a> is public. Either the operator swapped the content after the earlier scans, or the site shows different pages to different visitors. Both are known tactics; we cannot tell which happened.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>High as of 17:27 UTC.</b> The phishing list recorded urlscan as the only one of its five sources (Google Safe Browsing, OpenPhish, PhishTank, TweetFeed, urlscan) to flag any of the three, and rated all three &ldquo;noise&rdquo;. urlscan&rsquo;s own page showed no Google Safe Browsing classification at about 17:25 UTC. Detection lag is normal for new domains; the gap here was at least five hours.</p></li>
+          <li><span class="mono f__no">F-09</span><p><b>High.</b> The cluster stops at three in what we could see. Searching for the two kit files and their hashes found no other site, and four Google Meet look-alikes from the same list (teams-google[.]com, googlemeets[.]live, get-googlemeet[.]com, google-meet-app[.]com) share neither registrar, name servers nor registration dates with it. This only covers sites that someone had already scanned, so more may exist.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> How anyone is meant to reach these pages (email, text message, advert): we have no lure. Where entered details go: index.js is the likely place, but urlscan shows stored scripts only to logged-in users and we did not visit the sites. Who runs them. We found no evidence that Cloudflare, the registrar, Microsoft or the bank did anything wrong or knew of these domains; Cloudflare and the registrar provide ordinary services. We did not enter anything into any page. If you banked at Banco do Brasil, use only the address you already trust.</p></div>
+
+        <h2>Timeline (UTC, 11 December 2026)</h2>
+        <div class="studytable"><table><thead><tr><th>Time</th><th>Event</th><th>Source</th></tr></thead><tbody>
+          <tr><td>03:08:36&ndash;03:08:41</td><td>The three domains are registered</td><td>Registration records (RDAP)</td></tr>
+          <tr><td>11:12&ndash;11:15</td><td>Wildcard certificates issued for all three</td><td>Cert Spotter</td></tr>
+          <tr><td>11:46:04&ndash;11:46:23</td><td>An apex-only certificate for each</td><td>Cert Spotter</td></tr>
+          <tr><td>12:14:32</td><td>First public scan showing the bank page (teams-online)</td><td>urlscan.io</td></tr>
+          <tr><td>12:21:35 / 12:26:17</td><td>Bank page seen on webteams, then teams-web</td><td>urlscan.io</td></tr>
+          <tr><td>12:19&ndash;12:26</td><td>Domains first listed by the phishing list, rated &ldquo;noise&rdquo;</td><td>phishunt.io</td></tr>
+          <tr><td>13:28:17</td><td>teams-online shows a different, harmless-looking page</td><td>urlscan.io</td></tr>
+          <tr><td>~17:25</td><td>urlscan verdict &ldquo;Potentially Malicious&rdquo;; no Safe Browsing classification</td><td>urlscan.io</td></tr>
+        </tbody></table></div>
+
+        <h2>Indicators</h2>
+        <p>Domain names are written with brackets so they are not clickable. The CSV in the download holds them as plain text for machines. We list no IP addresses: the domains sit behind Cloudflare addresses that thousands of innocent sites share, and blocking them would block those too.</p>
+        <div class="studytable"><table><thead><tr><th>Type</th><th>Indicator</th><th>Confidence</th><th>Note</th></tr></thead><tbody>
+          <tr><td>Domain</td><td>microsoft-teams-web[.]com</td><td>High</td><td>Bank login copy seen 12:26</td></tr>
+          <tr><td>Domain</td><td>microsoft-webteams[.]com</td><td>High</td><td>Bank login copy seen 12:21</td></tr>
+          <tr><td>Domain</td><td>microsoft-teams-online[.]com</td><td>High</td><td>Bank login copy seen 12:14; different page at 13:28</td></tr>
+          <tr><td>SHA-256</td><td class="mono">73c2301d093c6f2f8b3154d72cd1b5070cffbd79716b99720bf04aba3d1e9c35</td><td>High</td><td>loginbb.css, the kit&rsquo;s stylesheet</td></tr>
+          <tr><td>SHA-256</td><td class="mono">55263ea84fb92dcd09aa382262118bfbdd713703866839ca912afa64e9eef507</td><td>High</td><td>assets/js/index.js, the kit&rsquo;s script</td></tr>
+        </tbody></table></div>
+
+        <h2>Tactics (MITRE ATT&amp;CK)</h2>
+        <ul class="cs-list">
+          <li><a href="https://attack.mitre.org/techniques/T1583/001/" rel="noopener">T1583.001 Acquire Infrastructure: Domains</a>. High. Three look-alike domains bought in one batch (F-01).</li>
+          <li><a href="https://attack.mitre.org/techniques/T1608/003/" rel="noopener">T1608.003 Stage Capabilities: Install Digital Certificate</a>. Medium. HTTPS certificates on all three, which make a credential page look safe (F-04). Issued automatically by Cloudflare, so this shows what the visitor sees more than a choice by the operator.</li>
+          <li><a href="https://attack.mitre.org/techniques/T1608/005/" rel="noopener">T1608.005 Stage Capabilities: Link Target</a>. High. A page set up to be the destination of a link (F-02, F-03). We have not seen the link or how it is delivered, so we map no delivery technique.</li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has the indicator CSV, the full results, every raw reply with the time we captured it, and <code>pivot.py</code>. The script uses only Python&rsquo;s standard library and contacts none of the suspect sites. Run it with the three domains as <code>--seed</code>, the two kit hashes as <code>--kit-hash</code> and <code>--official bb.com.br</code> to reproduce this page&rsquo;s table.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Teams-names-bank-kit-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/phishing-cluster-pivot" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/passive-pivot.py"><span>pivot.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li>Everything rests on public records and a third party&rsquo;s scans. We did not see the sites ourselves, by design.</li>
+          <li>&ldquo;Seen on no other site&rdquo; means no other site in urlscan&rsquo;s public index at 17:40 UTC on 11 December 2026.</li>
+          <li>Registration and certificate times come from public records and can differ by a few seconds between sources. Scan times are when the scanner ran, not when the page first went live.</li>
+          <li>The phishing list&rsquo;s own terms say its entries are suspicion, not a verdict. Our statement that these pages are copies of a bank login rests on the scans and the file hashes above, not on the list.</li>
+          <li>We have not reported these domains to anyone yet. Reports to the registrar&rsquo;s abuse address, Cloudflare, the bank and Brazil&rsquo;s CERT.br are drafted and unsent.</li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ul class="cs-list">
+          <li><a href="https://phishunt.io/" rel="noopener">phishunt.io</a> free phishing feed, CC0, and its <a href="https://phishunt.io/tos/" rel="noopener">terms</a>. We chose it over OpenPhish and URLhaus because their terms bar commercial use and republishing.</li>
+          <li>Registration: <a href="https://rdap.org/domain/microsoft-teams-web.com" rel="noopener">teams-web</a>, <a href="https://rdap.org/domain/microsoft-webteams.com" rel="noopener">webteams</a>, <a href="https://rdap.org/domain/microsoft-teams-online.com" rel="noopener">teams-online</a>.</li>
+          <li>Certificates: <a href="https://api.certspotter.com/v1/issuances?domain=microsoft-teams-web.com&amp;include_subdomains=true&amp;expand=dns_names&amp;expand=issuer" rel="noopener">teams-web</a>, <a href="https://api.certspotter.com/v1/issuances?domain=microsoft-webteams.com&amp;include_subdomains=true&amp;expand=dns_names&amp;expand=issuer" rel="noopener">webteams</a>, <a href="https://api.certspotter.com/v1/issuances?domain=microsoft-teams-online.com&amp;include_subdomains=true&amp;expand=dns_names&amp;expand=issuer" rel="noopener">teams-online</a> (Cert Spotter).</li>
+          <li>Scans: the four urlscan.io pages linked in F-02, F-03 and F-07, and <a href="https://urlscan.io/search/#filename%3A%22assets%2Fcss%2Floginbb.css%22" rel="noopener">the search for the kit stylesheet</a>.</li>
+          <li><a href="https://developers.cloudflare.com/dns/zone-setups/reference/nameserver-assignment" rel="noopener">Cloudflare: nameserver assignment</a>.</li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A passive trace of a three-domain bank phishing cluster from a free feed, with indicators, confidence on every claim, a script anyone can rerun, and a list of what we could not see.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>When a look-alike of your brand appears, you need to know in hours whether it is real, what else belongs to it, and what to hand the registrar and host. We do that from public data, without touching the other side, and we say how sure we are.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
