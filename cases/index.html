@@ -29,10 +29,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=7">
 <link rel="stylesheet" href="/css/case.css?v=2">
-<link rel="stylesheet" href="/css/pages.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blackhatandco.com/"}, {"@type": "ListItem", "position": 2, "name": "Case files"}]}</script>
 <script src="/js/analytics.js?v=1" defer></script>
 <script src="/js/consent.js?v=1" defer></script>
+<script src="/js/casefilter.js?v=1" defer></script>
 <link rel="stylesheet" href="/css/gallery.css?v=2">
 </head>
 <body>
@@ -74,131 +75,131 @@
   <section class="cs-body" aria-label="All case files">
     <div class="wrap">
       <div>
-        <ul class="casegal">
-          <li class="casecard casecard--printed">
+        <ul class="casegal" id="casegal">
+          <li class="casecard casecard--printed" data-type="influence">
             <a class="casecard__img" href="/case-influence-takedowns.html"><img src="/img/cases/print/influence-takedowns-wide.jpg" alt="Two very large white horn loudspeakers on tall stands facing out over an empty paved square, with a few small figures walking past under a blue sky"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0515 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0515 &middot; Influence operations &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-influence-takedowns.html">China is 70% of the accounts Google removed. <span class="red">It is 12% of the campaigns.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Google&rsquo;s Threat Analysis Group, which writes the bulletins. No channel or person is named in them, and we looked at none.</dd></div><div><dt>What</dt><dd>All 27 quarterly takedown bulletins split into 943 entries and counted, with the questions written down first.</dd></div><div><dt>When</dt><dd>Q1 2020 to Q3 2026, downloaded on 11 December 2026.</dd></div><div><dt>Where</dt><dd>Google&rsquo;s public blog; mainly YouTube channels.</dd></div><div><dt>Why it matters</dt><dd>Count the accounts and China leads; count the campaigns and Russia does. A third of the channels sit in entries Google calls spam, and none reports reach.</dd></div></dl>
               <a class="btn btn--red" href="/case-influence-takedowns.html"><span>Open the file: bulletins &middot; counts &middot; script</span></a>
               <span class="credit mono">Photo: Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="method">
             <a class="casecard__img" href="/case-watchpost.html"><img src="/img/cases/print/watchpost-wide.jpg" alt="A meerkat standing upright on a rock, looking straight at the camera, against a soft brown background"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0514 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0514 &middot; Method and tooling &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-watchpost.html">Our first alert rules never raised a false alarm. <span class="red">They missed 9 of 14 threats.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Five public bodies, among them the FBI, CISA, Europol and the UK&rsquo;s NCSC, read through their own news pages. We watch no person.</dd></div><div><dt>What</dt><dd>A browser-based script that turns agency headlines into short, sourced alerts about threats to public bodies and their staff, tested against hand labels.</dd></div><div><dt>When</dt><dd>348 headlines dated January 2021 to 11 December 2026, collected on 11 December 2026.</dd></div><div><dt>Where</dt><dd>United States, United Kingdom and Europe, through public websites only.</dd></div><div><dt>Why it matters</dt><dd>An alert that is never wrong but sees a third of the threats gives false comfort. We measured both.</dd></div></dl>
               <a class="btn btn--red" href="/case-watchpost.html"><span>Open the file: pipeline &middot; labels &middot; script</span></a>
               <span class="credit mono">Photo: wwarby, CC BY 2.0, via Flickr; background extended (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="threat-data">
             <a class="casecard__img" href="/case-botnet-quiet.html"><img src="/img/cases/print/botnet-quiet-wide.jpg" alt="A row of empty server racks, frames only with no equipment in them, standing in an office corridor"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0513 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0513 &middot; Threat data and exposure &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-botnet-quiet.html">7,980 botnet-server listings in five years. <span class="red">None since 4 March.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>abuse.ch&rsquo;s Feodo Tracker, a public list of the servers behind seven botnets such as QakBot and Emotet. We name no person or gang.</dd></div><div><dt>What</dt><dd>The list&rsquo;s whole history, counted by month and family and set beside three announced takedowns.</dd></div><div><dt>When</dt><dd>Records from January 2021 to March 2026, files downloaded on 11 December 2026.</dd></div><div><dt>Where</dt><dd>Servers worldwide. We read the list only and never contacted any address on it.</dd></div><div><dt>Why it matters</dt><dd>Firewalls and alerts rely on lists like this. A quiet list can mean the threat left, or that the list stopped seeing it.</dd></div></dl>
               <a class="btn btn--red" href="/case-botnet-quiet.html"><span>Open the file: history &middot; takedowns &middot; script</span></a>
               <span class="credit mono">Photo: Jemimus, CC BY 2.0, via Wikimedia Commons (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="threat-data">
             <a class="casecard__img" href="/case-gov-dmarc.html"><img src="/img/cases/print/gov-dmarc-wide.jpg" alt="Five different letterboxes in a row beside a driveway: a brick pillar box with a round hole, and four metal boxes of different shapes and colours"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0512 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0512 &middot; Threat data and exposure &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-gov-dmarc.html">93% of federal mail domains ask inboxes to reject spoofed email. <span class="red">The rest of .gov: 40%.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>The owners of US .gov domains: federal agencies, states, counties, cities, tribes and districts. We name no domain and show only totals.</dd></div><div><dt>What</dt><dd>For all 17,244 .gov domains, whether the domain publishes a policy telling inboxes to reject mail that fails a spoofing check, counted by type of government.</dd></div><div><dt>When</dt><dd>List downloaded and domains checked on the evening of 11 December 2026.</dd></div><div><dt>Where</dt><dd>The United States. Questions went to public DNS resolvers, never to a government server.</dd></div><div><dt>Why it matters</dt><dd>Without such a policy, mail that falsely carries a government&rsquo;s name is not asked to be stopped, whether it claims to come from city hall or a federal agency.</dd></div></dl>
               <a class="btn btn--red" href="/case-gov-dmarc.html"><span>Open the file: totals &middot; mandate gap &middot; script</span></a>
               <span class="credit mono">Photo: Sarang, public domain, via Wikimedia Commons (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="threat-data">
             <a class="casecard__img" href="/case-kev-exploited.html"><img src="/img/cases/print/kev-exploited-wide.jpg" alt="A brass padlock hanging from rusted iron rings on a weathered orange wooden door, with an old keyhole plate beside it"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0511 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0511 &middot; Threat data and exposure &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-kev-exploited.html">More than half are listed within a month. <span class="red">One in twelve was five years old.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>The US agency CISA keeps the list. Vendors are named only because it names them; a listing does not mean a vendor was careless. We attribute nothing to any attacker.</dd></div><div><dt>What</dt><dd>All 1,825 entries of CISA&rsquo;s list of vulnerabilities known to be exploited, each matched to the date its public record appeared.</dd></div><div><dt>When</dt><dd>Catalogue version of 10 December 2026, downloaded 11 December. Entries run from November 2021.</dd></div><div><dt>Where</dt><dd>Worldwide. The list is written for US federal agencies, which shapes what is on it.</dd></div><div><dt>Why it matters</dt><dd>Defenders use the list to choose what to patch first. It helps only if you know how fast it moves and how old the bugs on it are.</dd></div></dl>
               <a class="btn btn--red" href="/case-kev-exploited.html"><span>Open the file: lag &middot; vendors &middot; deadlines</span></a>
               <span class="credit mono">Photo: Wilfredo Rodr&iacute;guez (Wilfredor), CC0, via Wikimedia Commons (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="method">
             <a class="casecard__img" href="/case-how-we-investigate.html"><img src="/img/cases/print/how-we-investigate-wide.jpg" alt="A uniformed observer in a beret holding binoculars, photographed in black and white in the 1940s"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0510 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0510 &middot; Method and tooling &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-how-we-investigate.html">We never open the site. <span class="red">Here is what that costs us.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Blackhat &amp; Co., with no client and no target. The rules are aimed at organisations and campaigns, never at private people.</dd></div><div><dt>What</dt><dd>Twelve rules we follow to investigate scam infrastructure from public data without touching it, each tied to where it was tested in cases 0508 and 0509.</dd></div><div><dt>When</dt><dd>Written 11 December 2026. The terms we cite were read that day.</dd></div><div><dt>Where</dt><dd>Four public services: a registration lookup, a public DNS resolver, a certificate log and a page-scan index.</dd></div><div><dt>Why it matters</dt><dd>You should know what an investigator will not do, what that caution costs, and where it has been wrong before.</dd></div><div><dt>How we know</dt><dd>From the records of our own two cases, with the corrections we made.</dd></div></dl>
               <a class="btn btn--red" href="/case-how-we-investigate.html"><span>Open the file: rules &middot; costs &middot; scripts</span></a>
               <span class="credit mono">Photo: Goodchild A (F/O), RAF official photographer, public domain via Wikimedia Commons (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="phishing">
             <a class="casecard__img" href="/case-free-host-phishing.html"><img src="/img/cases/print/free-host-phishing-wide.jpg" alt="A two-storey wooden shop front on a small-town main street, photographed in black and white"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0509 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0509 &middot; Phishing infrastructure &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-free-host-phishing.html">Half of one phishing list <span class="red">sits on free hosting.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Unidentified operators. We attribute nothing to any person or group. Blogger, Vercel and two Singapore server owners are named only because they host the addresses.</dd></div><div><dt>What</dt><dd>393 of 802 addresses on a public phishing list sit on free or shared hosting, mostly named after Facebook, Instagram, crypto wallets and streaming services.</dd></div><div><dt>When</dt><dd>List captured 11 December 2026. The two servers were scanned between 12 November and 11 December.</dd></div><div><dt>Where</dt><dd>Blogger and Vercel carry 262 of the 393. Two servers in Singapore sit behind a wildcard address service.</dd></div><div><dt>Why it matters</dt><dd>Free hosting needs no domain, registrar or payment, and Blogger&rsquo;s report form takes one address at a time.</dd></div><div><dt>How we know</dt><dd>A free list, public scans, registration records and DNS. We never visited the sites.</dd></div></dl>
               <a class="btn btn--red" href="/case-free-host-phishing.html"><span>Open the file: indicators &middot; data &middot; script</span></a>
               <span class="credit mono">Photo: Jet Lowe, public domain, Library of Congress via Wikimedia Commons (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="phishing">
             <a class="casecard__img" href="/case-teams-names-bank-kit.html"><img src="/img/cases/print/bank-kit-phishing-wide.jpg" alt="Bins of fishing flies and lures in a fly-fishing shop"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0508 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0508 &middot; Phishing infrastructure &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-teams-names-bank-kit.html">Microsoft Teams in the name. <span class="red">A Brazilian bank&rsquo;s login page behind it.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>An unidentified operator. We do not attribute this to any person or group. The bank whose page was copied is Banco do Brasil.</dd></div><div><dt>What</dt><dd>Three look-alike domains hosting a copy of the bank&rsquo;s online login page, apparently to collect branch and account details.</dd></div><div><dt>When</dt><dd>Registered 11 December 2026. A live bank page was on public record nine hours later.</dd></div><div><dt>Where</dt><dd>A Brazilian bank&rsquo;s customers are the apparent target. The sites sit behind Cloudflare.</dd></div><div><dt>Why it matters</dt><dd>Four of the five detection feeds a public phishing list tracks had not flagged any of the three.</dd></div><div><dt>How we know</dt><dd>Registration records, DNS, certificate logs and public scans. We never visited the sites.</dd></div></dl>
               <a class="btn btn--red" href="/case-teams-names-bank-kit.html"><span>Open the file: indicators &middot; data &middot; script</span></a>
               <span class="credit mono">Photo: Carol M. Highsmith, public domain, Library of Congress via Wikimedia Commons (resized, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="health">
             <a class="casecard__img" href="/case-melatonin-heart-failure.html"><img src="/img/cases/print/melatonin-wide.jpg" alt="A lamp, a glass of water and a small pill box on a bedside table at night"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0507 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0507 &middot; Health evidence &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-melatonin-heart-failure.html">A 90% heart scare over melatonin. <span class="red">A year on, we can find no full study.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>A research team from SUNY Downstate, the American Heart Association, and the sites that repeated them.</dd></div><div><dt>What</dt><dd>An abstract linking a year or more of recorded melatonin use to more heart failure and death.</dd></div><div><dt>When</dt><dd>Announced 3 November 2025. Run again in August and December 2026.</dd></div><div><dt>Where</dt><dd>The association's annual meeting, then news pages worldwide.</dd></div><div><dt>Why it matters</dt><dd>Millions take melatonin, and a frightening number outlived its warning label.</dd></div><div><dt>How we know</dt><dd>The abstract, the release, news pages, journal searches and disclosure statements.</dd></div></dl>
               <a class="btn btn--red" href="/case-melatonin-heart-failure.html"><span>Open the file: 16-page report &middot; film &middot; data</span></a>
               <span class="credit mono">Photo: Brad Coy, CC BY 2.0, via Wikimedia Commons (resized, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="health">
             <a class="casecard__img" href="/case-overweight-mortality.html"><img src="/img/cases/print/overweight-wide.jpg" alt="A dial bathroom scale on a dark green tiled floor"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0506 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0506 &middot; Health evidence &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-overweight-mortality.html">Headlines said extra pounds mean extra years. <span class="red">The study could not show that.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Statisticians at two US federal health agencies, their critics at Harvard, and the world's newsrooms.</dd></div><div><dt>What</dt><dd>A pooled study of 97 papers reporting lower mortality for overweight than for normal weight.</dd></div><div><dt>When</dt><dd>January 2013. The argument was still running in 2022.</dd></div><div><dt>Where</dt><dd>The journal JAMA, then NPR, TIME, British newspapers and beyond.</dd></div><div><dt>Why it matters</dt><dd>A hedged comparison became advice about how much to weigh.</dd></div><div><dt>How we know</dt><dd>The papers, the journal's release, archived news pages and disclosure statements.</dd></div></dl>
               <a class="btn btn--red" href="/case-overweight-mortality.html"><span>Open the file: 18-page report &middot; film &middot; data</span></a>
               <span class="credit mono">Photo: Mason Masteka, CC BY-SA 2.0, via Flickr (resized, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="health">
             <a class="casecard__img" href="/case-vegan-dog-food.html"><img src="/img/cases/print/vegan-dog-food-wide.jpg" alt="A white bowl of brown dry dog food"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0505 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0505 &middot; Health evidence &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-vegan-dog-food.html">They said vegan pet food could kill. <span class="red">They didn't mention the pet food company.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Ten researchers, most at the University of São Paulo's veterinary school, and PremieR pet, a Brazilian pet food maker.</dd></div><div><dt>What</dt><dd>A warning against vegan pet food, published with the words no competing interests.</dd></div><div><dt>When</dt><dd>January 2020. The company's own web article followed in August 2023.</dd></div><div><dt>Where</dt><dd>São Paulo, Brazil, in the journal PLOS ONE.</dd></div><div><dt>Why it matters</dt><dd>Crossref counts 59 citations, and a company page that appears to rely on it advises against vegan diets.</dd></div><div><dt>How we know</dt><dd>University news, the group's own disclosures elsewhere, and the paper's own tables.</dd></div></dl>
               <a class="btn btn--red" href="/case-vegan-dog-food.html"><span>Open the file: 27-page report &middot; film &middot; data</span></a>
               <span class="credit mono">Photo: James Redekop, CC BY-SA 2.0, via Wikimedia Commons (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="health">
             <a class="casecard__img" href="/case-dog-ageing.html"><img src="/img/cases/print/dog-ageing-wide.jpg" alt="A boxer dog with a grey muzzle looking at the camera"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0503 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0503 &middot; Health evidence &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-dog-ageing.html">Your dog gets 10 to 14 years. <span class="red">No ageing drug has been shown to add a day.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Pet dogs, their owners and the few labs studying why dogs age.</dd></div><div><dt>What</dt><dd>13 things an owner can change, and only 2 with a randomised result. Keeping a dog lean is the best supported.</dd></div><div><dt>When</dt><dd>Evidence reviewed up to December 2026.</dd></div><div><dt>Where</dt><dd>3,074 dog-focused papers on ageing, lifespan and mortality from around the world.</dd></div><div><dt>Why it matters</dt><dd>Dogs get about 4 research papers for every 100 on mice, down from 14 in the early 1980s.</dd></div><div><dt>How we know</dt><dd>Public data and published abstracts, mostly not full texts. Not yet checked by a veterinarian or statistician.</dd></div></dl>
               <a class="btn btn--red" href="/case-dog-ageing.html"><span>Open the file: 135-page report &middot; film &middot; data</span></a>
               <span class="credit mono">Photo: mariposavet, CC BY 2.0, via Flickr (cropped, headline added)</span>
             </div>
           </li>
-          <li class="casecard casecard--printed">
+          <li class="casecard casecard--printed" data-type="health">
             <a class="casecard__img" href="/case-canker-sores.html"><img src="/img/cases/print/canker-sores-wide.jpg" alt="Close-up of a canker sore on the inside of a lower lip"></a>
             <div class="casecard__body">
-              <span class="casecard__tag mono">Case file 0502 &middot; Own research &middot; Dec 2026</span>
+              <span class="casecard__tag mono">Case file 0502 &middot; Health evidence &middot; Own research &middot; Dec 2026</span>
               <h2><a href="/case-canker-sores.html">185 trials. <span class="red">Still nothing proven to stop canker sores coming back.</span></a></h2>
               <dl class="fivew"><div><dt>Who</dt><dd>Anyone who keeps getting mouth ulcers, and the researchers testing treatments for them.</dd></div><div><dt>What</dt><dd>The typical trial had about 50 people. A test of a real effect needs about 186, and only 9 of 168 reached it.</dd></div><div><dt>When</dt><dd>Published research up to December 2026.</dd></div><div><dt>Where</dt><dd>6,332 papers, 185 treatment trials and 21 million US drug safety reports.</dd></div><div><dt>Why it matters</dt><dd>In ten years the US federal grants database lists one project with canker sores in its title.</dd></div><div><dt>How we know</dt><dd>Trials sorted by size, design and blinding, then checked against their sources. Not yet checked by a clinician.</dd></div></dl>
               <a class="btn btn--red" href="/case-canker-sores.html"><span>Open the file: 34-page report &middot; film</span></a>

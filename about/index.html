@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Blackhat &amp; Co.: how we work and what we will not do</title>
-<meta name="description" content="A cyber security and private intelligence firm that works from written scopes, public sources and sourced findings, and publishes its own errors.">
+<meta name="description" content="A cyber security and private intelligence firm. Thirteen published case files in five types, from phishing infrastructure to influence operations, each with its sources, limits and corrections.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="canonical" href="https://blackhatandco.com/about/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="Blackhat &amp; Co.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About Blackhat &amp; Co.: how we work and what we will not do">
-<meta property="og:description" content="A cyber security and private intelligence firm that works from written scopes, public sources and sourced findings, and publishes its own errors.">
+<meta property="og:description" content="A cyber security and private intelligence firm. Thirteen published case files in five types, from phishing infrastructure to influence operations, each with its sources, limits and corrections.">
 <meta property="og:url" content="https://blackhatandco.com/about/">
 <meta property="og:image" content="https://blackhatandco.com/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About Blackhat &amp; Co.: how we work and what we will not do">
-<meta name="twitter:description" content="A cyber security and private intelligence firm that works from written scopes, public sources and sourced findings, and publishes its own errors.">
+<meta name="twitter:description" content="A cyber security and private intelligence firm. Thirteen published case files in five types, from phishing infrastructure to influence operations, each with its sources, limits and corrections.">
 <meta name="twitter:image" content="https://blackhatandco.com/img/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blackhatandco.com/"}, {"@type": "ListItem", "position": 2, "name": "About"}]}</script>
@@ -30,7 +30,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=7">
 <link rel="stylesheet" href="/css/case.css?v=2">
-<link rel="stylesheet" href="/css/pages.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=3">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -64,20 +66,40 @@
       <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About</li></ol></nav>
       <p class="eyebrow mono">// About</p>
       <h1 id="pgTitle" class="h1 pg-h1">Evidence first.<br><span class="red">Limits stated.</span></h1>
-      <p class="lede">We are a cyber security and private intelligence firm. We read the method, check the source, label what is unconfirmed, and recheck our own work before it leaves.</p>
+      <p class="lede">We are a cyber security and private intelligence firm. We publish our own research so you can check how we work: the sources, the method, how sure we are, and what we could not check.</p>
     </div>
   </section>
 
   <section class="cs-body" aria-label="About">
     <div class="wrap">
       <div class="dossier">
+        <h2>What our case files cover</h2>
+        <p>Thirteen case files, all our own research and none a client matter. They fall into five types. Each type name opens that group on the case-file page.</p>
+        <div class="about-types"><table><thead><tr><th>Type</th><th>Case files</th><th>What they show</th></tr></thead><tbody>
+          <tr><td><a href="/cases/#phishing">Phishing infrastructure</a></td><td><a href="/case-teams-names-bank-kit.html">0508</a>, <a href="/case-free-host-phishing.html">0509</a></td><td>Tracing public phishing reports to their hosting and login kits from passive sources only, grouping what belongs together, and reporting to the server owners. We never open the sites.</td></tr>
+          <tr><td><a href="/cases/#threat-data">Threat data and exposure</a></td><td><a href="/case-kev-exploited.html">0511</a>, <a href="/case-gov-dmarc.html">0512</a>, <a href="/case-botnet-quiet.html">0513</a></td><td>Measuring public security datasets: how quickly exploited vulnerabilities get listed, how many US government domains tell inboxes to reject spoofed mail (totals, never names), and the full history of a botnet-server list and why it went quiet.</td></tr>
+          <tr><td><a href="/cases/#influence">Influence operations</a></td><td><a href="/case-influence-takedowns.html">0515</a></td><td>Reading seven years of a platform&rsquo;s takedown bulletins two ways, by accounts and by campaigns, and showing what the counts leave out.</td></tr>
+          <tr><td><a href="/cases/#method">Method and tooling</a></td><td><a href="/case-how-we-investigate.html">0510</a>, <a href="/case-watchpost.html">0514</a></td><td>The rules we investigate by, and a browser-based pipeline that reads public agency newsrooms and raises short alerts, measured against hand labels, including how many threats it missed.</td></tr>
+          <tr><td><a href="/cases/#health">Health evidence</a></td><td><a href="/case-canker-sores.html">0502</a>, <a href="/case-dog-ageing.html">0503</a>, <a href="/case-vegan-dog-food.html">0505</a>, <a href="/case-overweight-mortality.html">0506</a>, <a href="/case-melatonin-heart-failure.html">0507</a></td><td>The same discipline outside security: evidence maps and checks of widely reported health claims, with funding and corrections stated. Not medical advice, and none has been peer reviewed.</td></tr>
+        </tbody></table></div>
+        <p><a class="btn btn--ghost" href="/cases/"><span>Browse all case files</span></a></p>
+
+        <h2>What every case file contains</h2>
+        <ul class="cs-list"><li>The question, stated up front.</li><li>The sources, each linked. Where we collect from a website, we read its robots.txt and terms first.</li><li>The method, short enough to repeat.</li><li>Findings, each labelled High, Medium or Low confidence.</li><li>The limits, and what we could not see.</li><li>For the eight security case files, a small Python script and the data behind the figures, public on GitHub.</li><li>Our own corrections, where we made them.</li></ul>
+
         <h2>How we work</h2>
         <ul class="cs-list"><li>Every engagement starts with a written scope and authorization from someone entitled to give it.</li><li>Every finding carries its source and the date we captured it.</li><li>We label each finding confirmed, probable or unverified, and say what we could not check.</li><li>We recheck our own report against its sources before you see it.</li></ul>
+
         <h2>What we will not do</h2>
-        <ul class="cs-list cs-list--never"><li>Break into systems or accounts without written authorization.</li><li>Pose as someone else to obtain information.</li><li>Buy, use or hand you stolen or leaked data.</li><li>Promise outcomes we cannot control, such as a certification or a guarantee that a room is clean.</li><li>Give legal, medical or clinical advice. We say when a licensed specialist is needed.</li></ul>
+        <ul class="cs-list cs-list--never"><li>Break into systems or accounts without written authorization.</li><li>Pose as someone else to obtain information.</li><li>Buy, use or hand you stolen or leaked data.</li><li>Visit a site we suspect of hosting harmful material. We use passive sources.</li><li>Name or profile private people in our own research. It is aimed at organisations, campaigns and public records.</li><li>Promise outcomes we cannot control, such as a certification or a guarantee that a room is clean.</li><li>Give legal, medical or clinical advice. We say when a licensed specialist is needed.</li></ul>
+
+        <h2>What our case files do not cover</h2>
+        <p>Malware analysis, collection from forums, chat services or the dark web, live incident response, and any client matter. Each of those needs a client&rsquo;s written authorization and a scope, and we say so rather than imply we have done it here.</p>
+
         <h2>Proof of method</h2>
-        <p>Case file 0502 is our own research, not a client matter: a sourced evidence map on canker sores, with a public list of the errors we caught in our own first drafts. It has not been reviewed by a clinician and says so on the first page.</p>
-        <p><a class="btn btn--ghost" href="/case-canker-sores.html"><span>Read case file 0502</span></a></p>
+        <p>Start with case file 0510, which sets out the rules we investigate by. Then 0514, where we measured our own alert rules and report that they missed 9 of 14 threats. Case file 0502 keeps a public list of the errors we caught in our own first drafts.</p>
+        <p><a class="btn btn--ghost" href="/case-how-we-investigate.html"><span>Read case file 0510</span></a> <a class="btn btn--ghost" href="/case-watchpost.html"><span>Read case file 0514</span></a></p>
+
         <h2>Not affiliated with the Black Hat conference series</h2>
         <p>Blackhat &amp; Co. is an independent firm. We have no connection with the Black Hat security conferences or their organizers, and we use the name in the plain sense of an adversary's point of view.</p>
         <div class="cs-cta">
@@ -114,6 +136,7 @@
         <li><a href="/cases/">Case files</a></li>
         <li><a href="/#contact">Contact</a></li>
         <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></li>
       </ul></div>
     </nav>
     <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers. Nothing here is legal or medical advice.</p>

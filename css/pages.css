@@ -53,3 +53,24 @@
 .cf--cta .cf__go{border-top-color:var(--line-dark);color:var(--paper)}
 .cf-all{margin-top:clamp(28px,4vw,48px)}
 .cf-all .btn{color:#fff}
+
+.cookie-link{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html.cursor-on .cookie-link{cursor:pointer}
+
+/* Case-file types: filter chips (built by /js/casefilter.js), home type links */
+.casefilter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.casefilter button{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:.7em 1.1em;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.casefilter button span{opacity:.6;margin-left:.5em}
+.casefilter button:hover{background:var(--paper-2)}
+.casefilter button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.casefilter button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.casefilter__status{font-size:.72rem;color:var(--grey);margin:0 0 clamp(24px,3.6vw,44px)}
+.casecard[hidden]{display:none}
+.cf-types{margin-top:14px;font-size:.74rem;line-height:1.9}
+.cf-types a{text-decoration:underline;text-underline-offset:3px}
+.cf-types a:hover{color:var(--red)}
+.about-types{margin-top:18px;overflow-x:auto;border:1px solid var(--ink)}
+.about-types table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem;line-height:1.4}
+.about-types th,.about-types td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line-light)}
+.about-types th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.about-types td:first-child{font-weight:600}
