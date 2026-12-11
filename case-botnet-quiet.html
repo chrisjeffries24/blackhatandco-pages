@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7,980 Botnet-Server Listings in Five Years. None Since 4 March | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated threat-intelligence case. We read the whole history of abuse.ch's Feodo Tracker, a public list of botnet command servers, and counted when its records appeared and when they stopped. No server was contacted.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-botnet-quiet.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="7,980 Botnet-Server Listings in Five Years. None Since 4 March | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated threat-intelligence case. We read the whole history of abuse.ch's Feodo Tracker, a public list of botnet command servers, and counted when its records appeared and when they stopped. No server was contacted.">
+<meta property="og:url" content="https://blackhatandco.com/case-botnet-quiet.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/botnet-quiet-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/botnet-quiet-share.jpg">
+<meta name="twitter:title" content="7,980 Botnet-Server Listings in Five Years. None Since 4 March | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated threat-intelligence case. We read the whole history of abuse.ch's Feodo Tracker, a public list of botnet command servers, and counted when its records appeared and when they stopped. No server was contacted.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+<style>.cs-body code{overflow-wrap:anywhere}</style>
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0513 &mdash; Threat intelligence</p>
+      <h1 id="csTitle" class="h1 h1--long">7,980 botnet-server listings in five years.<br><span class="red">None since 4 March.</span></h1>
+      <p class="lede">abuse.ch&rsquo;s Feodo Tracker is a public list of the servers that steer seven well-known botnets. We read its whole history: 7,980 records, 98.7% of them first listed before 2024, a peak of 569 in Nov 2022, and no new record since 4 March 2026. The list now holds five old entries, and its own FAQ calls it empty. We did not contact any server on it, and we explain what an empty list does and does not tell a defender.</p>
+      <figure class="cs-cover"><img src="/img/cases/botnet-quiet.jpg" alt="A row of empty server racks, frames only, with no equipment in them, standing in an office corridor"><figcaption class="credit mono">Photo: &ldquo;Empty server rack&rdquo; by <a href="https://commons.wikimedia.org/w/index.php?curid=117775584" rel="noopener">Jemimus</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, cropped. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>abuse.ch&rsquo;s Feodo Tracker, a project of the Swiss company abuse.ch AG, run with Spamhaus. It tracks servers of seven malware families: QakBot, Bumblebee, TrickBot, Emotet, Dridex, Pikabot and BazarLoader. We name no person, no gang and no victim.</dd></div>
+          <div><dt>What</dt><dd>The tracker&rsquo;s full public history of botnet command-and-control servers: when each was first listed, which family it served, and when it was last seen online. We counted the records by month and family and compared them with three announced takedowns.</dd></div>
+          <div><dt>When</dt><dd>Records first listed from 17 January 2021 to 4 March 2026. We downloaded the files at 20:52 UTC on 11 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>Servers in many countries; the five that remain list the United States, Britain and Japan. We looked at the tracker&rsquo;s files only.</dd></div>
+          <div><dt>Why it matters</dt><dd>Defenders feed lists like this into firewalls and alerts. A list that goes quiet can mean the threat went away, or that the list stopped seeing it. Telling the two apart decides whether that protection still works.</dd></div>
+          <div><dt>How we know</dt><dd>Seven public files, downloaded once, that the tracker&rsquo;s terms put under CC0. We never connected to any address they name.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>7,980</strong><span>botnet server records listed, Jan 2021 to Mar 2026</span></li>
+          <li><strong>98.7%</strong><span>first listed before 2024</span></li>
+          <li><strong>232 &rarr; 0</strong><span>QakBot records in the 30 days before and after its 29 Aug 2023 takedown</span></li>
+          <li><strong>282 days</strong><span>since a new record, at our download</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated threat-intelligence analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only: abuse.ch&rsquo;s Feodo Tracker downloads, its FAQ and terms, and the announcing agencies&rsquo; own pages on three takedowns.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 11 December 2026. The tracker may add records after our download.</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by anyone else. abuse.ch was not contacted.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> What does the full history of a public botnet-server list show about when the servers appeared, how long they lasted and when the list stopped finding any, and what should a defender conclude from the list now being empty?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Read the terms first. The abuse.ch terms of use say the Feodo Tracker is free to use under CC0, for commercial and non-commercial purposes (clause 3.4). The same terms bar high-volume automated access, so we downloaded seven small files once and nothing else.</span></li>
+          <li><span>Kept every file as received, with the time we fetched it, the server&rsquo;s response headers and a SHA-256 for each. The history file is the tracker&rsquo;s own &ldquo;aggressive&rdquo; export, which holds every record it has kept, not just recent ones.</span></li>
+          <li><span>Counted records by month, year and malware family, using the date each record was first listed. We measured how long each server stayed up as the days from first listing to the &ldquo;last online&rdquo; date.</span></li>
+          <li><span>Compared the counts in the 30 and 90 days before and after three announced takedowns. We took the dates from the agencies that announced them.</span></li>
+          <li><span>Read the tracker&rsquo;s FAQ and compared what it says with what the files contain.</span></li>
+          <li><span>Looked up nothing about any listed address. The script reads the files and counts; it contacts no server on them.</span></li>
+        </ul>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the numbers come straight from the files we downloaded. <b>Medium</b> means consistent with the files but another explanation fits. <b>Low</b> means a guess we think worth testing.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> The history file holds 7,980 records for 7,607 different addresses, first listed between 17 January 2021 and 4 March 2026. 290 addresses appear more than once. QakBot accounts for 4,700 records (58.9%), more than the other six families together (3,280). The tracker only lists an address after it answers like a botnet command server, so each record is a server that was seen responding, not a guess. The most common port is 443 (4,106 records), then 2222 and 995.</p></li>
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> The listings were concentrated in three years. 2,116 records were first listed in 2021, 3,279 in 2022 and 2,481 in 2023, which is 98.7% of the total. 88 came in 2024, 12 in 2025 and 4 in 2026, all of them before 4 March. The busiest month was Nov 2022, with 569 new records.</p></li>
+        </ol>
+        <figure style="margin:22px 0"><div style="max-width:880px"><svg viewBox="0 0 820 330" role="img" aria-labelledby="chT chD" style="width:100%;height:auto;display:block;font-family:var(--mono,monospace)">
+<title id="chT">New botnet server records per month, January 2021 to December 2026</title>
+<desc id="chD">Bars show how many command-and-control records the Feodo Tracker first listed each month. The peak is 569 in Nov 2022. Records fall to single digits after August 2023 and there are none after 4 March 2026. QakBot is drawn in red.</desc>
+<line x1="46" x2="810" y1="290.0" y2="290.0" style="stroke:var(--line-light,#ccc)" stroke-width="1"/>
+<text x="40" y="294.0" text-anchor="end" font-size="11" style="fill:currentColor">0</text>
+<line x1="46" x2="810" y1="204.7" y2="204.7" style="stroke:var(--line-light,#ccc)" stroke-width="1"/>
+<text x="40" y="208.7" text-anchor="end" font-size="11" style="fill:currentColor">200</text>
+<line x1="46" x2="810" y1="119.3" y2="119.3" style="stroke:var(--line-light,#ccc)" stroke-width="1"/>
+<text x="40" y="123.3" text-anchor="end" font-size="11" style="fill:currentColor">400</text>
+<line x1="46" x2="810" y1="34.0" y2="34.0" style="stroke:var(--line-light,#ccc)" stroke-width="1"/>
+<text x="40" y="38.0" text-anchor="end" font-size="11" style="fill:currentColor">600</text>
+<rect x="47.2" y="154.7" width="8.3" height="135.3" style="fill:var(--ink,#0a0a0a)"/>
+<text x="47.2" y="306" font-size="11" style="fill:currentColor">2021</text>
+<line x1="47.2" x2="47.2" y1="290" y2="294" style="stroke:currentColor"/>
+<rect x="57.8" y="242.2" width="8.3" height="47.8" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="68.4" y="252.0" width="8.3" height="38.0" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="79.0" y="259.3" width="8.3" height="30.7" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="89.6" y="239.2" width="8.3" height="50.8" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="100.2" y="243.5" width="8.3" height="46.5" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="110.8" y="246.9" width="8.3" height="43.1" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="121.4" y="240.5" width="8.3" height="49.5" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="132.1" y="270.4" width="8.3" height="19.6" style="fill:var(--red,#e8141c)"/>
+<rect x="132.1" y="227.7" width="8.3" height="42.7" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="142.7" y="200.0" width="8.3" height="90.0" style="fill:var(--red,#e8141c)"/>
+<rect x="142.7" y="176.5" width="8.3" height="23.5" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="153.3" y="254.6" width="8.3" height="35.4" style="fill:var(--red,#e8141c)"/>
+<rect x="153.3" y="136.4" width="8.3" height="118.2" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="163.9" y="242.6" width="8.3" height="47.4" style="fill:var(--red,#e8141c)"/>
+<rect x="163.9" y="158.2" width="8.3" height="84.5" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="174.5" y="267.0" width="8.3" height="23.0" style="fill:var(--red,#e8141c)"/>
+<rect x="174.5" y="225.1" width="8.3" height="41.8" style="fill:var(--ink,#0a0a0a)"/>
+<text x="174.5" y="306" font-size="11" style="fill:currentColor">2022</text>
+<line x1="174.5" x2="174.5" y1="290" y2="294" style="stroke:currentColor"/>
+<rect x="185.1" y="235.0" width="8.3" height="55.0" style="fill:var(--red,#e8141c)"/>
+<rect x="185.1" y="197.4" width="8.3" height="37.5" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="195.7" y="147.9" width="8.3" height="142.1" style="fill:var(--red,#e8141c)"/>
+<rect x="195.7" y="109.9" width="8.3" height="38.0" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="206.3" y="203.8" width="8.3" height="86.2" style="fill:var(--red,#e8141c)"/>
+<rect x="206.3" y="190.6" width="8.3" height="13.2" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="216.9" y="217.0" width="8.3" height="73.0" style="fill:var(--red,#e8141c)"/>
+<rect x="216.9" y="141.9" width="8.3" height="75.1" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="227.6" y="239.2" width="8.3" height="50.8" style="fill:var(--red,#e8141c)"/>
+<rect x="227.6" y="143.7" width="8.3" height="95.6" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="238.2" y="273.8" width="8.3" height="16.2" style="fill:var(--red,#e8141c)"/>
+<rect x="238.2" y="248.6" width="8.3" height="25.2" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="248.8" y="273.4" width="8.3" height="16.6" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="259.4" y="228.6" width="8.3" height="61.4" style="fill:var(--red,#e8141c)"/>
+<rect x="259.4" y="207.7" width="8.3" height="20.9" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="270.0" y="197.4" width="8.3" height="92.6" style="fill:var(--red,#e8141c)"/>
+<rect x="270.0" y="168.0" width="8.3" height="29.4" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="280.6" y="86.5" width="8.3" height="203.5" style="fill:var(--red,#e8141c)"/>
+<rect x="280.6" y="47.2" width="8.3" height="39.3" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="291.2" y="159.0" width="8.3" height="131.0" style="fill:var(--red,#e8141c)"/>
+<rect x="291.2" y="127.4" width="8.3" height="31.6" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="301.8" y="274.2" width="8.3" height="15.8" style="fill:var(--red,#e8141c)"/>
+<rect x="301.8" y="264.4" width="8.3" height="9.8" style="fill:var(--ink,#0a0a0a)"/>
+<text x="301.8" y="306" font-size="11" style="fill:currentColor">2023</text>
+<line x1="301.8" x2="301.8" y1="290" y2="294" style="stroke:currentColor"/>
+<rect x="312.4" y="176.9" width="8.3" height="113.1" style="fill:var(--red,#e8141c)"/>
+<rect x="312.4" y="142.8" width="8.3" height="34.1" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="323.1" y="164.6" width="8.3" height="125.4" style="fill:var(--red,#e8141c)"/>
+<rect x="323.1" y="132.6" width="8.3" height="32.0" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="333.7" y="209.8" width="8.3" height="80.2" style="fill:var(--red,#e8141c)"/>
+<rect x="333.7" y="194.0" width="8.3" height="15.8" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="344.3" y="145.8" width="8.3" height="144.2" style="fill:var(--red,#e8141c)"/>
+<rect x="344.3" y="132.6" width="8.3" height="13.2" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="354.9" y="121.9" width="8.3" height="168.1" style="fill:var(--red,#e8141c)"/>
+<rect x="354.9" y="117.2" width="8.3" height="4.7" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="365.5" y="170.5" width="8.3" height="119.5" style="fill:var(--red,#e8141c)"/>
+<rect x="376.1" y="199.1" width="8.3" height="90.9" style="fill:var(--red,#e8141c)"/>
+<rect x="386.7" y="288.3" width="8.3" height="1.7" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="397.3" y="289.1" width="8.3" height="0.9" style="fill:var(--red,#e8141c)"/>
+<rect x="397.3" y="267.0" width="8.3" height="22.2" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="407.9" y="269.5" width="8.3" height="20.5" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="418.6" y="284.9" width="8.3" height="5.1" style="fill:var(--red,#e8141c)"/>
+<rect x="418.6" y="243.5" width="8.3" height="41.4" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="429.2" y="285.7" width="8.3" height="4.3" style="fill:var(--red,#e8141c)"/>
+<text x="429.2" y="306" font-size="11" style="fill:currentColor">2024</text>
+<line x1="429.2" x2="429.2" y1="290" y2="294" style="stroke:currentColor"/>
+<rect x="439.8" y="269.5" width="8.3" height="20.5" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="450.4" y="283.6" width="8.3" height="6.4" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="461.0" y="287.0" width="8.3" height="3.0" style="fill:var(--red,#e8141c)"/>
+<rect x="461.0" y="286.2" width="8.3" height="0.9" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="471.6" y="288.3" width="8.3" height="1.7" style="fill:var(--ink,#0a0a0a)"/>
+<rect x="524.7" y="289.6" width="8.3" height="0.8" style="fill:var(--red,#e8141c)"/>
+<rect x="535.3" y="289.6" width="8.3" height="0.8" style="fill:var(--red,#e8141c)"/>
+<rect x="556.5" y="289.1" width="8.3" height="0.9" style="fill:var(--red,#e8141c)"/>
+<text x="556.5" y="306" font-size="11" style="fill:currentColor">2025</text>
+<line x1="556.5" x2="556.5" y1="290" y2="294" style="stroke:currentColor"/>
+<rect x="577.7" y="288.3" width="8.3" height="1.7" style="fill:var(--red,#e8141c)"/>
+<rect x="588.3" y="289.6" width="8.3" height="0.8" style="fill:var(--red,#e8141c)"/>
+<rect x="641.4" y="289.1" width="8.3" height="0.9" style="fill:var(--red,#e8141c)"/>
+<rect x="662.6" y="289.1" width="8.3" height="0.9" style="fill:var(--red,#e8141c)"/>
+<rect x="673.2" y="289.6" width="8.3" height="0.8" style="fill:var(--red,#e8141c)"/>
+<rect x="683.8" y="289.1" width="8.3" height="0.9" style="fill:var(--red,#e8141c)"/>
+<text x="683.8" y="306" font-size="11" style="fill:currentColor">2026</text>
+<line x1="683.8" x2="683.8" y1="290" y2="294" style="stroke:currentColor"/>
+<rect x="694.4" y="289.6" width="8.3" height="0.8" style="fill:var(--red,#e8141c)"/>
+<rect x="705.1" y="289.6" width="8.3" height="0.8" style="fill:var(--red,#e8141c)"/>
+<line x1="55.5" x2="55.5" y1="28" y2="290" stroke-dasharray="4 3" style="stroke:currentColor" stroke-width="1"/>
+<text x="61.5" y="16" text-anchor="start" font-size="11" style="fill:currentColor">Emotet disrupted, 27 Jan 2021</text>
+<line x1="385.0" x2="385.0" y1="28" y2="290" stroke-dasharray="4 3" style="stroke:currentColor" stroke-width="1"/>
+<text x="379.0" y="30" text-anchor="end" font-size="11" style="fill:currentColor">Qakbot, 29 Aug 2023</text>
+<line x1="479.5" x2="479.5" y1="28" y2="290" stroke-dasharray="4 3" style="stroke:currentColor" stroke-width="1"/>
+<text x="485.5" y="30" text-anchor="start" font-size="11" style="fill:currentColor">Endgame, 27 May 2024</text>
+</svg></div><figcaption class="mono">New records per month, by the month each was first listed. Red: QakBot. Black: the six other families. Dashed lines: three announced takedowns (see F-03 and F-04). Source: abuse.ch Feodo Tracker history file, downloaded 11 Dec 2026.</figcaption></figure>
+        <div class="studytable"><table><thead><tr><th>Family</th><th>Records</th><th>Share</th><th>First listed</th><th>Last listed</th><th>Peak month (records)</th><th>Median days up</th></tr></thead><tbody>
+          <tr><td>QakBot</td><td>4,700</td><td>58.9%</td><td>29 Sep 2021</td><td>4 Mar 2026</td><td>Nov 2022 (477)</td><td>4</td></tr>
+          <tr><td>Bumblebee</td><td>847</td><td>10.6%</td><td>24 May 2022</td><td>19 Jun 2023</td><td>Jun 2022 (155)</td><td>0</td></tr>
+          <tr><td>TrickBot</td><td>648</td><td>8.1%</td><td>18 Jan 2021</td><td>27 Sep 2022</td><td>Jun 2021 (78)</td><td>30</td></tr>
+          <tr><td>Emotet</td><td>642</td><td>8.0%</td><td>21 Jan 2021</td><td>21 Mar 2023</td><td>Jan 2021 (178)</td><td>11</td></tr>
+          <tr><td>Dridex</td><td>562</td><td>7.0%</td><td>17 Jan 2021</td><td>2 Nov 2022</td><td>Jan 2021 (101)</td><td>44.5</td></tr>
+          <tr><td>Pikabot</td><td>291</td><td>3.6%</td><td>23 May 2023</td><td>27 May 2024</td><td>Dec 2023 (97)</td><td>1</td></tr>
+          <tr><td>BazarLoader</td><td>290</td><td>3.6%</td><td>20 Nov 2021</td><td>25 Feb 2022</td><td>Nov 2021 (145)</td><td>1</td></tr>
+        </tbody></table></div>
+        <p class="mono">&ldquo;Median days up&rdquo; is the median number of days from first listing to the last-online date, where 0 means the same day. It is our measure, and the tracker only shows when a server last answered.</p>
+        <div class="studytable"><table><thead><tr><th>Family</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026*</th><th>All</th></tr></thead><tbody>
+          <tr><td>QakBot</td><td>451</td><td>2,191</td><td>2,023</td><td>19</td><td>12</td><td>4</td><td>4,700</td></tr>
+          <tr><td>Bumblebee</td><td>0</td><td>643</td><td>204</td><td>0</td><td>0</td><td>0</td><td>847</td></tr>
+          <tr><td>TrickBot</td><td>647</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>648</td></tr>
+          <tr><td>Emotet</td><td>248</td><td>362</td><td>32</td><td>0</td><td>0</td><td>0</td><td>642</td></tr>
+          <tr><td>Dridex</td><td>558</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>562</td></tr>
+          <tr><td>Pikabot</td><td>0</td><td>0</td><td>222</td><td>69</td><td>0</td><td>0</td><td>291</td></tr>
+          <tr><td>BazarLoader</td><td>212</td><td>78</td><td>0</td><td>0</td><td>0</td><td>0</td><td>290</td></tr>
+          <tr><td><b>All seven</b></td><td><b>2,116</b></td><td><b>3,279</b></td><td><b>2,481</b></td><td><b>88</b></td><td><b>12</b></td><td><b>4</b></td><td><b>7,980</b></td></tr>
+        </tbody></table></div>
+        <p class="mono">* 2026 runs only to 4 March, the date of the newest record.</p>
+        <ol class="findings" start="3">
+          <li><span class="mono f__no">F-03</span><p><b>High for the counts; Medium that the takedowns caused them.</b> The listing of new servers stops sharply after announced takedowns. The tracker listed 232 new QakBot servers in the 30 days before the FBI and Justice Department announced the botnet&rsquo;s disruption on 29 August 2023, and none in the 30 days after. Across the whole of the next 90 days it listed 2. The FBI said it identified over 700,000 infected computers worldwide. QakBot did not disappear from the list: 49 further QakBot records appear between October 2023 and March 2026, 19 of them in 2024. For Emotet, the list begins on 17 January 2021 and its first Emotet record is dated 21 January, six days before Europol announced the disruption of its infrastructure on 27 January. 178 Emotet servers were listed from 21 to 26 January and none in the following 90 days. Emotet records then return in November 2021. We read this as a close match in time. The list cannot show cause, because it also depends on what the tracker could see.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>High for the counts; Low on the reason.</b> Europol announced Operation Endgame, a coordinated action against dropper malware that it said ran from 27 to 29 May 2024 and named Pikabot and Bumblebee among its targets. The tracker&rsquo;s last Pikabot record was first listed on 27 May 2024, the first day of that action, and three Pikabot servers were listed that day. Bumblebee had stopped being listed earlier: its last record is dated 19 June 2023, eleven months before the action. We do not know whether Bumblebee operators moved elsewhere or the tracker stopped seeing them. The data cannot tell those apart.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>Announced event</th><th>Family</th><th>New records, 30 days before*</th><th>30 days after</th><th>90 days after</th><th>Note</th></tr></thead><tbody>
+          <tr><td>Emotet disrupted, 27 Jan 2021</td><td>Emotet</td><td>178 (all 21&ndash;26 Jan; the list starts 17 Jan)</td><td>0</td><td>0</td><td>Next record Nov 2021 (42)</td></tr>
+          <tr><td>Qakbot disrupted, 29 Aug 2023</td><td>QakBot</td><td>232</td><td>0</td><td>2</td><td>49 more records by 4 Mar 2026</td></tr>
+          <tr><td>Operation Endgame, 27&ndash;29 May 2024</td><td>Pikabot, Bumblebee</td><td>1</td><td>3</td><td>3</td><td>All 3 after-records are Pikabot on 27 May; Bumblebee&rsquo;s last was 19 Jun 2023</td></tr>
+        </tbody></table></div>
+        <p class="mono">* Before-window counts are limited by the start of the list for Emotet.</p>
+        <ol class="findings" start="5">
+          <li><span class="mono f__no">F-05</span><p><b>High.</b> Since June 2024 the tracker has been close to silent. In the 31 months from June 2024 to December 2026, 20 months have no new record and the other 11 share 18 records between them. The newest was first listed at 14:28 UTC on 4 March 2026; the day we downloaded the files was 282 days later. The latest &ldquo;last online&rdquo; date in the whole file is 12 March 2026.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>High.</b> Most listed servers did not stay up long. The median time from first listing to last online is 4 days for QakBot, 1 day for Pikabot and BazarLoader, 0 for Bumblebee (the same day), 11 for Emotet, 30 for TrickBot and 44.5 for Dridex. The tracker&rsquo;s own page warns that addresses are recycled and that its full history, which we used for counting, will cause false positives if used to block traffic. We used it only for counting. As a blocklist the same file would cause false positives.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High for what the files say; Medium for what it means.</b> The tracker&rsquo;s homepage, FAQ and blocklist page all carry a banner saying its datasets are currently empty, and the FAQ explains that takedowns, including Emotet in 2021 and Operation Endgame in 2024, left no active command servers for the families it tracks. The files are not empty. The 30-day list and the downloadable JSON hold five records, all with the dates in the Indicators table; one of them still carries the status &ldquo;online&rdquo; with a last-online date of 12 March 2026, and the &ldquo;recommended&rdquo; blocklist holds that one address. The file&rsquo;s header says it was last updated on 4 March 2026, while the web server&rsquo;s last-modified time for the same files is 30 June 2026. We cannot tell if the five were left in place or if the tracker stopped refreshing them. None of the five is recent.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>Medium.</b> An empty Feodo Tracker does not mean there are no active botnets. It means no server of these seven families answered the tracker&rsquo;s checks. The FAQ itself points readers to a Spamhaus list of botnet command servers that, it says, holds roughly 2,000 to 3,000 addresses with up to 50 new ones a day. We did not see that list and cannot check the figure. Even taken at the FAQ&rsquo;s word it shows that command servers exist beyond this tracker&rsquo;s families. For a defender the practical lesson is to know which families a feed covers and when it last changed.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> Whether the tracker kept every record it ever created: the list starts on 17 January 2021 and the tracker may have removed older entries. How the tracker finds servers, so we cannot tell a real fall in servers from a fall in what it can see. Which servers were taken down by the agencies and which stopped on their own. Whether the five remaining addresses are still used for anything, since we never contacted them. Who runs any server: the tracker lists a network name and country for the five, and we did not look further.</p></div>
+
+        <h2>Timeline (UTC)</h2>
+        <div class="studytable"><table><thead><tr><th>When</th><th>Event</th><th>Source</th></tr></thead><tbody>
+          <tr><td>17 Jan 2021</td><td>First record in the tracker&rsquo;s history file</td><td>Feodo Tracker file</td></tr>
+          <tr><td>27 Jan 2021</td><td>Europol announces the disruption of Emotet</td><td>Europol</td></tr>
+          <tr><td>29 Aug 2023</td><td>FBI and Justice Department announce the Qakbot disruption</td><td>FBI</td></tr>
+          <tr><td>27&ndash;29 May 2024</td><td>Operation Endgame, first phase, against dropper malware</td><td>Europol</td></tr>
+          <tr><td>27 May 2024</td><td>Last Pikabot record listed</td><td>Feodo Tracker file</td></tr>
+          <tr><td>4 Mar 2026 14:28</td><td>Newest record in the file first listed</td><td>Feodo Tracker file</td></tr>
+          <tr><td>12 Mar 2026</td><td>Latest &ldquo;last online&rdquo; date in the file</td><td>Feodo Tracker file</td></tr>
+          <tr><td>30 Jun 2026</td><td>Web server&rsquo;s last-modified time for the list files</td><td>HTTP header</td></tr>
+          <tr><td>11 Dec 2026 20:52</td><td>Our download of the files</td><td>Our own record</td></tr>
+        </tbody></table></div>
+
+        <h2>Indicators</h2>
+        <p>The five records the tracker still holds, copied as the file gives them, with the addresses defanged. They are old: the newest was last seen online on 12 March 2026. Do not block on this table. If you run a blocklist, take the tracker&rsquo;s own file and check its age.</p>
+        <div class="studytable"><table><thead><tr><th>Address</th><th>Port</th><th>Family</th><th>Network</th><th>Country</th><th>First listed</th><th>Last online</th><th>Status in file</th></tr></thead><tbody>
+          <tr><td>162[.]243[.]103[.]246</td><td>8080</td><td>Emotet</td><td>DIGITALOCEAN-ASN</td><td>US</td><td>4 Jun 2022</td><td>7 Mar 2026</td><td>offline</td></tr>
+          <tr><td>50[.]16[.]16[.]211</td><td>443</td><td>QakBot</td><td>AMAZON-AES</td><td>US</td><td>30 Dec 2025</td><td>12 Mar 2026</td><td>online</td></tr>
+          <tr><td>34[.]204[.]119[.]63</td><td>443</td><td>QakBot</td><td>AMAZON-AES</td><td>US</td><td>13 Jan 2026</td><td>1 Mar 2026</td><td>offline</td></tr>
+          <tr><td>178[.]62[.]3[.]223</td><td>443</td><td>QakBot</td><td>DIGITALOCEAN-ASN</td><td>GB</td><td>17 Feb 2026</td><td>18 Feb 2026</td><td>offline</td></tr>
+          <tr><td>27[.]133[.]154[.]218</td><td>443</td><td>QakBot</td><td>SAKURA-B SAKURA Internet Inc.</td><td>JP</td><td>4 Mar 2026</td><td>5 Mar 2026</td><td>offline</td></tr>
+        </tbody></table></div>
+
+        <h2>Tactics (MITRE ATT&amp;CK)</h2>
+        <ul class="cs-list">
+          <li><span><a href="https://attack.mitre.org/tactics/TA0011/" rel="noopener">TA0011 Command and Control</a>. High. The listed servers are, by the tracker&rsquo;s own definition, command-and-control servers. We observed the tracker&rsquo;s records, not any intrusion, so we map the tactic only and no technique.</span></li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has <code>feodohistory.py</code>, the four data files exactly as we received them, the time we fetched each of the seven files we used and a SHA-256 for each (<code>capture.json</code>), and the outputs: <code>summary.json</code> (every figure on this page) and <code>monthly.csv</code> (the chart). We did not copy the three web pages we read (the FAQ, the blocklist page and the terms); <code>fetch</code> downloads them again. Run <code>fetch</code> and then <code>analyse</code> to repeat the work. The tracker&rsquo;s files change, so a later run may differ.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Botnet-blocklist-history-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/feodo-history" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/feodohistory.py"><span>feodohistory.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>One tracker, one download. It shows what this tracker listed, not how many botnet servers existed.</span></li>
+          <li><span>Counts are by the month a record was first listed. A server that stayed up for months is one record.</span></li>
+          <li><span>&ldquo;Median days up&rdquo; is our measure and depends on how often the tracker re-checks a server.</span></li>
+          <li><span>The takedown comparisons show timing only. We did not test the other explanations for a fall in records, such as a change in how the tracker finds servers.</span></li>
+          <li><span>The Europol pages for the Emotet and Endgame announcements would not display for our reader, and the Justice Department&rsquo;s Qakbot page returned nothing. The Emotet and Endgame dates come from search-engine summaries of those pages. The Qakbot date and victim figure are from the FBI&rsquo;s own page, which we read in full.</span></li>
+          <li><span>The Spamhaus figure in F-08 is the abuse.ch FAQ&rsquo;s own claim and is unchecked.</span></li>
+          <li><span>We cite the tracker&rsquo;s CC0 clause as it stood on our download. The page says the terms were last updated on 21 October 2026.</span></li>
+          <li><span>No one reviewed this page, and we did not contact abuse.ch or any network that appears in it.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ul class="cs-list">
+          <li><span>abuse.ch Feodo Tracker: <a href="https://feodotracker.abuse.ch/blocklist/" rel="noopener">blocklist page</a>, <a href="https://feodotracker.abuse.ch/faq/" rel="noopener">FAQ</a> and the files under <code>feodotracker.abuse.ch/downloads/</code>. All fetched at 20:52 UTC on 11 December 2026.</span></li>
+          <li><span>abuse.ch, <a href="https://abuse.ch/terms-of-use/" rel="noopener">Terms of Use</a>, clause 3.4 (Feodo Tracker free to use under CC0) and the limit on high-volume automated access.</span></li>
+          <li><span>FBI, <a href="https://www.fbi.gov/news/stories/fbi-partners-dismantle-qakbot-infrastructure-in-multinational-cyber-takedown" rel="noopener">FBI, Partners Dismantle Qakbot Infrastructure in Multinational Cyber Takedown</a>, 29 August 2023.</span></li>
+          <li><span>Europol, <a href="https://www.europol.europa.eu/media-press/newsroom/news/world%E2%80%99s-most-dangerous-malware-emotet-disrupted-through-global-action" rel="noopener">World&rsquo;s most dangerous malware EMOTET disrupted through global action</a>, 27 January 2021 (date from a search summary; see Limits).</span></li>
+          <li><span>Europol, <a href="https://www.europol.europa.eu/media-press/newsroom/news/largest-ever-operation-against-botnets-hits-dropper-malware-ecosystem" rel="noopener">Largest ever operation against botnets hits dropper malware ecosystem</a>, May 2024 (dates and targets from a search summary and the page title; see Limits).</span></li>
+          <li><span>MITRE ATT&amp;CK, <a href="https://attack.mitre.org/tactics/TA0011/" rel="noopener">TA0011 Command and Control</a>.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A repeatable, CC0-sourced history of a botnet-server list, showing a fall from hundreds of new records a month to none, a close match in time with three announced takedowns, and a plain statement of what a quiet list can and cannot mean.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Detections built on a feed are only as good as the feed. We can check which lists your tools rely on, which families and regions each one covers, how old its newest entry is, and whether it has gone quiet without anyone noticing, using only public files and your own list of feeds.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
