@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1,321 Federal Domains. 165 Serve the Disclosure-Policy Page | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated exposure-scan case. CISA told agencies to publish a vulnerability disclosure policy at one fixed address. We asked all 1,321 federal .gov domains for it: 165 serve one, 100 of those by redirect, and 250 of the 415 &ldquo;200 OK&rdquo; answers were other pages. Totals only, no domain named.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-gov-vdp.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1,321 Federal Domains. 165 Serve the Disclosure-Policy Page | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated exposure-scan case. CISA told agencies to publish a vulnerability disclosure policy at one fixed address. We asked all 1,321 federal .gov domains for it: 165 serve one, 100 of those by redirect, and 250 of the 415 &ldquo;200 OK&rdquo; answers were other pages. Totals only, no domain named.">
+<meta property="og:url" content="https://blackhatandco.com/case-gov-vdp.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/gov-vdp-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/gov-vdp-share.jpg">
+<meta name="twitter:title" content="1,321 Federal Domains. 165 Serve the Disclosure-Policy Page | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated exposure-scan case. CISA told agencies to publish a vulnerability disclosure policy at one fixed address. We asked all 1,321 federal .gov domains for it: 165 serve one, 100 of those by redirect, and 250 of the 415 &ldquo;200 OK&rdquo; answers were other pages. Totals only, no domain named.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0518 &mdash; Exposure scan</p>
+      <h1 id="csTitle" class="h1 h1--long">1,321 federal domains.<br><span class="red">165 serve the policy page.</span></h1>
+      <p class="lede">In 2020 CISA told federal agencies to publish a vulnerability disclosure policy at one fixed address on their main website: <code>/vulnerability-disclosure-policy</code>. We asked all 1,321 federal <code>.gov</code> domains for that address, once each, and counted what came back. 165 (12.5%) serve a page about vulnerability disclosure, and 100 of those got there by a redirect. Of the 121 executive-branch organisations, 70 have at least one such domain. The directive asks for the page on one primary site, not on every domain, so neither figure is a compliance rate, and we say how far each one can be trusted. We name no domain and no agency.</p>
+      <figure class="cs-cover"><img src="/img/cases/gov-vdp.jpg" alt="A wooden letter box under a blue sign that reads People’s Complain Letter Box, with a line of non-Latin script above it"><figcaption class="credit mono">Photo: &ldquo;Suggestion Box&rdquo; by <a href="https://www.flickr.com/photos/28705377@N04/4142111965" rel="noopener">John Pavelka</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, via Flickr (cropped)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The same 1,321 domains on the .gov registry&rsquo;s public list of federal domains as in case 0517 (executive, legislative and judicial branch). We look at them as a group and name none of them, nor any agency, and no person was looked up.</dd></div>
+          <div><dt>What</dt><dd>Whether each domain serves a page at <code>/vulnerability-disclosure-policy</code> that is about vulnerability disclosure, where that page lives, and whether four of the things the directive asks a policy to contain appear on it as words. One request per domain, nothing else asked of any site.</dd></div>
+          <div><dt>When</dt><dd>One scan run from 23:43 UTC on 11 December 2026 to 00:11 UTC on 12 December 2026, about 27 minutes. The domain list is the one downloaded on 11 December for case 0517.</dd></div>
+          <div><dt>Where</dt><dd>Public web addresses only: one fixed path, over HTTPS, on the bare domain and on <code>www.</code> where the bare domain gave no answer. No login, no form, no port scan, no other path.</dd></div>
+          <div><dt>Why it matters</dt><dd>The policy page is what tells a researcher that reporting a flaw will not get them into trouble. CISA&rsquo;s directive makes it the required route for the executive branch, so it is the better test of whether the &ldquo;who to tell&rdquo; question has an answer. Case 0517 counted the optional file and said so.</dd></div>
+          <div><dt>How we know</dt><dd>The rules were written before any request was sent and are in a file you can download. The script behind every number is public, and the summary it writes is the source for each figure on this page.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>165</strong><span>of 1,321 federal domains serve a policy page at the fixed path (12.5%)</span></li>
+          <li><strong>70 / 121</strong><span>executive-branch organisations have at least one such domain</span></li>
+          <li><strong>100</strong><span>of the 165 pages were reached through a redirect</span></li>
+          <li><strong>60%</strong><span>of &ldquo;200 OK&rdquo; answers were some other page</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated exposure scan of a public list of domains</dd></div>
+          <div><dt>SOURCES</dt><dd>The .gov registry&rsquo;s published list of federal domains (cisagov/dotgov-data, CC0 1.0); CISA Binding Operational Directive 20-01; our case 0517 results, used for counts only.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 12 December 2026. Sites change daily, so a later scan will differ.</dd></div>
+          <div><dt>REVIEW</dt><dd>Designed, run and checked by one person. No agency was contacted and no one has reviewed this page.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> CISA&rsquo;s Binding Operational Directive 20-01 tells executive-branch agencies to publish a vulnerability disclosure policy at <code>/vulnerability-disclosure-policy</code> on their primary <code>.gov</code> website. How many federal domains serve a page at that address, what is on it, and where does it point?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Read what the directive requires. BOD 20-01 (2 September 2020) says an agency must &ldquo;publish a vulnerability disclosure policy as a public web page in plain text or HTML at the &lsquo;/vulnerability-disclosure-policy&rsquo; path of the agency&rsquo;s primary .gov website&rdquo;, within 180 days. The policy must include, among other things, the systems in scope, the testing allowed, how to report, a commitment not to pursue legal action for good-faith research, and an issuance date. We read the requirements and the implementation checklist, and only the start of the FAQ.</span></li>
+          <li><span>Noted what it does not say: nothing in the requirements names every domain an agency owns, and the registry&rsquo;s list does not say which domain is an agency&rsquo;s primary one. The directive also says large agencies may let units keep their own policies and link them from the parent agency&rsquo;s. So a domain with no page at the path has not necessarily broken anything.</span></li>
+          <li><span>Wrote down two ways to count before scanning: the share of <strong>domains</strong> (strict, and unfair to secondary domains) and the share of <strong>organisations</strong> with at least one domain that serves a policy page (lenient, an upper bound). The truth for primary sites lies between them and we do not claim to know where.</span></li>
+          <li><span>Used the same list as case 0517, not downloaded again, so the two cases line up. Asked each domain for one address, <code>https://&lt;domain&gt;/vulnerability-disclosure-policy</code>, following up to five redirects, and the same address on <code>www.</code> once where the bare domain gave no HTTP answer at all (decided in advance).</span></li>
+          <li><span>Fixed four classes before sending anything. A <strong>policy page</strong> is HTTP 200 where the visible text (scripts, styles and tags removed) contains &ldquo;vulnerability disclosure&rdquo;, &ldquo;report a vulnerability&rdquo; or &ldquo;report vulnerabilities&rdquo;. <strong>Another page</strong> is HTTP 200 without those words. <strong>Absent</strong> is any other status. <strong>No answer</strong> is no HTTP reply at all.</span></li>
+          <li><span>Counted four words on each policy page as rough stand-ins for four things the directive asks for: <code>good faith</code>, <code>legal action</code> or <code>safe harbor</code> (the no-legal-action commitment); <code>scope</code>; an email address or <code>mailto:</code> link (how to report); and <em>updated</em>, <em>issued</em>, <em>effective</em>, <em>revised</em> or <em>published</em> followed within 40 characters by a year (an issuance date). A word being present does not mean the requirement is met.</span></li>
+          <li><span>Tested the script on 24 domains first to check it worked. No rule was changed afterwards, and the pre-registration has no amendment.</span></li>
+          <li><span>Ran the scan with a client that says what it is, six requests at a time, a 15-second timeout, at most 256 KB read from any response, and one retry for network errors. No JavaScript was run.</span></li>
+          <li><span>Kept the per-domain results on our own machine. The public files hold totals only, and any breakdown group smaller than 20 domains is hidden. The per-domain file is fingerprinted, so a later rerun can be compared.</span></li>
+        </ul>
+        <div class="cs-note"><p><strong>Reading the counts.</strong> A domain with no page at the path has not necessarily broken a rule: the directive names the agency&rsquo;s primary site, and a secondary domain may point to a policy somewhere else. The figures say how often a researcher who tries the standard address finds a policy there, nothing more.</p></div>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the number comes straight from the responses we recorded. <b>Medium</b> means it depends on a choice we made in how to count, or on a reading of what the number means. <b>Low</b> means a difference too small to trust.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> Of 1,321 federal domains, 165 (12.5%) serve a policy page at the fixed path. Among the 1,172 the registry labels executive branch, the domains the directive covers, 164 do (14.0%). 13 of the 165 were found only on the <code>www.</code> host, after the bare domain gave no answer. The page counts domains, and a large agency can own dozens, so this is the strict view.</p></li>
+        </ol>
+        <div class="studytable"><table><thead><tr><th>What the policy address returned</th><th>All domains</th><th>Share</th><th>Executive branch</th><th>Share</th></tr></thead><tbody>
+          <tr><td>A policy page (HTTP 200 and the policy wording)</td><td>165</td><td>12.5%</td><td>164</td><td>14.0%</td></tr>
+          <tr><td>HTTP 200 but another page (a home page, a soft 404, an empty shell)</td><td>250</td><td>18.9%</td><td>224</td><td>19.1%</td></tr>
+          <tr><td>Answered with an error (404, 403 and so on)</td><td>586</td><td>44.4%</td><td>509</td><td>43.4%</td></tr>
+          <tr><td>No answer over HTTPS, bare domain or www</td><td>320</td><td>24.2%</td><td>275</td><td>23.5%</td></tr>
+          <tr><td><b>Total</b></td><td><b>1,321</b></td><td><b>100%</b></td><td><b>1,172</b></td><td><b>100%</b></td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="2">
+          <li><span class="mono f__no">F-02</span><p><b>Medium.</b> Counted by organisation, the picture is better. The registry names 121 distinct executive-branch organisations across the 1,172 domains. 70 of them (57.9%) have at least one domain with a policy page. For the 66 that own more than one domain, 44 do (66.7%). For the 55 that own a single domain, 26 do (47.3%), 2 serve another page, 22 return an error and 5 gave no answer. A single-domain organisation&rsquo;s one domain must be its primary site, so that last figure is the closest thing in our data to a strict test of the directive, and it says about half. The single-domain figure was counted after we saw the data and was not in the pre-registration. Organisations are counted by the registrant name as the registry spells it, so a differently spelled name would split one organisation in two.</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>High.</b> A status-code check would overcount. 415 domains answered the policy address with &ldquo;200 OK&rdquo;, and 250 of them (60.2%) are not policy pages by our test: home pages, soft 404s and pages built in the browser. Counting every &ldquo;200&rdquo; as a policy would report about two and a half times too many. In case 0517 the same trap was 89% of the &ldquo;200&rdquo; answers.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>Medium.</b> Most policies are not served from the address we asked. 100 of the 165 pages (60.6%) were reached through a redirect. Judged by where the final address sits, 89 (53.9%) stayed on the domain we asked, 75 (45.5%) ended on a different <code>.gov</code> domain and 1 ended outside <code>.gov</code>. That fits many sites pointing to a department-wide policy, which the directive&rsquo;s own guidance on large agencies allows, but we did not check who runs the destination, and a redirect to a sibling domain of the same agency looks the same to us. We recorded only that the final address differed, so a hop from the bare domain to <code>www.</code> is not counted.</p></li>
+          <li><span class="mono f__no">F-05</span><p><b>Medium.</b> The pages carry the words, but rarely all four. Of the 165, 106 contain an email address or <code>mailto:</code> link (64.2%), 100 the word &ldquo;scope&rdquo; (60.6%), 97 a good-faith or no-legal-action phrase (58.8%) and 27 an issuance-style date (16.4%). Only 13 (7.9%) have all four. 43 mention a bug-bounty platform (HackerOne or Bugcrowd, 26.1%). The date check is the weakest, since a policy can carry a date in another form, and the directive asks for an issuance date. These are keyword checks and show a word, not a met requirement. The middle page has about 8,000 characters of visible text, and one page ran past our 256 KB read limit, so its words after the cut are unread.</p></li>
+        </ol>
+        <p class="mono">Branch table. Two domains the registry labels simply &ldquo;Federal&rdquo; are in the total but not here, because a group of fewer than 20 is hidden.</p>
+        <div class="studytable"><table><thead><tr><th>Branch (registry&rsquo;s label)</th><th>Domains</th><th>Policy page</th><th>Share</th><th>No answer</th></tr></thead><tbody>
+          <tr><td>Executive branch</td><td>1,172</td><td>164</td><td>14.0%</td><td>275</td></tr>
+          <tr><td>Legislative branch</td><td>122</td><td>0</td><td>0.0%</td><td>34</td></tr>
+          <tr><td>Judicial branch</td><td>25</td><td>1</td><td>4.0%</td><td>10</td></tr>
+        </tbody></table></div>
+        <ol class="findings" start="6">
+          <li><span class="mono f__no">F-06</span><p><b>Low.</b> By branch, 164 of 1,172 executive-branch domains serve a policy page (14.0%), none of 122 legislative and 1 of 25 judicial. The directive covers the executive branch only, which fits the pattern, but the legislative and judicial groups are small and we make nothing of them.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>Medium.</b> The policy page and the file from case 0517 rarely go together. 14 of the 165 domains with a policy page also serve a valid <code>security.txt</code>, and 151 do not. Of the 41 domains with a valid file, 27 (65.9%) have no policy page at this address. In 0517, 33 of those 41 files carried a <code>Policy</code> link, which fits files that point to a policy kept elsewhere, but we did not check where. The counts come from our private per-domain files for the two cases, and this comparison was a pre-registered measure.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>High.</b> 320 domains (24.2%) gave no HTTPS answer on the bare domain or on <code>www.</code>. For the failure we recorded, 217 did not resolve in DNS, 56 timed out, 39 failed the TLS handshake and 8 reset the connection. Case 0517 found 320 silent domains earlier the same evening, and 318 of these are the same domains (2 are silent only now, 2 only then). So the no-answer set is stable across two scans, which is probably domains with no public website, such as mail-only or parked names. We did not check. The comparison of the two sets was not in the pre-registration.</p></li>
+          <li><span class="mono f__no">F-09</span><p><b>Medium.</b> Of the 586 domains that answered with an error, 414 said 404 and 148 said 403, a code that can mean a firewall refusing an automated client rather than &ldquo;no page&rdquo;. We cannot tell the two apart from outside, so some of the 148 may have a policy we could not see.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> Whether any policy is good, whether anyone answers a report, and whether testing is actually authorised. Whether a page we called &ldquo;another page&rdquo; is a real policy that uses other words (&ldquo;coordinated disclosure&rdquo;, say) or is built in the browser, which a plain request cannot read. Whether a domain with no page at the path points to a policy elsewhere. Which domain is an agency&rsquo;s primary one. What the 148 forbidden answers were hiding.</p></div>
+
+        <h2>What a good check looks like</h2>
+        <ul class="cs-list">
+          <li><span>Define &ldquo;present&rdquo; by what is on the page, not by the status code. A soft 404 turns a count of 165 into 415.</span></li>
+          <li><span>Read the rule before you measure it. The directive names the primary site, so a share of all domains understates, and a share of organisations overstates. Say so, and give both.</span></li>
+          <li><span>Treat a redirect as an answer, not an absence. Six in ten of the policies we found sit behind one.</span></li>
+          <li><span>Separate &ldquo;no page&rdquo; from &ldquo;no answer&rdquo; from &ldquo;blocked&rdquo;, and say how many of each, because they mean different things.</span></li>
+          <li><span>Write the rules down before the full run, and mark any figure you added after seeing the data.</span></li>
+          <li><span>Report totals, hide small groups, and keep the per-domain list private. The aim is the state of the practice, not a list of who has not done it.</span></li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has the script, the pre-registration, the summary the script wrote, the scan log, and a fingerprint of the private per-domain file. It does not contain the registry list itself, which holds agency contact addresses, or any domain from the results. The registry list is public under CC0 and the script reads it from there. The scan sends about two thousand requests and took us 27 minutes at a polite pace, and a rerun will not give the same totals.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Gov-vdp-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/gov-vdp-check" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/govvdp.py"><span>govvdp.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>The directive requires the page on the agency&rsquo;s primary site, and we cannot tell which that is. A low share of domains is not a low rate of compliance.</span></li>
+          <li><span>The keyword checks are crude. A page can contain the phrases and be a news item, or be a real policy that uses other words, or be one built in JavaScript that a plain request cannot see.</span></li>
+          <li><span>One scan, one night, from one network. A blocked or rate-limited request looks like an absence.</span></li>
+          <li><span>We did not read each site&rsquo;s <code>robots.txt</code> or terms of use. The path is one the directive makes public, we fetched it once per domain (twice where the bare domain did not answer) and the client says what it is, but it is a gap in our process. The client string gives no contact address.</span></li>
+          <li><span>We read the directive&rsquo;s requirements and checklist, and only the start of the FAQ. We did not read the later FAQ text on subdomains and multiple policies, so our reading of how CISA treats secondary sites is incomplete.</span></li>
+          <li><span>Organisation counts rely on the registry&rsquo;s name field.</span></li>
+          <li><span>The list is the registry&rsquo;s own and includes domains that are inactive, redirects, mail-only or reserved. We did not filter them.</span></li>
+          <li><span>The registry lists second-level domains only, so agency sub-sites on their own hostnames are out of scope.</span></li>
+          <li><span>Absence of a page is not proof of non-compliance with anything.</span></li>
+          <li><span>No one reviewed this page.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <p>Read on 12 December 2026.</p>
+        <ul class="cs-list">
+          <li><span>CISA, <a href="https://www.cisa.gov/news-events/directives/bod-20-01-develop-and-publish-vulnerability-disclosure-policy" rel="noopener">Binding Operational Directive 20-01: Develop and Publish a Vulnerability Disclosure Policy</a>, 2 September 2020. Requirements and implementation checklist read; the FAQ only in part.</span></li>
+          <li><span>CISA, <a href="https://github.com/cisagov/dotgov-data" rel="noopener">cisagov/dotgov-data</a>, the .gov registry&rsquo;s published domain lists, licensed CC0 1.0. We used <code>current-federal.csv</code>, the same file as in case 0517.</span></li>
+          <li><span>Blackhat &amp; Co., <a href="/case-gov-securitytxt.html">Case file 0517: security.txt on federal .gov domains</a>, for the counts in F-07 and F-08.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A reproducible, polite, totals-only scan of every federal domain for the policy page the directive requires: 165 domains serve one at the fixed address, 70 of 121 executive-branch organisations have at least one, and about half of the organisations that own a single domain do. The count rests on the primary-site rule, six in ten of the pages sit behind a redirect, and a status-code check would have overcounted two and a half times.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>This is the kind of check we can run on your own estate, with your permission: what you publish about how to report a problem, whether it is where a person would look, and where they end up if it is not. We keep requests light, read the rule before we measure it, count what is on the page and not the status code, and give you totals you can act on without handing a list of weaknesses to anyone else.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
