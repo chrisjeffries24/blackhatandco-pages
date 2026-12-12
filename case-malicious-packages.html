@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>243,036 Malicious-Package Reports: Three Days of One Campaign Hold 56% | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated supply-chain case. Every report in the OpenSSF Malicious Packages repository counted: 92.9% are npm, and three days in November 2025 hold 55.8% of the dated reports, all from one feed and describing one token-farming campaign. Only 7.1% list two sources. Totals only, no package named.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-malicious-packages.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="243,036 Malicious-Package Reports: Three Days of One Campaign Hold 56% | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated supply-chain case. Every report in the OpenSSF Malicious Packages repository counted: 92.9% are npm, and three days in November 2025 hold 55.8% of the dated reports, all from one feed and describing one token-farming campaign. Only 7.1% list two sources. Totals only, no package named.">
+<meta property="og:url" content="https://blackhatandco.com/case-malicious-packages.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/malicious-packages-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/malicious-packages-share.jpg">
+<meta name="twitter:title" content="243,036 Malicious-Package Reports: Three Days of One Campaign Hold 56% | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated supply-chain case. Every report in the OpenSSF Malicious Packages repository counted: 92.9% are npm, and three days in November 2025 hold 55.8% of the dated reports, all from one feed and describing one token-farming campaign. Only 7.1% list two sources. Totals only, no package named.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0520 &mdash; Software supply chain &middot; one dataset</p>
+      <h1 id="csTitle" class="h1 h1--long">243,036 malicious-package reports.<br><span class="red">Three days of one campaign hold 56% of them.</span></h1>
+      <p class="lede">The OpenSSF Malicious Packages repository is the largest open list of malicious packages in public registries, in a standard format. We counted every report in a snapshot from 11 December 2026. 92.9% are npm. On three days in November 2025 the repository received 135,624 reports, 55.8% of everything with a date, and 135,613 of them came from one feed, Amazon Inspector. Their text describes one campaign on npm that farms the tea.xyz token reward scheme. Without that campaign, 102,308 reports remain, and 16.7% of those list two or more sources, against 7.1% overall. We name no package and no person, and we installed and ran nothing.</p>
+      <figure class="cs-cover"><img src="/img/cases/malicious-packages.jpg" alt="A stack of cardboard moving boxes in a room, one open with a lampshade inside"><figcaption class="credit mono">Photo: &ldquo;TE-BLOG_-Moving-day-boxes&rdquo; by <a href="https://www.flickr.com/photos/128359034@N07/17233058042" rel="noopener">naiaraback1</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, via Flickr (cropped)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The OpenSSF Malicious Packages project, and the security teams and tools that feed it. We name organisations and feeds, and one individual researcher&rsquo;s feed is shown without a name. No package is named.</dd></div>
+          <div><dt>What</dt><dd>Every one of the 243,036 reports, counted by ecosystem, day, source, number of sources and named versions, plus one after-the-fact check on a single campaign.</dd></div>
+          <div><dt>When</dt><dd>A snapshot of 11 December 2026, read on 12 December 2026. Report dates run from November 2021 to December 2026.</dd></div>
+          <div><dt>Where</dt><dd>One public GitHub repository, read straight from git. Nothing was installed, downloaded or run from any package.</dd></div>
+          <div><dt>Why it matters</dt><dd>The headline count of malicious packages is mostly one event. A defender who reads it as a steady rate, or as the number of data-stealing packages, will misjudge both the risk and the quality of the list.</dd></div>
+          <div><dt>How we know</dt><dd>The questions and four hypotheses were written down before anything but the per-ecosystem file counts had been seen. The script, the snapshot totals and the pre-registration are downloadable.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>243,036</strong><span>report files, 92.9% npm</span></li>
+          <li><strong>56%</strong><span>of dated reports published on three days in November 2025</span></li>
+          <li><strong>81%</strong><span>of reports credit one finder, Amazon Inspector</span></li>
+          <li><strong>7%</strong><span>of reports list two or more sources</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated count of one public dataset</dd></div>
+          <div><dt>SOURCES</dt><dd>OpenSSF Malicious Packages repository (Apache-2.0), snapshot at commit 9901c65; The Register&rsquo;s report on the token-farming campaign; the project&rsquo;s own scope statement.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 12 December 2026. Reports are added daily, so later counts differ.</dd></div>
+          <div><dt>REVIEW</dt><dd>Done and checked by one person. No one has reviewed this page.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> Which ecosystems do the reports concern, when do they arrive, which feeds supply them, and how often do two feeds report the same package?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Took a depth-1 clone of the repository on 12 December 2026 and recorded its commit.</span></li>
+          <li><span>Wrote the questions and four hypotheses before counting, after seeing only the number of report files per ecosystem and the field names of one record. They are in the downloadable pre-registration.</span></li>
+          <li><span>Read every report under <code>osv/malicious</code> straight from git, because some package names contain characters Windows cannot store as file names. We read the ecosystem, the package, the publication date, the named versions, the finder credits and the list of sources. We did not parse the free-text description for the pre-registered measures.</span></li>
+          <li><span>Counted only. The script writes totals and no package name.</span></li>
+          <li><span>After the first totals showed that three days held more than half of all reports, we added checks, labelled in the pre-registration as not pre-registered: the busiest days in detail, version ranges, a text match for the campaign&rsquo;s name in the descriptions, and a count of finder credits.</span></li>
+          <li><span>Searched for outside reporting on the campaign and read The Register&rsquo;s account of it.</span></li>
+          <li><span>We did <strong>not</strong> install, download, open or run any package.</span></li>
+        </ul>
+        <div class="cs-note"><p><strong>What a &ldquo;report&rdquo; is.</strong> One file for one package, saying the package is malicious, with the feeds that said so. The project&rsquo;s own scope statement lets in empty or trivial typosquatting and spam packages that are not malicious, so a report is a claim, not a verdict, and the list is not a count of data-stealing malware.</p></div>
+
+        <h2>Pre-registered checks</h2>
+        <ul class="cs-list">
+          <li><span><strong>H1, met.</strong> The busiest 1% of days (14 of 1,439) would hold more than a third of all reports. They hold 82.35%.</span></li>
+          <li><span><strong>H2, met.</strong> One feed would supply more than half of all reports. Amazon Inspector is listed on 63.67%.</span></li>
+          <li><span><strong>H3, met.</strong> Fewer than 10% of reports would list two or more sources. 7.07% do.</span></li>
+          <li><span><strong>H4, not met.</strong> More than half of reports would name exactly one version. 10.53% do, and 84.99% name none.</span></li>
+        </ul>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the item is a count read straight from the data. <b>Medium</b> means it rests on a text match or on our reading of what a count means. <b>Low</b> means a guess we could not check.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> The repository holds 243,036 reports. 225,659 (92.85%) are npm, 12,151 (5.0%) PyPI, 4,368 (1.8%) RubyGems and 786 (0.32%) NuGet. Seven other ecosystems share 72 reports. These are counts of what has been reported, not of what exists: registries differ greatly in size and in how closely they are scanned, so the shares are not rates of infection.</p></li>
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> Reports arrive in bursts, not in a stream. 76,855 reports, 31.65% of the dated ones, were published on a single day, 11 November 2025. The five busiest days hold 72.13%. The three days of 10, 11 and 12 November 2025 hold 135,624 reports (55.8%): 11,995, 76,855 and 46,774. A further 182 reports carry no date and are left out of these shares.</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>High.</b> One feed supplies most of the list. Amazon Inspector is named as the source on 154,740 reports (63.67%). It is credited as the finder on 197,110 (81.1%), because 40,220 reports list no source at all and 39,496 of those credit Amazon Inspector. The next largest finders are ReversingLabs (18,265), Checkmarx (6,516) and the OpenSSF Package Analysis project (5,954). 69 different finder names appear in all, and 92.6% of reports credit at least one. We do not publish finder names below 100 reports, and we leave out the name of one individual researcher.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>Medium.</b> Most of the burst is one campaign, and it is not the kind of malware the word suggests. 140,728 reports (57.9% of all) contain the text <code>tea.xyz</code> in their description. All are npm and all list Amazon Inspector. The description says the package appears to belong to a token-reward campaign that flooded npm, with scripts that automatically publish copies under random names. <a href="https://www.theregister.com/2025/11/14/selfreplicating_supplychain_attack_poisons_150k/" rel="noopener">The Register</a>, 14 November 2025, reports that Amazon Inspector researchers found more than 150,000 such packages, that they carried no credential-stealing or ransomware code, and that Amazon submitted them to this repository. The project&rsquo;s scope lets in spam packages of this kind. This is a text match on the description, so it may catch or miss a few reports, and Amazon&rsquo;s count (more than 150,000) and ours (140,728) differ; we did not work out why.</p></li>
+          <li><span class="mono f__no">F-05</span><p><b>High.</b> Without those 140,728 reports, the picture changes. 102,308 reports remain: npm 83.02%, PyPI 11.88%, RubyGems 4.27%, NuGet 0.77%. npm is still the large majority, but PyPI&rsquo;s share more than doubles.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>High.</b> Few reports are confirmed by a second feed. 17,173 reports (7.07%) list two or more sources, and 225,863 list one. Of the 17,173 multi-source reports, 17,073 (99.4%) are outside the campaign, so the campaign is almost entirely single-feed. Outside it, 16.69% of reports list two or more sources. The most common pair is Amazon Inspector with GitHub&rsquo;s malware advisories (5,298 reports). A second feed is a sign that a report was seen twice, not that it is correct.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High.</b> The reports mostly do not name versions. 10.53% (25,598) name exactly one version, 4.48% two or more, and 84.99% (206,552) none. 89.44% carry version ranges instead. A defender checking one version against the list has to read the ranges, and the count of named versions is not a count of bad releases.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>High.</b> There is one report per package. The 243,036 reports cover 243,035 distinct packages, and one package has two. When several feeds name the same package, their entries are merged inside one report, so the number of reports is the number of packages and not of sightings.</p></li>
+          <li><span class="mono f__no">F-09</span><p><b>Medium.</b> The other big days are single-feed too. On 14 August 2025, 34,206 reports arrived, 34,022 of them with no source listed. On 25 June 2024, 5,340 arrived, 5,338 from ReversingLabs. The one 14 August report we read credits Amazon Inspector. We did not work out what the other days&rsquo; packages were.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> Whether registries removed the packages, and when. How many malicious packages exist and were never reported. What the packages in the other bursts did. Why Amazon&rsquo;s and our campaign counts differ. How the list compares with other malicious-package lists, which we did not use.</p></div>
+
+        <h2>What a good read of this list looks like</h2>
+        <ul class="cs-list">
+          <li><span>Ask how many reports come from one event before quoting a total.</span></li>
+          <li><span>Read &ldquo;malicious&rdquo; against the project&rsquo;s own scope: spam and typosquatting packages may be in the list without stealing anything.</span></li>
+          <li><span>Treat a second feed as a corroboration signal and check the share outside the biggest burst.</span></li>
+          <li><span>Do not read ecosystem shares as rates. They show what was reported, and scanners are not spread evenly.</span></li>
+          <li><span>Check version ranges, not only named versions, before saying a release is clean.</span></li>
+        </ul>
+
+        <h2>Read the data and the script</h2>
+        <p>The download has the script, the totals for the snapshot, the pre-registration with its amendments, and a note on what was hidden. The script reads a clone of the repository and writes totals. It never installs or runs any package.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Malpkg-data-and-script.zip"><span>Data and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/malicious-package-reports" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/malreports.py"><span>malreports.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>A report is a claim that a package was malicious. The repository does not say whether the registry removed it, or when.</span></li>
+          <li><span>The publication date is when the report was added to this repository, not when the package was uploaded or found.</span></li>
+          <li><span>One snapshot, at one commit. Reports are added and amended every day.</span></li>
+          <li><span>The campaign count is a text match on the word <code>tea.xyz</code> in the description, added after we saw the totals. It was not pre-registered, and it is the weakest figure on this page.</span></li>
+          <li><span>The Register&rsquo;s account of Amazon&rsquo;s findings is second-hand. We tried to read Amazon&rsquo;s own post, but the page text did not load for us, so we cite no figure or date from it.</span></li>
+          <li><span>182 reports have no publication date and are not in any day or month figure.</span></li>
+          <li><span>Finder names come from the credit lines in the reports, which feeds fill in themselves. We have not checked them.</span></li>
+          <li><span>We hid one individual researcher&rsquo;s name and feed label, and show no finder credited on fewer than 100 reports.</span></li>
+          <li><span>One person ran this. No one has reviewed it.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <p>Read on 12 December 2026.</p>
+        <ul class="cs-list">
+          <li><span>OpenSSF, <a href="https://github.com/ossf/malicious-packages" rel="noopener">Malicious Packages repository</a>. Apache-2.0. Read for the data, the definition of a malicious package and the scope statement.</span></li>
+          <li><span>Jessica Lyons, The Register, <a href="https://www.theregister.com/2025/11/14/selfreplicating_supplychain_attack_poisons_150k/" rel="noopener">&ldquo;Crims flood npm with 150K+ junk packages to farm TEA tokens&rdquo;</a>, 14 November 2025. Read in full.</span></li>
+          <li><span>AWS Security Blog, <a href="https://aws.amazon.com/blogs/security/amazon-inspector-detects-over-150000-malicious-packages-linked-to-token-farming-campaign/" rel="noopener">&ldquo;Amazon Inspector detects over 150,000 malicious packages linked to token farming campaign&rdquo;</a>. The post The Register reports on. We could not read its text, so we cite nothing from it.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A repeatable count of one open dataset. It holds 243,036 reports, 92.9% npm. Three days of one token-farming campaign hold 55.8% of the dated ones, one feed is credited on 81.1%, and only 7.07% list two sources, against 16.69% outside the campaign.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>If your team consumes a threat feed or a malicious-package list, we can read it the same way: how much of it is one event, who really supplies it, how often it is confirmed twice, and which of its numbers you should not quote. We say plainly what we could not check.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
