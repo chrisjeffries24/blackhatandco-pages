@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Fake HUK-COBURG Prize Email, Taken Apart Without Opening a Link | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated phishing case. One German prize-scam email sent in an insurer&rsquo;s name passed SPF and DKIM for the scammer&rsquo;s own throwaway domain and failed DMARC. All four links point at one Google Cloud Storage bucket, and the domain answers for any subdomain. No link opened, no person named.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-huk-lure.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Fake HUK-COBURG Prize Email, Taken Apart Without Opening a Link | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated phishing case. One German prize-scam email sent in an insurer&rsquo;s name passed SPF and DKIM for the scammer&rsquo;s own throwaway domain and failed DMARC. All four links point at one Google Cloud Storage bucket, and the domain answers for any subdomain. No link opened, no person named.">
+<meta property="og:url" content="https://blackhatandco.com/case-huk-lure.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/huk-lure-share.jpg">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/huk-lure-share.jpg">
+<meta name="twitter:title" content="A Fake HUK-COBURG Prize Email, Taken Apart Without Opening a Link | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated phishing case. One German prize-scam email sent in an insurer&rsquo;s name passed SPF and DKIM for the scammer&rsquo;s own throwaway domain and failed DMARC. All four links point at one Google Cloud Storage bucket, and the domain answers for any subdomain. No link opened, no person named.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0519 &mdash; Phishing infrastructure &middot; one e-mail</p>
+      <h1 id="csTitle" class="h1 h1--long">A fake HUK-COBURG prize email.<br><span class="red">It passed two of three mail checks.</span></h1>
+      <p class="lede">On 11 December 2026 a German message arrived saying the recipient had &ldquo;won&rdquo; a winter roadside kit from HUK-COBURG, an insurer. We took it apart from its saved headers and the text of its links, and opened nothing. It is not from HUK-COBURG. It passed SPF and DKIM, because those checks only prove the mail came from the sender&rsquo;s own throwaway domain, and it failed DMARC. All four links point at one Google Cloud Storage bucket. The sending domain answers for any subdomain, and its sending list names 32 addresses across seven networks. We name no person, and nothing in the message shows the sender knew who the recipient&rsquo;s insurer is.</p>
+      <figure class="cs-cover"><img src="/img/cases/huk-lure.jpg" alt="A gloved hand scraping frost off the inside of a car windscreen with a blue ice scraper"><figcaption class="credit mono">Photo: &ldquo;Removing frost from car windshield&rdquo; by <a href="https://www.flickr.com/photos/135396164@N05/31402264633" rel="noopener">freestocks.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0 1.0</a>, via Flickr (cropped)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The message poses as HUK-COBURG, a German insurer, which is named only as the impersonated brand and has nothing to do with the sender. The recipient&rsquo;s address and user name are removed from everything we publish, and no person is named.</dd></div>
+          <div><dt>What</dt><dd>One German-language &ldquo;you have won a winter kit&rdquo; email. We read its headers and the text of its links, checked the sender&rsquo;s DNS, and asked who runs the networks on its sending list.</dd></div>
+          <div><dt>When</dt><dd>Delivered on 11 December 2026 at 19:17 UTC. Analysed on 12 December 2026. The DNS answers are from that day and will change.</dd></div>
+          <div><dt>Where</dt><dd>The message as saved in the recipient&rsquo;s mailbox, plus public DNS answers about the sender&rsquo;s domain. We did not fetch any link, image or address that appears in the message.</dd></div>
+          <div><dt>Why it matters</dt><dd>Reporting and training stress &ldquo;check the sender&rdquo;, but this one passes the automatic checks for its own domain. What gives it away is who the domain is, how it was built, and where the links go.</dd></div>
+          <div><dt>How we know</dt><dd>The headers (redacted), the script that read them and the output it wrote are all downloadable. Every figure on this page comes from that output.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>2 of 3</strong><span>mail checks passed: SPF and DKIM, for the scammer&rsquo;s own domain. DMARC failed.</span></li>
+          <li><strong>4 of 4</strong><span>links go to one Google Cloud Storage bucket</span></li>
+          <li><strong>32</strong><span>sending addresses listed, in seven networks</span></li>
+          <li><strong>0</strong><span>links opened by us</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated teardown of one phishing email received by the analyst</dd></div>
+          <div><dt>SOURCES</dt><dd>The saved message; public DNS answers (Cloudflare&rsquo;s resolver); Team Cymru&rsquo;s address-to-network DNS service; the Public Suffix List; HUK-COBURG&rsquo;s own security notice; RFC 8301.</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 12 December 2026. Not reported to any provider yet.</dd></div>
+          <div><dt>REVIEW</dt><dd>Done and checked by one person. No one has reviewed this page.</dd></div>
+        </dl>
+        <p class="dossier__brief"><strong>Question.</strong> Was this &ldquo;prize&rdquo; email really from HUK-COBURG, what do its headers and links show about how it was sent, and did anything in it suggest the sender knew who the recipient&rsquo;s insurer was?</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li><span>Saved the message with Gmail&rsquo;s &ldquo;Show original&rdquo;. Removed the recipient&rsquo;s address and user name. The HTML part came as one encoded block, so we reduced it to its four links, copied exactly, and said so in the file.</span></li>
+          <li><span>Wrote a small script that parses the headers, reads the SPF, DKIM and DMARC results, lists every link by host and page, and finds numbers that repeat across the subject, the return address, the text and the links. It fetches nothing from the message.</span></li>
+          <li><span>Asked a public DNS resolver about the sender&rsquo;s domain: its name servers, address and mail records, its SPF list, the size of its DKIM key, and what it answers for a subdomain nobody set up. We made up one random subdomain name for that test.</span></li>
+          <li><span>Looked up which network each of the 32 addresses on the SPF list belongs to, using Team Cymru&rsquo;s DNS service, and counted them by network.</span></li>
+          <li><span>Searched the web for the sender&rsquo;s domain and for the name of the storage bucket, and read HUK-COBURG&rsquo;s security notice.</span></li>
+          <li><span>We did <strong>not</strong> open, fetch, scan or submit any link, and we did not visit the sender&rsquo;s domain or the bucket.</span></li>
+          <li><span>We did not write our questions down before looking, because the email was in front of us from the start. This case has no pre-registration, and the figures were not tested against a prediction.</span></li>
+        </ul>
+        <div class="cs-note"><p><strong>Reading the checks.</strong> SPF asks whether the sending address is allowed to send for a domain. DKIM asks whether a signature matches a key that domain published. Both are about the domain in the message, not about who owns it or whether it is honest. DMARC asks whether those results line up with the visible From domain, and what the domain owner wants done if they do not.</p></div>
+
+        <h2>What we found</h2>
+        <p class="mono">Confidence: <b>High</b> means the item is read straight off the message or the DNS answers. <b>Medium</b> means it rests on our reading of what that item means. <b>Low</b> means a guess we could not check.</p>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p><b>High.</b> It is not from HUK-COBURG. The display name says &ldquo;HUK-COBURG&reg;&rdquo; but the address is <code>info@ldovgj41.imedicationcenter.za.com</code>. The domain is a made-up name under <code>za.com</code>, which the <a href="https://publicsuffix.org/list/public_suffix_list.dat" rel="noopener">Public Suffix List</a> files in its private section under CentralNic, a commercial name under .com. HUK-COBURG&rsquo;s own <a href="https://www.huk.de/service/sicherheitshinweise.html" rel="noopener">security notice</a>, dated 25 September 2026 on the page, says that spam and phishing mails are circulating that can look like official messages and that they &ldquo;were not sent on behalf of&rdquo; HUK-COBURG. The notice does not mention prize draws and does not list the domains HUK-COBURG uses.</p></li>
+          <li><span class="mono f__no">F-02</span><p><b>High.</b> It passed SPF and DKIM. Gmail&rsquo;s summary box showed SPF pass (sending address 91.99.103.236, which is on the domain&rsquo;s own list), DKIM pass for the sender&rsquo;s subdomain, and DMARC fail. The message header records SPF and DKIM only, so the DMARC result comes from that summary box. The passes say the mail came from the scammer&rsquo;s own throwaway domain, which was the one thing it never hid. The signature is <code>rsa-sha1</code> and the message also carries a second, older <code>DomainKey-Signature</code>. <a href="https://www.rfc-editor.org/rfc/rfc8301" rel="noopener">RFC 8301</a> says new DKIM signatures must not use SHA-1. The published key is 1024 bits (the 162-byte size of a 1024-bit RSA key).</p></li>
+          <li><span class="mono f__no">F-03</span><p><b>High.</b> The domain answers for any subdomain. The sender used <code>ldovgj41.</code> in front of the domain. A random name we invented, which nobody could have set up, returned the same SPF and DKIM records. So one wildcard record covers every possible subdomain. The domain itself has no web address and no mail server record, its name servers are Cloudflare&rsquo;s, and there is no DMARC policy record. That fits a setup that gives each mailing, or each batch, a fresh sending name without touching DNS again.</p></li>
+          <li><span class="mono f__no">F-04</span><p><b>Medium.</b> Its sending list names 32 addresses in seven networks: 10 at Hetzner, 8 at Scaleway, 7 at OVH, 3 in one small German network, 2 in a UK-registered network, 1 at Leaseweb Singapore and 1 at ParadoxNetworks. The list ends in <code>~all</code> (a soft failure). Our copy arrived from one of them, 91.99.103.236, at Hetzner. A sending list shows which addresses are allowed to send, not which ones did. These are mostly rented-server networks, and an address being there says nothing about who rented it. Hetzner, which holds the address that delivered our copy, is the party who could say.</p></li>
+          <li><span class="mono f__no">F-05</span><p><b>High.</b> The headers disagree with themselves. Google&rsquo;s record of the connection shows the sender introducing itself as <code>000jhgfbnuy.hgfy</code>, which does not look like a real host name, over a connection Google reports as TLS 1. A second &ldquo;Received&rdquo; line, written by the sender, claims the mail was handled by Postfix, while the message ID carries <code>javamail.tomcat</code>. The Date header has campaign numbers stuck on the end (<code>+0000.2096-540138</code>), and a Received line ends in <code>;1840 2096</code>. These look like template fields filled in by bulk-mailing software, not like a mail server built to be read carefully.</p></li>
+          <li><span class="mono f__no">F-06</span><p><b>Medium.</b> The message is built like a bounce. Its top-level type is <code>multipart/report</code>, the type mail systems use for delivery-failure notices. Gmail put a banner on it saying it &ldquo;seems to be an auto-reply to a message that pretended to be sent from your email address&rdquo;. Gmail did not say why, and we read the banner as a reaction to that structure. The headers give no sign that the recipient&rsquo;s address was used as a sender: the message was addressed straight to the recipient.</p></li>
+          <li><span class="mono f__no">F-07</span><p><b>High.</b> All four links go to one Google Cloud Storage bucket. Three use one page in it and the unsubscribe link uses another. The whole message is wrapped in a single link, so a click anywhere goes to the first one. The page name in the first three reads like a shop name in another language, which suggests a page reused from another mailing, but that is our reading and we did not open it. A 2021 <a href="https://seclists.org/fulldisclosure/2021/Aug/3" rel="noopener">mailing-list thread</a> discusses spammers hosting redirect pages on the same Google service; it does not say what Google did about it. We do not link the addresses in the message and have not visited them. We cannot tell where they lead.</p></li>
+          <li><span class="mono f__no">F-08</span><p><b>High.</b> The numbers repeat. The ID in the subject (149753) is the first number in every link&rsquo;s tracking code and sits in the plain text. Two more numbers (2096 and 540138) are in the return address, the plain text and all four links, and a third (1840) is in the plain text and all four links. A fifth (183891) is in the links only. The plain-text part also carries a block that ends with the recipient&rsquo;s user name. Each link has different letters between the same numbers, which fits each link being traceable to one recipient.</p></li>
+          <li><span class="mono f__no">F-09</span><p><b>Medium.</b> Nothing in the message shows the sender knew who the recipient&rsquo;s insurer is. The only personal thing it uses is the user name part of the address, put in the subject, the headline and the tracking block. There is no real name, no policy detail, no postcode and no reference to the recipient&rsquo;s own insurer. A large insurer&rsquo;s name works as a lure with no data behind it, so the message gives no sign of a leaked customer list. This is an absence of evidence in one message, not a finding that no leak exists.</p></li>
+          <li><span class="mono f__no">F-10</span><p><b>Medium.</b> It reads as built to get past filters. We found no image tags in the HTML, and its own comments describe the logo as drawn with style rules, so there is nothing to block and no tracking image. The message as rendered showed no pictures. The plain-text part is a different template (&ldquo;Top Stories of the Day: Sep 0, 2019&rdquo; with an unfilled date), unrelated to the HTML. The two parts do not agree with each other. We did not test it against any spam filter.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>What we could not see.</strong> Where the links lead and what the pages do. Who rents the sending server or owns the domain. Whether the same sender mailed others, and how many. Why this brand was picked. Whether the bucket has been reported or removed. Web searches for the sender&rsquo;s domain and for the bucket name found nothing, which means little with so new a name.</p></div>
+
+        <h2>What a good check looks like</h2>
+        <ul class="cs-list">
+          <li><span>Read the address, not the display name. The name is free text and the sender wrote it.</span></li>
+          <li><span>Treat SPF and DKIM &ldquo;pass&rdquo; as <em>who sent it</em>, never as <em>whether to trust it</em>. Ask whose domain it passed for.</span></li>
+          <li><span>Check that the domain is the one you expect. A brand that has a security notice is better compared with its own notice than with the message.</span></li>
+          <li><span>Look for what repeats: the same numbers in the subject, the return address and every link point to one tracked campaign.</span></li>
+          <li><span>Never open a link to find out where it goes. The text of the link, the host and the page name are in the message already.</span></li>
+          <li><span>Do not conclude a leak from one message. Ask what the sender used, and whether that was only the address.</span></li>
+        </ul>
+        <p>If you received something like this: do not click, use Gmail&rsquo;s &ldquo;Report phishing&rdquo;, and delete it, which is also what HUK-COBURG&rsquo;s notice advises.</p>
+
+        <h2>Read the evidence and the script</h2>
+        <p>The download has the redacted message, the script, the output it wrote and a short note on what was changed. The script runs on any saved message, reads the headers and the link text, and never fetches a link. With <code>--dns</code> it asks only a public resolver about the sender&rsquo;s domain.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Lure-trace-data-and-script.zip"><span>Evidence and script (zip)</span></a> <a class="btn btn--ghost" href="https://github.com/chrisjeffries24/email-lure-teardown" rel="noopener"><span>Script on GitHub</span></a> <a class="btn btn--ghost" href="/downloads/lure_trace.py"><span>lure_trace.py</span></a></p>
+
+        <h2>Limits</h2>
+        <ul class="cs-list">
+          <li><span>One message. Nothing here shows how many were sent, to whom, or by how many senders.</span></li>
+          <li><span>The DMARC result comes from Gmail&rsquo;s summary box and is not in the saved header. The copy we publish has the recipient removed, so its DKIM signature no longer verifies and the script cannot repeat that check.</span></li>
+          <li><span>The HTML part in the published copy is reduced to its four links. We read the original block only in part: where the wrapping link opens and closes, its comments, and the visible text. We did not run a full parse of it.</span></li>
+          <li><span>The network counts come from a DNS service that maps addresses to networks, and show where an address is announced, not who uses it. One network on the list is held by an individual, whose name we have not published.</span></li>
+          <li><span>Team Cymru&rsquo;s service, Cloudflare&rsquo;s resolver and our reading of the HUK-COBURG notice are the only outside sources, and we did not read the notice&rsquo;s other pages.</span></li>
+          <li><span>We did not look inside the bucket or follow any link, so we cannot say whether it is still live or what it serves.</span></li>
+          <li><span>We have not reported the message, the sending address or the bucket yet. When we do, the outcome will be added here.</span></li>
+          <li><span>No one reviewed this page.</span></li>
+        </ul>
+
+        <h2>Sources</h2>
+        <p>Read on 12 December 2026.</p>
+        <ul class="cs-list">
+          <li><span>HUK-COBURG, <a href="https://www.huk.de/service/sicherheitshinweise.html" rel="noopener">Sicherheitshinweise</a>, dated 25.09.2026 on the page. Read for what it says about fake messages; it does not mention prize draws.</span></li>
+          <li><span>Public Suffix List, <a href="https://publicsuffix.org/list/public_suffix_list.dat" rel="noopener">public_suffix_list.dat</a>: <code>za.com</code> listed under CentralNic in the private section.</span></li>
+          <li><span>IETF, <a href="https://www.rfc-editor.org/rfc/rfc8301" rel="noopener">RFC 8301</a>, Cryptographic Algorithm and Key Usage Update to DKIM.</span></li>
+          <li><span>Full Disclosure mailing list, <a href="https://seclists.org/fulldisclosure/2021/Aug/3" rel="noopener">&ldquo;Spammers Using storage.googleapis.com&rdquo;</a>, August 2021. Context only.</span></li>
+          <li><span>Cloudflare public DNS (DNS over HTTPS) and Team Cymru&rsquo;s address-to-network DNS service, asked on 12 December 2026.</span></li>
+        </ul>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A repeatable, no-click teardown of one prize-scam message. It is not from HUK-COBURG. It passed SPF and DKIM for its own throwaway domain and failed DMARC, its domain answers for any subdomain, its sending list spans seven networks, all four links point at one Google Cloud Storage bucket, and nothing in it shows the sender knew the recipient&rsquo;s insurer.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>If your staff or customers get a message like this, we can take it apart the same way: who really sent it, what the headers prove and do not prove, where the links point without anyone clicking, and whether it is a one-off or a campaign. We report it to the right providers, and we tell you plainly what we could not confirm.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>

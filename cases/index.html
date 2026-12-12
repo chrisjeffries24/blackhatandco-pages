@@ -76,6 +76,16 @@
     <div class="wrap">
       <div>
         <ul class="casegal" id="casegal">
+          <li class="casecard" data-type="phishing">
+            <a class="casecard__img" href="/case-huk-lure.html"><img src="/img/cases/print/huk-lure-wide.jpg" alt="A gloved hand scraping frost off the inside of a car windscreen with a blue ice scraper"></a>
+            <div class="casecard__body">
+              <span class="casecard__tag mono">Case file 0519 &middot; Phishing infrastructure &middot; Own research &middot; Dec 2026</span>
+              <h2><a href="/case-huk-lure.html">A fake HUK-COBURG prize email. <span class="red">It passed two of three mail checks.</span></a></h2>
+              <dl class="fivew"><div><dt>Who</dt><dd>A German &ldquo;you won a winter kit&rdquo; email sent in an insurer&rsquo;s name. The insurer is named only as the impersonated brand. No person is named and the recipient&rsquo;s details are removed.</dd></div><div><dt>What</dt><dd>The email&rsquo;s headers and link text, the sender&rsquo;s DNS, and the networks on its sending list. Nothing in it was opened.</dd></div><div><dt>When</dt><dd>Received on 11 December 2026, analysed on 12 December 2026.</dd></div><div><dt>Where</dt><dd>The saved message plus public DNS answers. No link, image or address from the message was fetched.</dd></div><div><dt>Why it matters</dt><dd>It passed SPF and DKIM for its own throwaway domain and failed DMARC. All four links go to one Google Cloud Storage bucket, and nothing shows the sender knew who the recipient&rsquo;s insurer is.</dd></div></dl>
+              <a class="btn btn--red" href="/case-huk-lure.html"><span>Open the file: evidence &middot; findings &middot; script</span></a>
+              <span class="credit mono">Photo: freestocks.org, CC0 1.0, via Flickr (cropped, headline added)</span>
+            </div>
+          </li>
           <li class="casecard" data-type="exposure">
             <a class="casecard__img" href="/case-gov-vdp.html"><img src="/img/cases/print/gov-vdp-wide.jpg" alt="A wooden letter box under a blue sign that reads People’s Complain Letter Box, with a line of non-Latin script above it"></a>
             <div class="casecard__body">
