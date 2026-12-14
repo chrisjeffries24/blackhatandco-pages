@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISA ICS Advisories 2010 to 2026: 4,036 Advisories, 31% Revised, Over Half of 2026's Are Republications, and Eight Vendors Cover Half | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We analysed the structured record of all 4,036 industrial control system and medical device advisories in CISA&#x27;s public CSAF repository: volume, revisions, republications, vendors, severity, fixes and weaknesses.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-ics-advisories.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CISA ICS Advisories 2010 to 2026: 4,036 Advisories, 31% Revised, Over Half of 2026's Are Republications, and Eight Vendors Cover Half | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We analysed the structured record of all 4,036 industrial control system and medical device advisories in CISA&#x27;s public CSAF repository: volume, revisions, republications, vendors, severity, fixes and weaknesses.">
+<meta property="og:url" content="https://blackhatandco.com/case-ics-advisories.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/ics-advisories-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CISA ICS Advisories 2010 to 2026: 4,036 Advisories, 31% Revised, Over Half of 2026's Are Republications, and Eight Vendors Cover Half | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We analysed the structured record of all 4,036 industrial control system and medical device advisories in CISA&#x27;s public CSAF repository: volume, revisions, republications, vendors, severity, fixes and weaknesses.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/ics-advisories-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0531 — Threat data &middot; industrial control systems</p>
+      <h1 id="csTitle" class="h1 h1--long">CISA's 4,036 industrial control system advisories: 31% have been revised since publication, and in 2026 more than half are republications of a vendor's own advisory.<br><span class="red">One vendor appears in 27% of all advisories and ten in 53%; no file has a CVSS v4 score field, though two thirds of 2026's quote a v4 vector in the text.</span></h1>
+      <p class="lede">CISA publishes advisories for the software and devices that run factories, water plants, hospitals and the grid. We read the machine-readable record of all 4,036 of them, 2010 to 14 December 2026. Counted naively, 45% have been revised, but 569 of those only record that CISA converted an old advisory into the new format. Without them the figure is 31%. Since 2025 the picture has changed: 260 of the 477 advisories released in 2026 are described as republications of a vendor's own advisory.</p>
+      <figure class="cs-cover"><img src="/img/cases/ics-advisories.jpg" alt="A black and white photograph of an old industrial control panel with mimic diagrams, switches, indicator lamps and meters in a furnace control room"><figcaption class="credit mono">Photo: Jet Lowe, Historic American Engineering Record, Library of Congress, public domain, via <a href="https://commons.wikimedia.org/wiki/Category:Historic_American_Engineering_Record" rel="noopener">Wikimedia Commons</a>, cropped. A 20th century control panel, for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>CISA's advisories for industrial control systems (ICSA) and medical devices (ICSMA). No advisory, vendor or product is named.</dd></div>
+          <div><dt>What</dt><dd>How many there are, how often they are revised, who they concern, how severe they are, how often there is no fix and which weaknesses recur.</dd></div>
+          <div><dt>When</dt><dd>All 4,036 advisories released from 2010 to 14 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>CISA's public CSAF repository on GitHub.</dd></div>
+          <div><dt>Why it matters</dt><dd>These advisories tell the operators of power, water and hospitals what to patch. How they are produced shapes what those operators see.</dd></div>
+          <div><dt>How we know</dt><dd>A local copy of the public repository, no other site contacted. We wrote seven hypotheses and the counting rules before analysing any advisory.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>4,036</strong><span>advisories, 2010 to 2026</span></li>
+          <li><strong>31%</strong><span>genuinely revised (45% counted naively)</span></li>
+          <li><strong>54%</strong><span>of 2026's mention a republication</span></li>
+          <li><strong>8</strong><span>vendors cover half of all advisories</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by CISA; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">CISA's ICS advisories are published in a machine-readable format (CSAF) and the older ones have been converted into it. We wrote seven hypotheses and the counting rules before analysing any advisory, having seen the file counts, the structure of two files and the fact that each carries a revision history. We then read all 4,036 files from a local copy of the public repository and counted. We publish counts only: no advisory text, number, vendor or product name.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote seven hypotheses and the counting rules on 14 December 2026 before analysing any advisory. We had seen the file counts, the structure of two files and that each has a revision history. The pre-registration says so.</li>
+          <li>Copied CISA's public CSAF repository with git and read all 4,036 advisory files in it. No website was contacted for this case.</li>
+          <li>For each advisory took the release date, the revision history, the vendors, the CVSS scores, the remediation categories, the weakness (CWE) of each vulnerability, the sectors and whether researchers were credited.</li>
+          <li>Counted revisions two ways: as pre-registered, and after finding that conversion entries inflate the count, without them. Both are reported.</li>
+          <li>Compared the earlier and later years, and measured how concentrated advisories are among vendors, without naming any.</li>
+          <li>Found after the first run that a conversion entry is counted as a revision, that no file has a CVSS v4 score field, and that republications explain 2026; all three are reported as changes or post hoc.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>The repository holds 4,036 advisories (3,842 ICS, 194 medical device), released from 2010 to 14 December 2026, with 15,673 vulnerability entries. Volume has roughly doubled since 2020 (248 advisories, 689 entries) to 477 advisories and 2,976 entries so far in 2026.</p></li>
+          <li><span class="mono f__no">F-02</span><p>Counted as pre-registered, 1,804 advisories (44.7%) have been revised. But 569 of those have only a later entry recording that CISA converted an old advisory into CSAF in 2025. Without conversions, 1,235 (30.6%; 95% range 29.2% to 32.0%) have a genuine revision.</p></li>
+          <li><span class="mono f__no">F-03</span><p>When a genuine revision comes, it comes after a median of 56 days (quartiles 16 and 210). 482 of 1,235 come within 30 days; 213 take more than a year.</p></li>
+          <li><span class="mono f__no">F-04</span><p>Republications drive 2026. The revision history of 260 of the 477 advisories released in 2026 (54.5%) mentions a republication, against 7 of 391 in 2023. 206 of the 238 revised 2026 advisories are republications; without them 14.7% were revised.</p></li>
+          <li><span class="mono f__no">F-05</span><p>Eight vendors account for half of all advisories, and one vendor appears in 1,079 of the 4,036 (26.7%). The ten largest appear in 53.3%. At the other end, 629 of 895 vendor names appear in one advisory.</p></li>
+          <li><span class="mono f__no">F-06</span><p>Severity is steady: the median top CVSS v3 score is 7.5 for 2016 to 2019 and 7.8 for 2023 to 2026. 29.8% of recent advisories have a critical score (9.0 or more).</p></li>
+          <li><span class="mono f__no">F-07</span><p>No file has a CVSS v4 score field, although 761 of 1,409 advisories from 2024 (54%) quote a v4 vector in their text, and 315 of 477 in 2026 (66.0%).</p></li>
+          <li><span class="mono f__no">F-08</span><p>190 of 1,800 advisories since 2023 (10.6%) say no fix is available or none is planned. Out-of-bounds and other memory errors make up about 27% of weakness entries and improper input validation 13.4%.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This reads CISA's structured record, not the advisories' prose.</strong> Older advisories were converted into the format after the fact, and CISA says the conversion may contain errors. A count of advisories says nothing about how secure any vendor is, and no vendor is named. Neither CISA nor any vendor was asked.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>The pre-registered measure of revision counts any history entry after the first. The first run showed 100% of the 2010 to 2016 advisories as revised, which is not plausible. The cause is that CISA's 2025 conversion added a history entry ("converted into a CSAF") to 569 advisories that otherwise never changed. We keep the pre-registered measure and score H1 on it, and add the measure without conversion entries, labelled as a change made after seeing results.</li>
+          <li>H3 asked whether 2026 advisories carry a CVSS v4 score. On the definition we wrote (a score field) the answer is none of 477, so it is scored as missed. The v4 vectors do appear in the text of the advisories, 315 of 477 in 2026, which we found by a search added after the first run. The finding is about the structured data, not about what CISA publishes on its web pages, which we did not read.</li>
+          <li>H2 (the two records of revision agree for at least 95%) is met at 99.7%, but it is met by construction: the current release date equals the date of the last history entry in 4,033 of 4,036 files. It says the file is internally consistent, not that CISA's records of change are complete. Case 0530 found that on the web pages the two records disagree for 21% of advisories.</li>
+          <li>The republication count is based on the word "republication" in a history entry. CISA may describe republications differently in some entries, so 260 is a lower bound for 2026.</li>
+          <li>Vendor names are counted as written. The same company under two spellings counts as two, so the concentration figures are, if anything, understated.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Advisories and vulnerabilities have grown, and half were converted after the fact</h3><a href="/img/cases/ics/c01_volume.png"><img src="/img/cases/ics/c01_volume.png" alt="Advisories and vulnerabilities have grown, and half were converted after the fact" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, advisories by year of release. Dark: written in the format. Grey: converted into it by CISA later. Right, vulnerability entries (CVEs) listed in the advisories released that year. 2026 runs to 14 December.<span class="nums"><b>Numbers.</b> Advisories by year (total / converted): 2010: 6 / 6; 2011: 47 / 46; 2012: 79 / 78; 2013: 80 / 80; 2014: 95 / 95; 2015: 137 / 136; 2016: 128 / 128; 2017: 187 / 176; 2018: 222 / 182; 2019: 226 / 173; 2020: 248 / 189; 2021: 395 / 254; 2022: 386 / 234; 2023: 391 / 141; 2024: 443 / 0; 2025: 489 / 0; 2026: 477 / 0. Vulnerability entries by year: 2010: 14; 2011: 66; 2012: 157; 2013: 148; 2014: 190; 2015: 213; 2016: 242; 2017: 361; 2018: 517; 2019: 616; 2020: 689; 2021: 1345; 2022: 1242; 2023: 2009; 2024: 2422; 2025: 2466; 2026: 2976.</span></figcaption></figure>
+        <figure class="datafig"><h3>In 2026 more than half of advisories are republications</h3><a href="/img/cases/ics/c02_republication.png"><img src="/img/cases/ics/c02_republication.png" alt="In 2026 more than half of advisories are republications" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, advisories whose revision history mentions a republication of a vendor's advisory, by year of release. Right, the share revised, for all advisories and without the republications.<span class="nums"><b>Numbers.</b> Advisories mentioning a republication (of total): 2022: 7 of 386; 2023: 7 of 391; 2024: 22 of 443; 2025: 65 of 489; 2026: 260 of 477. Revised share without republications: 2022: 32.5%; 2023: 28.6%; 2024: 28.7%; 2025: 27.4%; 2026: 14.7%.</span></figcaption></figure>
+        <figure class="datafig"><h3>Counted naively, old advisories look fully revised; they were converted</h3><a href="/img/cases/ics/c03_revisions.png"><img src="/img/cases/ics/c03_revisions.png" alt="Counted naively, old advisories look fully revised; they were converted" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, the share of advisories with a later history entry. Dark: a genuine revision. Grey: only the entry recording CISA's conversion. Right, days from release to the first genuine revision, for the 1,235 that have one.<span class="nums"><b>Numbers.</b> Share with a later entry, genuine only (total with a later entry): 2010: 0% (100%); 2011: 2% (100%); 2012: 1% (100%); 2013: 0% (100%); 2014: 0% (100%); 2015: 1% (100%); 2016: 0% (100%); 2017: 24% (24%); 2018: 32% (32%); 2019: 29% (29%); 2020: 27% (27%); 2021: 44% (44%); 2022: 34% (34%); 2023: 30% (30%); 2024: 32% (32%); 2025: 37% (37%); 2026: 50% (50%). Days to first genuine revision: 0-7: 198; 8-30: 284; 31-90: 235; 91-365: 305; over 365: 213.</span></figcaption></figure>
+        <figure class="datafig"><h3>A handful of vendors account for most advisories</h3><a href="/img/cases/ics/c04_vendors.png"><img src="/img/cases/ics/c04_vendors.png" alt="A handful of vendors account for most advisories" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, the share of all advisories that name at least one of the k vendors with the most advisories. Right, the share of each year's advisories naming the single largest vendor and any of the ten largest. No vendor is named.<span class="nums"><b>Numbers.</b> Coverage by the top k vendors: k=1: 26.7%; k=3: 37.3%; k=5: 43.4%; k=8: 50.1%; k=10: 53.3%; k=20: 60.6%; k=40: 67.7%. Top vendor by year: 2013: 17.5%; 2014: 14.7%; 2015: 18.2%; 2016: 18.0%; 2017: 17.1%; 2018: 18.9%; 2019: 24.3%; 2020: 22.6%; 2021: 35.9%; 2022: 35.2%; 2023: 29.7%; 2024: 33.6%; 2025: 27.8%; 2026: 24.7%.</span></figcaption></figure>
+        <figure class="datafig"><h3>Severity is steady, and one advisory in ten has no fix on offer</h3><a href="/img/cases/ics/c05_severity.png"><img src="/img/cases/ics/c05_severity.png" alt="Severity is steady, and one advisory in ten has no fix on offer" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, the share of advisories with a top CVSS v3 score of 9.0 or more, by year of release. Right, the share with a statement that no fix is available or none is planned.<span class="nums"><b>Numbers.</b> Critical share by year: 2016: 28.9%; 2017: 25.3%; 2018: 26.1%; 2019: 25.2%; 2020: 33.1%; 2021: 24.6%; 2022: 26.4%; 2023: 31.2%; 2024: 26.2%; 2025: 27.8%; 2026: 33.8%. No-fix statement share: 2017: 2.1%; 2018: 1.8%; 2019: 4.4%; 2020: 4.8%; 2021: 8.4%; 2022: 11.7%; 2023: 8.7%; 2024: 11.5%; 2025: 10.6%; 2026: 11.1%.</span></figcaption></figure>
+        <figure class="datafig"><h3>Input validation and memory errors dominate the weaknesses</h3><a href="/img/cases/ics/c06_weaknesses.png"><img src="/img/cases/ics/c06_weaknesses.png" alt="Input validation and memory errors dominate the weaknesses" loading="lazy"></a><figcaption><b>Plain-language read.</b> The ten most common weakness types (CWE) as a share of all 15,673 vulnerability entries. Red: memory-safety types.<span class="nums"><b>Numbers.</b> Top ten weakness types by share of entries: CWE-20: 13.4%; CWE-787: 4.5%; CWE-125: 4.4%; CWE-416: 3.8%; CWE-476: 3.0%; CWE-121: 2.9%; CWE-79: 2.6%; CWE-119: 2.3%; CWE-306: 2.0%; CWE-22: 2.0%. Ten together: 41.0%. Memory-safety group (15 ids, post hoc): 27.1%.</span></figcaption></figure>
+        <h2>The seven hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before analysing any advisory. Five were met and two missed. The <a href="/downloads/ICS-advisories-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. At least 25% of advisories have been revised (history)</td><td>44.7% (1,804 of 4,036); 30.6% without conversion entries</td><td>Yes</td></tr><tr><td>H2. The two records of revision agree for at least 95%</td><td>99.7% (4,025 of 4,036), by construction</td><td>Yes</td></tr><tr><td>H3. At least 50% of 2026 advisories carry a CVSS v4 score</td><td>0 of 477 score fields (vector in the text: 315)</td><td>No</td></tr><tr><td>H4. Median top v3 score for 2023 to 2026 within 0.5 of 2016 to 2019</td><td>7.8 against 7.5</td><td>Yes</td></tr><tr><td>H5. At least 10% of advisories since 2023 have a no-fix statement</td><td>10.6% (190 of 1,800)</td><td>Yes</td></tr><tr><td>H6. The ten largest vendors appear in at least 30% of advisories</td><td>53.3%</td><td>Yes</td></tr><tr><td>H7. The ten most common weaknesses are at least 50% of entries</td><td>41.0%</td><td>No</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: What CISA&#x27;s industrial control system advisories say">
+          <source src="/downloads/ICS-advisories-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/ICS-advisories-evidence-file-film-720p.mp4">Download the film (MP4, 3.4 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/ICS-advisories-evidence-file.pdf"><span>Download the PDF (11 pages, 839 KB)</span></a> <a class="btn btn--ghost" href="/downloads/ICS-advisories-evidence-file-web.html"><span>Web report (1.0 MB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/ICS-advisories-evidence-file-film.mp4"><span>Film, 1080p (3.9 MB)</span></a> <a class="btn btn--ghost" href="/downloads/ICS-advisories-evidence-file-data.zip"><span>Data tables and corrections log (5 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 11-page report, seven pre-registered hypotheses scored (five met, two missed), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>These advisories tell the operators of power, water and hospitals what to patch. We measured how they are made and how they change.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
