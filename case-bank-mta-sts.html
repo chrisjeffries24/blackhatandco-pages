@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Bank Email Transport Security: 2.2% of Bank Mail Domains Publish MTA-STS, 0.2% DANE, 73.5% Enforce DMARC | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We read the public DNS of 3,921 US bank website domains that take email: how many publish MTA-STS, TLS-RPT or DANE records, and how that varies by size, mail host and state.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-bank-mta-sts.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="US Bank Email Transport Security: 2.2% of Bank Mail Domains Publish MTA-STS, 0.2% DANE, 73.5% Enforce DMARC | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We read the public DNS of 3,921 US bank website domains that take email: how many publish MTA-STS, TLS-RPT or DANE records, and how that varies by size, mail host and state.">
+<meta property="og:url" content="https://blackhatandco.com/case-bank-mta-sts.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/bank-mta-sts-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US Bank Email Transport Security: 2.2% of Bank Mail Domains Publish MTA-STS, 0.2% DANE, 73.5% Enforce DMARC | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We read the public DNS of 3,921 US bank website domains that take email: how many publish MTA-STS, TLS-RPT or DANE records, and how that varies by size, mail host and state.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/bank-mta-sts-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0534 — Exposure &middot; bank email</p>
+      <h1 id="csTitle" class="h1 h1--long">Only 2.2% of the 3,921 FDIC-listed bank website domains that take email publish MTA-STS and 0.2% DANE, though 73.5% enforce DMARC.<br><span class="red">The 85 that publish MTA-STS almost all enforce DMARC (99%), and adoption is highest for banks of $1 billion to $10 billion (4.5%), not the largest.</span></h1>
+      <p class="lede">Most bank mail travels between servers that encrypt the link only if both sides choose to, and an attacker in the path can strip that encryption. Two public DNS records, MTA-STS and DANE, let a bank say that mail sent to it must use authenticated encryption, and a third, TLS-RPT, asks senders to report failures. We took the FDIC's public list of active banks, read each website's domain, and asked public DNS what it publishes. Of 3,921 bank domains that take email, 2.2% publish MTA-STS, 3.0% TLS-RPT and 0.2% DANE.</p>
+      <figure class="cs-cover"><img src="/img/cases/bank-mta-sts.jpg" alt="A 1920 black and white photograph of a two-storey stone bank building on a street corner, with old cars parked along the kerb and a pedestrian blurred in the foreground"><figcaption class="credit mono">Photo: National Photo Company Collection, 1920, Library of Congress, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Liberty_Nat._Bank,_exterior_LCCN2016851676.jpg" rel="noopener">Wikimedia Commons</a>, cropped. A building photographed more than a century ago, shown for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The website domains of active FDIC-listed US banks that give a website address. No bank, holding company or domain is named.</dd></div>
+          <div><dt>What</dt><dd>Whether each domain publishes MTA-STS, TLS-RPT or DANE records, the public signals that a bank asks other mail servers to deliver to it over authenticated encryption, and how that differs by size, mail host and state.</dd></div>
+          <div><dt>When</dt><dd>Public DNS asked on 15 December 2026; FDIC data as of the 30 September 2026 report date.</dd></div>
+          <div><dt>Where</dt><dd>The FDIC BankFind list and public DNS resolvers. No mail server and no bank website was contacted.</dd></div>
+          <div><dt>Why it matters</dt><dd>A bank's email carries account and payment details between servers, and a network attacker can force plain-text delivery unless the receiving domain says otherwise.</dd></div>
+          <div><dt>How we know</dt><dd>Nine hypotheses and the counting rules were written before any DNS question was asked. We publish totals only.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>2.2%</strong><span>of 3,921 bank mail domains publish MTA-STS</span></li>
+          <li><strong>0.2%</strong><span>publish DANE records at their mail hosts</span></li>
+          <li><strong>73.5%</strong><span>enforce DMARC</span></li>
+          <li><strong>99%</strong><span>of the 85 MTA-STS publishers enforce DMARC</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 15 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by any bank; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">Cases 0512, 0532 and 0533 measured whether domains ask receivers to refuse forged mail. This case measures the other side: whether a bank asks senders to use authenticated encryption when delivering mail to it. We wrote nine hypotheses and the counting rules before asking any DNS question, having seen only how many banks give a usable website. We then read the public DNS of 4,082 bank website domains and counted. We publish totals only: no bank, domain or person is named.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote nine hypotheses and the counting rules on 15 December 2026 before any DNS question was asked. The only things seen beforehand were counts from the bank list itself, which the pre-registration records.</li>
+          <li>Downloaded the FDIC's public list of 4,193 active institutions and kept the 4,114 that give a usable website; reduced each to its registrable domain: 4,082 distinct domains, of which 20 are shared by two or more institutions.</li>
+          <li>Asked public DNS resolvers five things about each domain: its mail records, its MTA-STS and TLS-RPT records, its DMARC record and DANE (TLSA) records at its first three mail hosts. No mail server and no website was contacted, so we saw the published records, not the policy files or their mode.</li>
+          <li>Counted the 3,921 domains that declare mail by size of bank, mail provider group and state, and compared bank DMARC with hospitals, local government and the federal executive branch.</li>
+          <li>Added three analyses after seeing results, labelled post hoc: counting by the assets behind each domain, how many DMARC-enforcing domains publish MTA-STS, and a look at the mail-provider groups.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>Of 4,082 bank website domains, 3,921 declare mail, and 85 of those (2.2%) publish a valid MTA-STS record, 116 (3.0%) a TLS-RPT record and 9 (0.2%) TLSA records at a mail host.</p></li>
+          <li><span class="mono f__no">F-02</span><p>Banks enforce DMARC far more often: 73.5%, above hospitals (53.3%), local government (40.2%) and below the federal executive branch (93.4%). Counted by the assets behind each domain it is 94%.</p></li>
+          <li><span class="mono f__no">F-03</span><p>MTA-STS adopters are almost all careful elsewhere: 84 of 85 (98.8%) enforce DMARC, against 72.9% of the others. 79 of the 85 also publish TLS-RPT.</p></li>
+          <li><span class="mono f__no">F-04</span><p>Adoption does not rise with size. MTA-STS is at 1.1%, 1.7%, 4.5% and 3.5% across the four size bands, peaking at $1 billion to $10 billion. Counted by assets, only 1% of the assets sit behind a domain with MTA-STS.</p></li>
+          <li><span class="mono f__no">F-05</span><p>Mail host matters at most a little. Domains whose mail goes to the largest provider group (Microsoft, 1,561 domains) adopt at 2.2%; the 40 sending to Google, post hoc, at 12.5%, a range too wide to read much into.</p></li>
+          <li><span class="mono f__no">F-06</span><p>States range from 0.0% to 8.6% (6 of 34 states with 30 or more domains have none), but each rests on 30 to 324 domains and the ranges overlap heavily.</p></li>
+          <li><span class="mono f__no">F-07</span><p>The 9 domains with DANE all use DNSSEC validated answers, and all sit outside the six named mail providers; 27.3% of bank mail domains answer with DNSSEC validated data at all.</p></li>
+          <li><span class="mono f__no">F-08</span><p>147 of the 4,082 domains declare no mail and 14 do not resolve; those banks email from another domain, which we cannot see. Seven of nine hypotheses held and two missed.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>No MTA-STS record is not proof that a bank's mail is insecure.</strong> A bank may use other protections, may email from another domain, or may depend on a mail provider that negotiates encryption without MTA-STS. This measures which public records a website domain publishes on one day. No bank is named, and none was asked.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>H4 and H9 missed. We expected the largest banks to adopt MTA-STS at least 15 points more than the smallest (the gap is 2.4 points) and the best and worst states to be at least 10 points apart (8.6 points, with wide ranges). The pre-registered result stands.</li>
+          <li>We read DNS records only. A published MTA-STS record does not show that the policy file is served, or in which mode (testing, enforce or none), and a missing record may be hidden behind a different domain.</li>
+          <li>DANE was checked at the first three mail hosts of each domain only; a domain with more hosts and TLSA at a later one would be missed.</li>
+          <li>The FDIC list gives a website for 98.1% of institutions; the rest are left out. A domain shared by several institutions counts once, sized by its largest.</li>
+          <li>The assets weighting, the DMARC-enforcers cross-check and the provider-group comparison are post hoc.</li>
+          <li>DNS was asked once, on 15 December 2026. A bank that has changed its records since is counted as it was.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Most banks enforce DMARC; almost none publish MTA-STS or DANE</h3><a href="/img/cases/bank/c01_adoption.png"><img src="/img/cases/bank/c01_adoption.png" alt="Most banks enforce DMARC; almost none publish MTA-STS or DANE" loading="lazy"></a><figcaption><b>Plain-language read.</b> Share of mail-declaring bank domains that publish each public record. The line is the 95% range. DMARC enforcement is the comparison: it protects against forged mail, while MTA-STS, TLS-RPT and DANE protect delivery to the bank.<span class="nums"><b>Numbers.</b> 3,921 mail-declaring domains; MTA-STS 85, TLS-RPT 116, DANE 9, DMARC enforcing 2,881, DNSSEC validated MX answer 1,069.</span></figcaption></figure>
+        <figure class="datafig"><h3>Adoption peaks at mid-sized banks, not the largest</h3><a href="/img/cases/bank/c02_size.png"><img src="/img/cases/bank/c02_size.png" alt="Adoption peaks at mid-sized banks, not the largest" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left: share of domains publishing MTA-STS or TLS-RPT by the size of the largest bank on the domain (95% range for MTA-STS). Right: share enforcing DMARC. n under each bar.<span class="nums"><b>Numbers.</b> Size bands from FDIC total assets at the 30 September 2026 report date. under $250 million 1,367, MTA-STS 1.1%, DMARC 63.6%; $250 million to $1 billion 1,574, MTA-STS 1.7%, DMARC 76.4%; $1 billion to $10 billion 838, MTA-STS 4.5%, DMARC 82.3%; $10 billion or more 142, MTA-STS 3.5%, DMARC 83.8%.</span></figcaption></figure>
+        <figure class="datafig"><h3>Where the mail goes makes little difference, except a small Google group</h3><a href="/img/cases/bank/c03_provider.png"><img src="/img/cases/bank/c03_provider.png" alt="Where the mail goes makes little difference, except a small Google group" loading="lazy"></a><figcaption><b>Plain-language read.</b> Share of domains publishing MTA-STS, by the provider group of the domain's lowest-preference mail host. The dot is the share and the bar the 95% range. Post hoc.<span class="nums"><b>Numbers.</b> Provider group from the registrable domain of the first MX host; groups: Microsoft 1,561, 2.2%; Proofpoint 702, 1.6%; Barracuda 353, 1.1%; Mimecast 275, 4.7%; Cisco 76, 0.0%; Google 40, 12.5%; Other 914, 1.9%.</span></figcaption></figure>
+        <figure class="datafig"><h3>State figures are low and the ranges overlap</h3><a href="/img/cases/bank/c04_states.png"><img src="/img/cases/bank/c04_states.png" alt="State figures are low and the ranges overlap" loading="lazy"></a><figcaption><b>Plain-language read.</b> The share of each state's bank mail domains that publish MTA-STS, for the 34 states with at least 30 of them. The grey bar is the 95% range; the line is the all-bank figure of 2.2%.<span class="nums"><b>Numbers.</b> Highest North Carolina 8.6% (n=35); 6 states at zero; 34 states shown, 20 hidden for having fewer than 30 mail domains.</span></figcaption></figure>
+        <figure class="datafig"><h3>Banks lead hospitals and local government on DMARC, behind the federal government</h3><a href="/img/cases/bank/c05_ladder.png"><img src="/img/cases/bank/c05_ladder.png" alt="Banks lead hospitals and local government on DMARC, behind the federal government" loading="lazy"></a><figcaption><b>Plain-language read.</b> The share of mail domains that reject or quarantine, for banks (this case), hospitals (case 0533), local government (case 0532) and the US federal executive branch (case 0512).<span class="nums"><b>Numbers.</b> Banks 73.5% (3,921 domains); hospitals 53.3%; counties 46.5%; all local government 40.2%; cities 38.3%; federal 93.4%. Banks counted by assets: 94.0%.</span></figcaption></figure>
+        <h2>The nine hypotheses and how they came out</h2>
+        <p>Written on 15 December 2026, before any DNS question was asked. Seven were met and two missed. The <a href="/downloads/Bank-email-transport-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Fewer than 10% publish a valid MTA-STS record</td><td>2.2% (85 of 3,921)</td><td>Yes</td></tr><tr><td>H2. Fewer than 10% publish a valid TLS-RPT record</td><td>3.0% (116)</td><td>Yes</td></tr><tr><td>H3. At least 50% of MTA-STS domains also publish TLS-RPT</td><td>92.9% (79 of 85)</td><td>Yes</td></tr><tr><td>H4. $10bn+ banks at least 15 points above under-$250m in MTA-STS</td><td>3.5% against 1.1%: 2.4 points</td><td>No</td></tr><tr><td>H5. Fewer than 3% have DANE at an MX host</td><td>0.2% (9)</td><td>Yes</td></tr><tr><td>H6. At least 60% enforce DMARC</td><td>73.5%</td><td>Yes</td></tr><tr><td>H7. MTA-STS publishers enforce DMARC 20+ points more often</td><td>98.8% against 72.9%: 25.9 points</td><td>Yes</td></tr><tr><td>H8. Largest named provider group holds at least 30%</td><td>Microsoft group 39.8%</td><td>Yes</td></tr><tr><td>H9. Best and worst state at least 10 points apart in MTA-STS</td><td>North Carolina 8.6% against 0.0% in 6 states: 8.6 points</td><td>No</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: Email transport security of US bank website domains">
+          <source src="/downloads/Bank-email-transport-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Bank-email-transport-evidence-file-film-720p.mp4">Download the film (MP4, 3.4 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Bank-email-transport-evidence-file.pdf"><span>Download the PDF (10 pages, 702 KB)</span></a> <a class="btn btn--ghost" href="/downloads/Bank-email-transport-evidence-file-web.html"><span>Web report (798 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/Bank-email-transport-evidence-file-film.mp4"><span>Film, 1080p (3.8 MB)</span></a> <a class="btn btn--ghost" href="/downloads/Bank-email-transport-evidence-file-data.zip"><span>Data tables and corrections log (5 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 10-page report, nine pre-registered hypotheses scored (seven met, two missed), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Bank security teams have to choose which mail protections to adopt next. We measured how many already publish the public signals for authenticated, encrypted delivery.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
