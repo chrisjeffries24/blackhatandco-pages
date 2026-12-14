@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPSS Before KEV: A Month Before CISA Listed Them as Exploited, Only 22% of 302 Vulnerabilities Scored 10% or More and Half Had No Score | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We read 360 daily EPSS files and CISA&#x27;s Known Exploited Vulnerabilities catalogue to see what EPSS said about 302 vulnerabilities thirty days and one day before they were listed.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-epss-before-kev.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EPSS Before KEV: A Month Before CISA Listed Them as Exploited, Only 22% of 302 Vulnerabilities Scored 10% or More and Half Had No Score | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We read 360 daily EPSS files and CISA&#x27;s Known Exploited Vulnerabilities catalogue to see what EPSS said about 302 vulnerabilities thirty days and one day before they were listed.">
+<meta property="og:url" content="https://blackhatandco.com/case-epss-before-kev.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/epss-before-kev-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EPSS Before KEV: A Month Before CISA Listed Them as Exploited, Only 22% of 302 Vulnerabilities Scored 10% or More and Half Had No Score | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We read 360 daily EPSS files and CISA&#x27;s Known Exploited Vulnerabilities catalogue to see what EPSS said about 302 vulnerabilities thirty days and one day before they were listed.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/epss-before-kev-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0527 — Threat data &middot; vulnerability prioritisation</p>
+      <h1 id="csTitle" class="h1 h1--long">A month before CISA listed them as exploited, only 22% of 302 vulnerabilities had an EPSS score of 10% or more.<br><span class="red">Half had no EPSS score yet. Even the day before listing, only 26% were at 10% or more.</span></h1>
+      <p class="lede">CISA's Known Exploited Vulnerabilities (KEV) catalogue lists flaws it has evidence are being exploited. EPSS gives every published CVE a daily score for the chance that exploitation is seen in the next 30 days. For the 302 catalogue entries listed between April 2025 and mid-June 2026, we read the EPSS file from 30 days before listing. 66 (21.9%) scored 0.10 or more; 154 (51.0%) were not in the file yet. By the day before listing, 79 (26.2%) scored 0.10 or more.</p>
+      <figure class="cs-cover"><img src="/img/cases/epss-before-kev.jpg" alt="A white weather-radar dome on a steel tower at the left of the frame against a dusk sky with glowing orange and grey clouds"><figcaption class="credit mono">Photo: Famartin, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:2019-08-15_20_02_47_Mammatus_clouds_near_sunset_at_the_WSR-88D_NEXRAD_Radar_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg" rel="noopener">Wikimedia Commons</a>, cropped. A weather radar, shown for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>FIRST's EPSS (scores made by Empirical Security) and CISA's Known Exploited Vulnerabilities catalogue. No company, product vendor or person is named.</dd></div>
+          <div><dt>What</dt><dd>The EPSS score each catalogue vulnerability had 30 days and 1 day before CISA listed it, and how many a 10% cut-off would have caught.</dd></div>
+          <div><dt>When</dt><dd>302 entries listed from 16 April 2025 to 15 June 2026, all scored by one EPSS model (v2025.03.14). 184 later entries, scored by a newer model, are described separately. Data read on 14 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>Global vulnerability data. The catalogue reflects US federal priorities.</dd></div>
+          <div><dt>Why it matters</dt><dd>Many teams use an EPSS cut-off to decide what to patch first. We measured what that rule would have caught, a month ahead, among vulnerabilities that later proved to be exploited.</dd></div>
+          <div><dt>How we know</dt><dd>Both sources are public: 360 daily EPSS files and the catalogue itself. We wrote the hypotheses before looking up a single score.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>21.9%</strong><span>of 302 listed vulnerabilities scored 0.10 or more in EPSS 30 days before listing</span></li>
+          <li><strong>51.0%</strong><span>(154) were not in the EPSS file yet, because the CVE was new</span></li>
+          <li><strong>26.2%</strong><span>scored 0.10 or more the day before listing</span></li>
+          <li><strong>71% vs 24%</strong><span>of scored entries at 0.10 or more, CVEs 3+ years old against 0 to 1 years old</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by FIRST, Empirical Security or CISA; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">Security teams often patch by EPSS, using a cut-off such as 10%. The catalogue of known-exploited vulnerabilities is the opposite kind of evidence: things already being exploited. Put together, they show what a score said before the evidence arrived. We wrote six hypotheses before looking up any score, using only the file layout, file headers for three days and the size of the catalogue.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote six hypotheses and the counting rules on 14 December 2026, before looking up the EPSS score of any listed vulnerability. We had seen only the file layout, the header of three daily files (which showed the EPSS model changed twice) and the size of each file.</li>
+          <li>Read CISA's catalogue (1,826 entries, version 2026.12.11, public domain) and took the 507 entries listed on or after 14 April 2025.</li>
+          <li>Downloaded the 360 EPSS daily files for the days 30 and 1 before each listing (FIRST publishes them freely and asks for attribution). Each file was read once; we kept only the rows for catalogue CVEs and whole-file counts.</li>
+          <li>Read each file's model version. 302 entries had both files under one model (v2025.03.14) and form the main set. 21 listed in mid-June to mid-July 2026 had files under two models and are excluded. 184 listed later fall under a newer model and are described separately.</li>
+          <li>Counted how many scored 0.10 or more at each lead, how many were not in the file, and the split by age of the CVE, by quarter and by cut-off.</li>
+          <li>Checked that every entry still missing a score the day before listing is in the latest EPSS file (all 73 are).</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>66 of 302 listed vulnerabilities (21.9%, 95% range 17.6% to 26.9%, added post hoc) had an EPSS of 0.10 or more 30 days before CISA listed them. 154 (51.0%) had no score because the CVE was not in the file yet.</p></li>
+          <li><span class="mono f__no">F-02</span><p>Among the 148 that did have a score, 66 (44.6%) were at 0.10 or more and 71 (48.0%) were in the top tenth of all scored CVEs. The median was 0.035. The other half sat low: 61 were under 0.01.</p></li>
+          <li><span class="mono f__no">F-03</span><p>The day before listing, 79 of 302 (26.2%) were at 0.10 or more. Among scored entries the share moved from 44.6% to 48.0%, a rise of 3.4 points; we had expected at least 10. Of the 81 that gained a score in the last 30 days, only 8 reached 0.10.</p></li>
+          <li><span class="mono f__no">F-04</span><p>73 entries (24.2%) still had no EPSS score the day before listing. All 73 are in today's file. We cannot say when they were added.</p></li>
+          <li><span class="mono f__no">F-05</span><p>Age matters, and opposite to our guess. Old CVEs (3 or more years since the CVE number's year) scored high: 71.4% of 56 at 0.10 or more, median 0.57. Recent ones (0 or 1 year) did not: 24.0% of the 75 scored, median 0.003, and 154 of the 229 had no score.</p></li>
+          <li><span class="mono f__no">F-06</span><p>The share at 0.10 or more was 6.2 times the share across all scored CVEs (7.2%), not the 10 times we had set as a mark of a clearly informative signal. A cut-off of 0.05 would have caught 48.6% of scored entries, 0.20 would have caught 39.2% and 0.50 would have caught 31.1%.</p></li>
+          <li><span class="mono f__no">F-07</span><p>The pattern was steady: 19.7% to 24.2% of entries per quarter were at 0.10 or more 30 days before listing. For 184 later entries scored by a newer EPSS model, 14 (7.6%) were at 0.10 or more and 130 (70.7%) had no score; that model scores lower overall and these figures are not comparable.</p></li>
+          <li><span class="mono f__no">F-08</span><p>In plain terms: a team working only from an EPSS cut-off of 10% would have been warned a month early of about one in five of these vulnerabilities.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This does not show that EPSS is wrong.</strong> EPSS estimates the chance of exploitation activity seen by FIRST's data partners over the next 30 days; CISA's list records its own evidence and has a US federal focus. FIRST says there is no universal cut-off, and 0.10 is only a figure often quoted. A low score a month before listing can be a fair estimate for a vulnerability that was then exploited later, and the first month of a CVE's life is one in which no model has much to go on.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>A first download was interrupted after 43 EPSS files. We ran the analysis on that partial set (55 entries, 25 scored) to test the script before the download was resumed and completed (360 files). No definition or hypothesis was changed after that look; every number in this file is from the full run.</li>
+          <li>The pre-registration set aside entries scored under the older model (v2023.03.01) and said the model changed twice in the period. The period we used starts after that change, so none were affected. 21 entries had files under two different models and were excluded as planned.</li>
+          <li>The ransomware-flag hypothesis needed at least 30 scored entries in each group and the flagged group had 10, so it was not tested; the figures are shown as description.</li>
+          <li>Each change is listed in the corrections log inside the data download.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Half the entries had no score a month before listing</h3><a href="/img/cases/epsskev/c01_bands.png"><img src="/img/cases/epsskev/c01_bands.png" alt="Half the entries had no score a month before listing" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar counts the 302 catalogue entries by their EPSS score 30 days before CISA listed them. Red is 0.10 or more.<span class="nums"><b>Numbers.</b> EPSS score 30 days before listing, 302 entries listed 16 April 2025 to 15 June 2026: no score yet 154; under 0.01 61; 0.01 to 0.099 21; 0.10 to 0.499 20; 0.50 or more 46. At 0.10 or more: 66 (21.9%).</span></figcaption></figure>
+        <figure class="datafig"><h3>The day before listing, only 26% were at 10% or more</h3><a href="/img/cases/epsskev/c02_leads.png"><img src="/img/cases/epsskev/c02_leads.png" alt="The day before listing, only 26% were at 10% or more" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each line is the share of the 302 entries at or above a given EPSS score. The grey line is 30 days before listing, the red line is the day before. Entries with no score count as below.<span class="nums"><b>Numbers.</b> Share of 302 entries at or above each score, 30 days before / 1 day before: 0.001: 39.7% / 56.0%; 0.005: 31.1% / 40.4%; 0.01: 28.8% / 36.8%; 0.02: 25.8% / 33.8%; 0.05: 23.8% / 29.5%; 0.1: 21.9% / 26.2%; 0.2: 19.2% / 21.5%; 0.3: 18.2% / 19.5%; 0.5: 15.2% / 16.9%; 0.75: 10.3% / 10.9%; 0.9: 5.6% / 5.6%.</span></figcaption></figure>
+        <figure class="datafig"><h3>Old CVEs scored high. New ones mostly had no score yet.</h3><a href="/img/cases/epsskev/c03_age.png"><img src="/img/cases/epsskev/c03_age.png" alt="Old CVEs scored high. New ones mostly had no score yet." loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is one group of the 302 entries, split by the years between the year in the CVE number and the year of listing. Red is 0.10 or more 30 days before listing, dark is a score below 0.10, pale is no score.<span class="nums"><b>Numbers.</b> By age group (n; no score / below 0.10 / 0.10 or more): old (3+ years) (n=56): 0 / 16 / 40; 2 years (n=17): 0 / 9 / 8; recent (0-1 years) (n=229): 154 / 57 / 18.</span></figcaption></figure>
+        <figure class="datafig"><h3>The pattern held in every quarter</h3><a href="/img/cases/epsskev/c04_quarter.png"><img src="/img/cases/epsskev/c04_quarter.png" alt="The pattern held in every quarter" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is one quarter of listing dates. Red is the share of entries at 0.10 or more 30 days before listing, dark is a score below 0.10, pale is no score.<span class="nums"><b>Numbers.</b> By quarter (n; no score / below 0.10 / 0.10 or more): 2025 Q2 (n=52): 29 / 12 / 11; 2025 Q3 (n=51): 27 / 13 / 11; 2025 Q4 (n=62): 28 / 19 / 15; 2026 Q1 (n=71): 34 / 23 / 14; 2026 Q2 (n=66): 36 / 15 / 15.</span></figcaption></figure>
+        <h2>The six hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before any score was looked up. Two were met, three were not, and one could not be tested. The <a href="/downloads/EPSS-before-KEV-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Fewer than 50% of scored entries had EPSS of 0.10 or more 30 days before listing</td><td>44.6% (66 of 148)</td><td>Yes</td></tr><tr><td>H2. The share at 0.10 or more is at least 10 points higher the day before than 30 days before</td><td>44.6% to 48.0%, a rise of 3.4 points</td><td>No</td></tr><tr><td>H3. At least 20% of scored entries were below the 90th percentile 30 days before</td><td>52.0% were below it</td><td>Yes</td></tr><tr><td>H4. Old CVEs have a lower median 30-day score than recent ones</td><td>Old 0.567 against recent 0.0033, the opposite of our guess</td><td>No</td></tr><tr><td>H5. The share at the cut-off is at least 10 times the share across all scored CVEs</td><td>6.2 times (44.6% against 7.2%)</td><td>No</td></tr><tr><td>H6. Ransomware-flagged and other entries differ by less than 10 points</td><td>Not tested: only 10 flagged entries had a score (needed 30)</td><td>Not testable</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: EPSS a month before CISA&#x27;s KEV listing">
+          <source src="/downloads/EPSS-before-KEV-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/EPSS-before-KEV-evidence-file-film-720p.mp4">Download the film (MP4, 3.0 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/EPSS-before-KEV-evidence-file.pdf"><span>Download the PDF (9 pages, 468 KB)</span></a> <a class="btn btn--ghost" href="/downloads/EPSS-before-KEV-evidence-file-web.html"><span>Web report (515 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/EPSS-before-KEV-evidence-file-film.mp4"><span>Film, 1080p (3.4 MB)</span></a> <a class="btn btn--ghost" href="/downloads/EPSS-before-KEV-evidence-file-data.zip"><span>Data tables and corrections log (4 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, six pre-registered hypotheses scored (two met, three not met, one not testable), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Teams patch by prediction scores. We check what the score said about vulnerabilities that later turned out to be exploited.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
