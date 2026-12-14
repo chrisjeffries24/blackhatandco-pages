@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVD Score Lag: Until 2023 Nearly Every New CVE Was Analysed Within 30 Days, for 2024 and 2025 Only 35% and 37%, and 100,576 Are Still Waiting | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We read the NVD records of 259,396 CVEs published from 2022 to December 2026 and measured how long each waited for NVD analysis, and how many are still waiting.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-nvd-score-lag.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NVD Score Lag: Until 2023 Nearly Every New CVE Was Analysed Within 30 Days, for 2024 and 2025 Only 35% and 37%, and 100,576 Are Still Waiting | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We read the NVD records of 259,396 CVEs published from 2022 to December 2026 and measured how long each waited for NVD analysis, and how many are still waiting.">
+<meta property="og:url" content="https://blackhatandco.com/case-nvd-score-lag.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/nvd-score-lag-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NVD Score Lag: Until 2023 Nearly Every New CVE Was Analysed Within 30 Days, for 2024 and 2025 Only 35% and 37%, and 100,576 Are Still Waiting | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We read the NVD records of 259,396 CVEs published from 2022 to December 2026 and measured how long each waited for NVD analysis, and how many are still waiting.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/nvd-score-lag-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0528 — Threat data &middot; vulnerability databases</p>
+      <h1 id="csTitle" class="h1 h1--long">Until 2023 the NVD analysed new CVEs within 30 days. For 2024 and 2025 it analysed 35% and 37% that fast.<br><span class="red">100,576 of the 259,396 CVEs published since 2022 are still waiting, and 70,745 of them are marked as not scheduled.</span></h1>
+      <p class="lede">The National Vulnerability Database (NVD) adds a severity score, a weakness type and affected-product data to each CVE after publication, and records that step as an Initial Analysis. For the 53,889 CVEs published in 2022 and 2023, all but 10 got it within 30 days, with a median wait of about six days. For 2024 it was 35.0% and for 2025 37.4%. On 14 December 2026, 100,576 CVEs (38.8%) published since 2022 had never had one. Most of them carry a severity score from the organisation that published the CVE.</p>
+      <figure class="cs-cover"><img src="/img/cases/nvd-score-lag.jpg" alt="Close view of the legs and shoes of several people standing in a loose queue on a hard floor, with suitcases at the edges of the frame"><figcaption class="credit mono">Photo: W.carter, CC0, via <a href="https://commons.wikimedia.org/wiki/File:People_waiting_in_line_at_Stena_Line_ferry_terminal,_Frederikshavn.jpg" rel="noopener">Wikimedia Commons</a>, cropped. People waiting at a ferry terminal, shown for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The US National Vulnerability Database, run by NIST, and the CVE records it holds. No vendor, product, software maintainer or person is named.</dd></div>
+          <div><dt>What</dt><dd>The time from each CVE's publication to the NVD's first Initial Analysis, and how many CVEs have not had one.</dd></div>
+          <div><dt>When</dt><dd>259,396 CVEs published from 1 January 2022 to 13 December 2026, with the NVD read on 14 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>Global vulnerability records, kept by a US federal institute.</dd></div>
+          <div><dt>Why it matters</dt><dd>Many tools and policies use the NVD's score, weakness type and product data to decide what to fix. We measured how often a record gets them, and how fast.</dd></div>
+          <div><dt>How we know</dt><dd>The data are NIST's public API, read without a key at its public rate limit. We wrote six hypotheses and the counting rules before reading any waiting time.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>99.98%</strong><span>of the 53,889 CVEs published in 2022 and 2023 were analysed within 30 days</span></li>
+          <li><strong>35.0% / 37.4%</strong><span>of 2024 and 2025 CVEs were analysed within 30 days</span></li>
+          <li><strong>100,576</strong><span>CVEs (38.8%) published since 2022 had no Initial Analysis on 14 December 2026</span></li>
+          <li><strong>93.2%</strong><span>of the 92,812 CVEs from 2025 and 2026 still waiting carry a score from another source</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by NIST or CISA; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">The NVD is the place many teams look up a CVE's score, weakness and affected products. It does that work as a separate step after the CVE is published, and records it in each CVE's change history. We measured the gap between the two for every CVE since 2022. We wrote six hypotheses before reading any waiting time, having seen only the layout of the data and, from the API's totals, how many CVEs were published and how many analysis events were logged in a handful of sample quarters.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote six hypotheses and the counting rules on 14 December 2026, before reading the date of any analysis. We had seen the layout of one record and, from the API's totals, event counts for sample quarters, which hinted at a slowdown. The pre-registration says so.</li>
+          <li>Read the NVD's documentation. NIST states its publications are in the public domain, asks users to show the notice "This product uses data from the NVD API but is not endorsed or certified by the NVD." (shown on this page), and sets a public limit of five requests in 30 seconds without a key. We stayed inside it, at one request every 6.5 seconds.</li>
+          <li>Downloaded every CVE record published from 1 January 2022 to 13 December 2026 (268,580 records) in 30-day windows, keeping only the dates, status, source and score types of each, and the change history's Initial Analysis events (160,177).</li>
+          <li>Set aside 9,184 records the CVE Program marks as rejected, leaving 259,396. Measured each CVE's wait from its published time to its first Initial Analysis, and counted every CVE with none on 14 December 2026 as still waiting.</li>
+          <li>Split the results by year and quarter of publication, by the NVD's own status, by whether the CVE carries a score from anyone and whether it is in CISA's Known Exploited Vulnerabilities catalogue.</li>
+          <li>Checked that every one of the 122 download windows returned all the records the API said it held, and read the full history of four CVEs by hand to understand a mismatch (reported below).</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>Until the end of 2023 almost every CVE was analysed within 30 days: 25,066 of 25,073 from 2022 and 28,813 of 28,816 from 2023. The median wait was 6.0 and 6.5 days and the 90th percentile 10 days.</p></li>
+          <li><span class="mono f__no">F-02</span><p>For 2024 CVEs the share analysed within 30 days was 35.0% (13,964 of 39,953; 95% range 34.5% to 35.4%, added post hoc); for 2025, 37.4%; for 2026 CVEs old enough to measure, 39.9%. After a year 67.8% of the 2024 CVEs and 63.9% of those from 2025 had been analysed.</p></li>
+          <li><span class="mono f__no">F-03</span><p>100,576 of 259,396 CVEs (38.8%) had no Initial Analysis on 14 December 2026: 7,764 from 2024 (19.4%), 17,954 from 2025 (37.3%) and 74,858 from 2026 (63.8%, of which 19,784 were under 30 days old).</p></li>
+          <li><span class="mono f__no">F-04</span><p>70,745 of the 100,576 are marked Deferred, the NVD's label for "not currently scheduled for enrichment". That covers 25,702 of the 25,718 still waiting from 2024 and 2025. They are not queued; they are set aside.</p></li>
+          <li><span class="mono f__no">F-05</span><p>The ones that do get analysed take far longer than before. Among analysed CVEs the median wait was 73.9 days for 2024 and 17.3 for 2025, with 90th percentiles of 412.6 and 174.7 days, against about six and ten days before. These medians leave out the CVEs never analysed.</p></li>
+          <li><span class="mono f__no">F-06</span><p>Most waiting CVEs still carry a severity score, from the organisation that published the CVE: 86,472 of the 92,812 waiting from 2025 and 2026 (93.2%). In all, 97.6% of the 259,396 carry a score from someone; the share with a score from the NVD itself fell from 97.2% for 2022 to 58.3% for 2024, 34.8% for 2025 and 13.0% for 2026.</p></li>
+          <li><span class="mono f__no">F-07</span><p>Volume rose fast, from 25,073 CVEs in 2022 to 117,404 in 2026, and across 19 quarters the share analysed within 30 days fell as quarterly volume rose (rank correlation -0.71). The timing is mixed: the fall began in the first quarter of 2024, when 8,681 CVEs were published, 12% more than the 7,779 of the quarter before, and was steepest in the second, with 11,698 (35% more). We make no claim about the cause.</p></li>
+          <li><span class="mono f__no">F-08</span><p>CVEs in CISA's Known Exploited Vulnerabilities catalogue fared far better: 29 of 620 published since 2024 (4.7%) were still waiting against 49.1% of all other CVEs, and the analysed ones had a median wait of 4.8 days against 9.6.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This is a count of a published process, not a judgement of the people who run it.</strong> The NVD sets its own scope and priorities, and says on its status page that some CVEs are not scheduled for enrichment. We make no claim about its staffing, funding or reasons, and we did not ask. A CVE without an NVD analysis is not a CVE without a score: most carry one from the organisation that published them. This product uses data from the NVD API but is not endorsed or certified by the NVD.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>The pre-registration was written after we had seen, from the API's totals, how many analysis events were logged in a few sample quarters. They suggested a slowdown, so the hypotheses were not blind to the direction. We said so in the pre-registration, before reading any waiting time. All six were met, and they were not hard to meet.</li>
+          <li>We asked the API for Initial Analysis events only, but it also returned 4,059 events of other kinds (mostly records modified or received). We kept only the 160,177 Initial Analysis events.</li>
+          <li>4,495 CVEs show the status Analyzed or Modified but have no Initial Analysis event. We read the full history of four by hand: each had changes to its record, such as added SSVC data and new references, and none had an NVD analysis. We kept the rule as written and count them as waiting. Treating them as analysed would lower the waiting total from 100,576 to 96,081.</li>
+          <li>Events dated 14 December 2026 were not read, because the last download window ended at midnight on the 13th. Any CVE analysed that day counts as waiting.</li>
+          <li>Each change is listed in the corrections log inside the data download.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Nearly all CVEs were analysed within 30 days until 2023. Then it fell to about a third.</h3><a href="/img/cases/nvdlag/c01_cohorts.png"><img src="/img/cases/nvdlag/c01_cohorts.png" alt="Nearly all CVEs were analysed within 30 days until 2023. Then it fell to about a third." loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is one year of CVE publication. Dark is analysed within 30 days, pale is analysed later, red is still waiting on 14 December 2026.<span class="nums"><b>Numbers.</b> By year published (CVEs; analysed within 30 days / analysed later / still waiting): 2022 (n=25073): 25066 / 7 / 0; 2023 (n=28816): 28813 / 3 / 0; 2024 (n=39953): 13964 / 18225 / 7764; 2025 (n=48150): 18003 / 12193 / 17954; 2026 (n=117404): 39564 / 2982 / 74858.</span></figcaption></figure>
+        <figure class="datafig"><h3>The wait stretched from days to months, and for many it never ended</h3><a href="/img/cases/nvdlag/c02_curves.png"><img src="/img/cases/nvdlag/c02_curves.png" alt="The wait stretched from days to months, and for many it never ended" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each line is the share of a year's CVEs analysed within a given number of days of publication. Only CVEs old enough to have had that many days are counted.<span class="nums"><b>Numbers.</b> Share analysed within N days, 2022: 6.8%@1d, 63.6%@7d, 100.0%@30d, 100.0%@90d, 100.0%@365d; 2024: 1.6%@1d, 22.1%@7d, 35.0%@30d, 41.1%@90d, 67.8%@365d; 2025: 1.7%@1d, 20.1%@7d, 37.4%@30d, 46.8%@90d, 63.9%@365d; 2026: 4.7%@1d, 23.3%@7d, 39.9%@30d, 53.5%@90d.</span></figcaption></figure>
+        <figure class="datafig"><h3>From 2024 a growing share of CVEs is still waiting. Much of it is 'not scheduled'.</h3><a href="/img/cases/nvdlag/c03_quarters.png"><img src="/img/cases/nvdlag/c03_quarters.png" alt="From 2024 a growing share of CVEs is still waiting. Much of it is &#x27;not scheduled&#x27;." loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is one quarter of publication. Dark is analysed, red is marked Deferred (not scheduled) and pale red is waiting with another status. The number above is the share still waiting.<span class="nums"><b>Numbers.</b> Share still waiting by quarter published (Deferred / other waiting; CVEs): 2022 Q1: 0.0% / 0.0% (n=6016); 2022 Q2: 0.0% / 0.0% (n=6346); 2022 Q3: 0.0% / 0.0% (n=6483); 2022 Q4: 0.0% / 0.0% (n=6228); 2023 Q1: 0.0% / 0.0% (n=6975); 2023 Q2: 0.0% / 0.0% (n=7132); 2023 Q3: 0.0% / 0.0% (n=6930); 2023 Q4: 0.0% / 0.0% (n=7779); 2024 Q1: 6.8% / 0.0% (n=8681); 2024 Q2: 22.1% / 0.0% (n=11698); 2024 Q3: 13.7% / 0.0% (n=8523); 2024 Q4: 30.9% / 0.0% (n=11051); 2025 Q1: 35.2% / 0.0% (n=11946); 2025 Q2: 35.0% / 0.0% (n=11695); 2025 Q3: 34.5% / 0.0% (n=11725); 2025 Q4: 43.9% / 0.0% (n=12784); 2026 Q1: 32.3% / 1.3% (n=15151); 2026 Q2: 36.2% / 4.3% (n=20687); 2026 Q3: 40.1% / 20.8% (n=36947); 2026 Q4: 40.0% / 47.2% (n=44619).</span></figcaption></figure>
+        <figure class="datafig"><h3>CVEs in CISA's exploited list were analysed far more often, and sooner</h3><a href="/img/cases/nvdlag/c04_kev.png"><img src="/img/cases/nvdlag/c04_kev.png" alt="CVEs in CISA&#x27;s exploited list were analysed far more often, and sooner" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, the share of CVEs published since 2024 with no analysis. Right, the median days to analysis among those analysed. Each compares CVEs in CISA's catalogue with all others.<span class="nums"><b>Numbers.</b> CVEs published 2024 to 13 December 2026: in CISA's catalogue 620, waiting 29 (4.7%), median 4.8 days; all others 204887, waiting 100547 (49.1%), median 9.6 days.</span></figcaption></figure>
+        <h2>The six hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before reading any waiting time. All six were met. We set them knowing roughly which way the quarterly totals pointed, so they were not hard to meet. The <a href="/downloads/NVD-score-lag-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. At least 80% of 2022 CVEs were analysed within 30 days</td><td>99.97% (25,066 of 25,073)</td><td>Yes</td></tr><tr><td>H2. The 2024 share analysed within 30 days is at least 20 points below 2022's</td><td>35.0% against 100.0%, 65.0 points lower</td><td>Yes</td></tr><tr><td>H3. At least 25% of 2026 CVEs published by 14 November are still waiting</td><td>57.1% (55,736 of 97,620)</td><td>Yes</td></tr><tr><td>H4. At least half the waiting CVEs from 2025 and 2026 carry a score from another source</td><td>93.2% (86,472 of 92,812)</td><td>Yes</td></tr><tr><td>H5. CISA-catalogue CVEs from 2024 on have a shorter median wait than others</td><td>4.8 days against 9.6 days</td><td>Yes</td></tr><tr><td>H6. Across 19 quarters, volume and the share analysed within 30 days correlate at -0.5 or lower</td><td>Rank correlation -0.71</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: How long a CVE waits for NVD analysis">
+          <source src="/downloads/NVD-score-lag-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/NVD-score-lag-evidence-file-film-720p.mp4">Download the film (MP4, 2.9 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/NVD-score-lag-evidence-file.pdf"><span>Download the PDF (9 pages, 590 KB)</span></a> <a class="btn btn--ghost" href="/downloads/NVD-score-lag-evidence-file-web.html"><span>Web report (677 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/NVD-score-lag-evidence-file-film.mp4"><span>Film, 1080p (3.3 MB)</span></a> <a class="btn btn--ghost" href="/downloads/NVD-score-lag-evidence-file-data.zip"><span>Data tables and corrections log (6 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, six pre-registered hypotheses scored (all six met), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Many teams rely on the NVD's score and product data. We measured how often a new CVE gets them, and how fast.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
