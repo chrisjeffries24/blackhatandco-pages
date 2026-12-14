@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washington Data-Breach Notices: Only 17% Reach the Attorney General Within 30 Days of the Stated Awareness Date, Median 79 Days | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We calculated the days between awareness and notice for 1,287 data-breach notices filed with Washington&#x27;s Attorney General and compared them with the 30-day limit in state law.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-wa-breach-lag.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Washington Data-Breach Notices: Only 17% Reach the Attorney General Within 30 Days of the Stated Awareness Date, Median 79 Days | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We calculated the days between awareness and notice for 1,287 data-breach notices filed with Washington&#x27;s Attorney General and compared them with the 30-day limit in state law.">
+<meta property="og:url" content="https://blackhatandco.com/case-wa-breach-lag.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/wa-breach-lag-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Washington Data-Breach Notices: Only 17% Reach the Attorney General Within 30 Days of the Stated Awareness Date, Median 79 Days | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We calculated the days between awareness and notice for 1,287 data-breach notices filed with Washington&#x27;s Attorney General and compared them with the 30-day limit in state law.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/wa-breach-lag-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0526 — Exposure &middot; breach disclosure</p>
+      <h1 id="csTitle" class="h1 h1--long">Only 17% of data-breach notices reach Washington's Attorney General within 30 days of the organisation saying it became aware.<br><span class="red">The typical notice takes 79 days. The on-time share fell from 36% in 2020 to 8% in 2024.</span></h1>
+      <p class="lede">Washington law says an organisation that notifies more than 500 residents of a data breach must tell the Attorney General no more than 30 days after the breach was discovered. The Attorney General's open-data table records, for each notice, the date the organisation says it became aware and the date the notice was submitted. For 1,287 notices with awareness dates from March 2020 to December 2025, 222 (17.2%) were filed within 30 days. The median was 79 days, and 23% took more than 180 days.</p>
+      <figure class="cs-cover"><img src="/img/cases/wa-breach-lag.jpg" alt="The dome and colonnade of the Legislative Building at the Washington State Capitol in Olympia against a pale blue sky"><figcaption class="credit mono">Photo: OceanLoop, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Dome_of_Legislative_Building,_Washington_State_Capitol,_Olympia,_Washington,_June_23,_2025.jpg" rel="noopener">Wikimedia Commons</a>, cropped. Shown for illustration only: the Legislature is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Organisations that notified the Washington Attorney General of a breach affecting more than 500 Washington residents. No organisation is named and no person is involved.</dd></div>
+          <div><dt>What</dt><dd>The number of days between the date each organisation says it became aware of the breach and the date its notice was submitted, against the 30-day limit in state law.</dd></div>
+          <div><dt>When</dt><dd>Notices whose awareness date falls between 1 March 2020 and 31 December 2025 (1,287 of them), compared with 130 from the two years before the 30-day wording. Table read on 14 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>Washington State. One state, one dataset.</dd></div>
+          <div><dt>Why it matters</dt><dd>The notice is how the state, and in practice the public, learns that residents' personal data was exposed. A long gap is a long time in which people do not know to protect themselves.</dd></div>
+          <div><dt>How we know</dt><dd>The Attorney General's own open-data table. We checked it against the Office's public list on five notices and against its own lag field on every row.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>17.2%</strong><span>of 1,287 notices were filed within 30 days of the stated awareness date</span></li>
+          <li><strong>79 days</strong><span>median time to file; a quarter took 171 days or more</span></li>
+          <li><strong>23%</strong><span>took more than 180 days; 5.6% took more than a year</span></li>
+          <li><strong>36% to 8%</strong><span>share filed on time, notices from 2020 against notices from 2024</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by a lawyer, statistician or the Attorney General's Office; no organisation was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">When a company loses personal data, Washington law gives it 30 days to tell the state Attorney General, and 30 days to tell the people affected. The Attorney General publishes the notices and, in a state open-data table, the dates. Others have published figures from the same table; here we set out the counting rules in advance and show every step. We wrote six hypotheses before calculating a single delay, using only the table's field names, the row counts and the date of the newest filing.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote six hypotheses and the counting rules before any delay was calculated, having seen only field names, two example rows, row counts and counts by year.</li>
+          <li>Read the Attorney General's open-data table (1,723 notices; the portal states no licence, so we cite it and publish totals only). 1,700 have both an awareness date and a submission date; 23 have no awareness date and are left out.</li>
+          <li>Calculated, for each notice, the days from the stated awareness date to the submission date. This matched the table's own lag field on every one of the 1,700 rows.</li>
+          <li>Fixed a main window in advance, notices whose awareness date falls from 1 March 2020 to 31 December 2025 (1,287), because later breaches are still being filed and would look too fast. The 138 notices from 2026 are described separately.</li>
+          <li>Compared with the 130 notices whose awareness date fell in the two years before the 30-day wording took effect, and broke the main window down by year, cause and number of residents affected.</li>
+          <li>Checked five notices against the Attorney General's public list: the submission date, the breach date and the number of residents matched on all five. Counted totals only, and named no organisation.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>222 of 1,287 notices (17.2%, 95% range 15.3% to 19.4%, added post hoc) were filed within 30 days of the stated awareness date. 387 (30.1%) were filed within 45 days.</p></li>
+          <li><span class="mono f__no">F-02</span><p>The median was 79 days. A quarter of notices took 40 days or less, a quarter took 171 days or more, and one in ten took 288 days or more. 585 (45.5%) took more than 90 days, 299 (23.2%) more than 180, and 72 (5.6%) more than a year.</p></li>
+          <li><span class="mono f__no">F-03</span><p>The 30-day wording did not bring notices forward. In the two years before it, 28.5% of notices were filed within 30 days; after it, 17.2% were, 11.3 points lower. The median rose from 48 to 79 days.</p></li>
+          <li><span class="mono f__no">F-04</span><p>The on-time share fell nearly every year: 36.3% for 2020, 18.2%, 14.3%, 12.0%, 7.5% for 2024 and 15.1% for 2025. The median for 2024 was 122 days. The 2020 group includes notices for breaches found as the rule changed.</p></li>
+          <li><span class="mono f__no">F-05</span><p>Cyberattack notices (958) took a median of 83 days and 15.7% were on time. Notices for theft or mistake (58) took 44.5 days and 34.5% were on time. Ransomware, post hoc, is the slowest large group with a median of 97 days.</p></li>
+          <li><span class="mono f__no">F-06</span><p>Size did not help: 19.0% of notices affecting 10,000 or more residents were on time against 17.2% of those affecting fewer than 1,000. We had guessed that large incidents would be slower, and the data do not show it.</p></li>
+          <li><span class="mono f__no">F-07</span><p>The 2026 notices are still arriving. The 138 so far have a median of 68 days and 18.8% on time, but they exclude the breaches that will be filed in the coming months, so they are not comparable.</p></li>
+          <li><span class="mono f__no">F-08</span><p>In plain terms: about four in five notices arrive after the 30-day mark counted from the organisation's own stated awareness date, and the typical one arrives after about eleven weeks.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>Late is not the same as unlawful.</strong> The law counts 30 days from when a breach was <em>discovered</em>; the table records when the organisation says it became <em>aware</em>, which may be earlier. The related consumer-notice clause carries two stated exceptions (a law-enforcement request, and the work of finding the breach's scope and restoring the system), and the table does not say which notices used them. We name no organisation and make no claim about any one.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>The table's own 'year' column carries a 2027 label on 90 rows although the newest filing is dated 1 December 2026. We ignore the column and derive every year from the dates.</li>
+          <li>The pre-registration listed 23 notices with no awareness date; they were excluded as planned, leaving 1,700 usable notices. No hypothesis or definition was changed after the delays were calculated.</li>
+          <li>Each change is listed in the corrections log inside the data download.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Four in five notices arrive after the 30-day line</h3><a href="/img/cases/wabreach/c01_hist.png"><img src="/img/cases/wabreach/c01_hist.png" alt="Four in five notices arrive after the 30-day line" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar counts the notices filed in a 10-day span after the organisation's stated awareness date. The first three bars (dark) are the notices filed within 30 days.<span class="nums"><b>Numbers.</b> Notices by days from awareness to filing, 1,287 notices with awareness dates from 1 March 2020 to 31 December 2025: 1-10 days 22, 11-20 days 36, 21-30 days 164, 31-40 days 106, 41-50 days 110, 51-60 days 105, 61-70 days 58, 71-80 days 48, 81-90 days 53, 91-100 days 47, 101-110 days 37, 111-120 days 37, 121-130 days 28, 131-140 days 21, 141-150 days 26, 151-160 days 23, 161-170 days 41, 171-180 days 26, 181-190 days 27, 191-200 days 22, 201-210 days 13, 211-220 days 16, 221-230 days 21, 231-240 days 17, 241-250 days 11, 251-260 days 10, 261-270 days 11, 271-280 days 9, 281-290 days 18, 291-300 days 12, 301-310 days 9, 311-320 days 2, 321-330 days 10, 331-340 days 7, 341-350 days 5, 351-360 days 5, 361-370 days 7, 371-380 days 7, 381-390 days 5, 391-400 days 7, 401 days or more 48. Within 30 days: 222 (17.2%). Median 79 days.</span></figcaption></figure>
+        <figure class="datafig"><h3>The 30-day wording did not bring filings forward</h3><a href="/img/cases/wabreach/c02_cdf.png"><img src="/img/cases/wabreach/c02_cdf.png" alt="The 30-day wording did not bring filings forward" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each line is the share of notices filed by a given number of days after the stated awareness date. The red line is the main window (1 March 2020 to 31 December 2025); the grey line is the two years before the 30-day wording.<span class="nums"><b>Numbers.</b> Share filed within 30 days: main window 17.2% (n=1287), earlier window 28.5% (n=130). Within 45 days: 30.1% against 48.5%. Median 79 days against 48 days.</span></figcaption></figure>
+        <figure class="datafig"><h3>The on-time share fell from 36% to 8% over four years</h3><a href="/img/cases/wabreach/c03_years.png"><img src="/img/cases/wabreach/c03_years.png" alt="The on-time share fell from 36% to 8% over four years" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is the share of notices filed within 30 days of the stated awareness date, by the year the organisation says it became aware. Under each year are the number of notices and the median days to file.<span class="nums"><b>Numbers.</b> On-time share and median days by awareness year: 2020 36.3% (n=234, median 42.0 days); 2021 18.2% (n=192, median 75.0 days); 2022 14.3% (n=147, median 63 days); 2023 12.0% (n=316, median 84.0 days); 2024 7.5% (n=226, median 122.0 days); 2025 15.1% (n=172, median 99.5 days).</span></figcaption></figure>
+        <figure class="datafig"><h3>Cyberattacks take about twice as long as theft or mistake</h3><a href="/img/cases/wabreach/c04_groups.png"><img src="/img/cases/wabreach/c04_groups.png" alt="Cyberattacks take about twice as long as theft or mistake" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is the median number of days from the stated awareness date to filing, for notices in the main window. Dark bars split by the cause the organisation gave; grey bars split by the number of Washington residents affected.<span class="nums"><b>Numbers.</b> Median days: Cyberattack 83.0 (n=958); Theft or Mistake 44.5 (n=58); Unauthorized Access 80 (n=271); under 1,000 81.0 (n=372); 1,000 to 9,999 88.0 (n=620); 10,000 or more 60.0 (n=290).</span></figcaption></figure>
+        <h2>The six hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before any delay was calculated. Five were met and one was not. The <a href="/downloads/Washington-breach-notice-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Fewer than 60% of notices in the main window are on time</td><td>17.2% are on time</td><td>Yes</td></tr><tr><td>H2. The on-time share is not more than 10 points above the earlier window's</td><td>17.2% against 28.5%, a change of -11.3 points</td><td>Yes</td></tr><tr><td>H3. The 90th-percentile delay is more than 180 days</td><td>288 days</td><td>Yes</td></tr><tr><td>H4. Cyberattack notices have a median at least 7 days longer than theft or mistake</td><td>83 days against 44.5, a difference of 38.5 days</td><td>Yes</td></tr><tr><td>H5. Notices affecting 10,000 or more residents have a lower on-time share than those under 1,000</td><td>19.0% against 17.2%, so the large ones were slightly higher</td><td>No</td></tr><tr><td>H6. Best year's on-time share is at least 20 points above the worst</td><td>2020 36.3% against 2024 7.5%, a gap of 28.8 points</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: Washington data-breach notice timing">
+          <source src="/downloads/Washington-breach-notice-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Washington-breach-notice-evidence-file-film-720p.mp4">Download the film (MP4, 2.9 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Washington-breach-notice-evidence-file.pdf"><span>Download the PDF (9 pages, 538 KB)</span></a> <a class="btn btn--ghost" href="/downloads/Washington-breach-notice-evidence-file-web.html"><span>Web report (606 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/Washington-breach-notice-evidence-file-film.mp4"><span>Film, 1080p (3.3 MB)</span></a> <a class="btn btn--ghost" href="/downloads/Washington-breach-notice-evidence-file-data.zip"><span>Data tables and corrections log (5 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, six pre-registered hypotheses scored (five met, one not), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>A breach notice is how the state, and in practice the public, learns that personal data was exposed. We check how long that takes against what the law says.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not legal advice. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
