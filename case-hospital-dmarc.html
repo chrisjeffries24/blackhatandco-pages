@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Hospital Email Spoofing Protection: 53% of Hospital Website Domains Enforce DMARC, 23% Have No Record | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We read the public DMARC policy of 1,735 US hospital website domains that take email: what share ask receivers to reject or quarantine forged mail, by system size, ownership, type and state.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-hospital-dmarc.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="US Hospital Email Spoofing Protection: 53% of Hospital Website Domains Enforce DMARC, 23% Have No Record | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We read the public DMARC policy of 1,735 US hospital website domains that take email: what share ask receivers to reject or quarantine forged mail, by system size, ownership, type and state.">
+<meta property="og:url" content="https://blackhatandco.com/case-hospital-dmarc.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/hospital-dmarc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US Hospital Email Spoofing Protection: 53% of Hospital Website Domains Enforce DMARC, 23% Have No Record | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We read the public DMARC policy of 1,735 US hospital website domains that take email: what share ask receivers to reject or quarantine forged mail, by system size, ownership, type and state.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/hospital-dmarc-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0533 — Exposure &middot; hospital email</p>
+      <h1 id="csTitle" class="h1 h1--long">53% of the US hospital website domains that take email tell receivers to reject or quarantine forged mail, better than local government's 40%; 23% have no record at all.<br><span class="red">Domains behind five or more hospitals reach 75%, single-site ones 50%, and states range from 32.5% to 75.0%.</span></h1>
+      <p class="lede">In December we counted that only 40% of US city and county .gov domains that take email tell receivers to reject or quarantine forged mail. Hospitals hold data that makes forged mail worth sending, so we asked the same question of them. We took a public list of US hospitals, read the website address each gives, and asked public DNS what each domain publishes. Of 1,735 hospital website domains that take email, 53% enforce. The share climbs with the size of the health system behind the domain, and falls for government-run and critical-access hospitals.</p>
+      <figure class="cs-cover"><img src="/img/cases/hospital-dmarc.jpg" alt="The front of a red-brick hospital building with a white columned entrance, a cupola and a circular fountain in the foreground under a deep blue sky"><figcaption class="credit mono">Photo: Carol M. Highsmith, Library of Congress, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Walter_Reed_Army_Hospital,_Washington,_D.C.,_prior_to_its_closing_in_2011.jpg" rel="noopener">Wikimedia Commons</a>, cropped. A hospital that closed in 2011, shown for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The website domains of US hospitals that give a website address in a public hospital list. No hospital, health system or domain is named.</dd></div>
+          <div><dt>What</dt><dd>Whether each domain publishes a policy telling receivers to reject or quarantine mail that fails a spoofing check, and whether that differs by system size, ownership, type or state.</dd></div>
+          <div><dt>When</dt><dd>Public DNS asked on 14 December 2026; hospital list mostly dated 2024.</dd></div>
+          <div><dt>Where</dt><dd>The HIFLD hospital list, and public DNS resolvers. No mail server and no hospital website was contacted.</dd></div>
+          <div><dt>Why it matters</dt><dd>A hospital's name on a forged message can be used to defraud patients, suppliers and staff, and health-sector security teams have to choose where to help first.</dd></div>
+          <div><dt>How we know</dt><dd>Nine hypotheses and the counting rules were written before any DNS question was asked. We publish totals only.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>53%</strong><span>of 1,735 hospital mail domains enforce</span></li>
+          <li><strong>75% v 50%</strong><span>domains behind 5+ hospitals against single-site</span></li>
+          <li><strong>23%</strong><span>have no DMARC record at all</span></li>
+          <li><strong>42.5 points</strong><span>between the best and worst of 24 states</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by any hospital or health system; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">Case 0532 showed that 40% of US city and county mail domains enforce. This case asks the same of hospitals. We wrote nine hypotheses and the counting rules before asking any DNS question, having seen only how many hospital records give a usable website. We then read the public email policy of 2,719 hospital website domains and counted. We publish totals only: no hospital, system, domain or person is named.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote nine hypotheses and the counting rules on 14 December 2026 before any DNS question was asked. The only things seen beforehand were counts of records with a usable website, which the pre-registration lists.</li>
+          <li>Downloaded the public HIFLD hospital list (8,340 records, mostly dated 2024) and kept the 4,262 open hospital records that give a usable website; set aside 383 on .gov or .mil domains, which case 0512 already covers.</li>
+          <li>Reduced each website to its registrable domain: 2,719 distinct domains. A domain shared by several hospitals counts once.</li>
+          <li>Asked public DNS resolvers three things about each domain: its mail records, its DMARC record and its SPF record. No mail server and no website was contacted.</li>
+          <li>Counted the 1,735 domains that declare mail by policy, system size, hospital type, ownership and state, and compared the pattern with local government and the federal executive branch.</li>
+          <li>Added one analysis after seeing results, labelled post hoc: whether the ownership and type gaps survive among single-site domains only.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>1,735 of the 2,719 hospital website domains declare mail, and 925 of those (53.3%) publish a policy telling receivers to reject or quarantine failing mail. That is above the 40.2% of city and county domains in case 0532 and below the 93.4% of the federal executive branch in case 0512. Counted by hospital rather than by domain, 60.6% of the 2,665 hospital records sit on an enforcing domain.</p></li>
+          <li><span class="mono f__no">F-02</span><p>23.4% of the domains have no DMARC record and 23.0% have one that only asks receivers to watch. 34.5% use the strictest setting, reject.</p></li>
+          <li><span class="mono f__no">F-03</span><p>The bigger the system, the better: 49.8% of domains listed for one hospital enforce, 67.3% for two to four, and 75.0% for five or more.</p></li>
+          <li><span class="mono f__no">F-04</span><p>Government-run hospitals trail: 44.1% against 57.2% for non-profit and 52.7% for proprietary hospitals. Critical-access hospitals reach 47.6% against 57.7% for general acute care.</p></li>
+          <li><span class="mono f__no">F-05</span><p>Allowing for system size does not remove the gap. Post hoc, among domains listed for a single hospital, government-run ones enforce at 40.7%, against 52.3% for non-profit and 51.6% for proprietary.</p></li>
+          <li><span class="mono f__no">F-06</span><p>States differ widely. Among the 24 states with at least 30 mail domains, the share runs from 32.5% (Oklahoma) to 75.0% (Massachusetts), 42.5 points apart, though each state's figure rests on 30 to 146 domains and on which of its hospitals give a website.</p></li>
+          <li><span class="mono f__no">F-07</span><p>31.0% of the website domains do not declare mail at all (842 of 2,719): those hospitals email from another domain, which this method cannot see.</p></li>
+          <li><span class="mono f__no">F-08</span><p>Five of nine hypotheses held and four missed. We expected hospitals to do worse than local government and worse than half; they did better.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>An unprotected domain is not proof that a hospital's mail is being forged.</strong> A hospital may email from a different domain than its website, and a record that says p=none can be a deliberate first step. This measures the policy a website domain publishes on one day. No hospital or health system is named, and none was asked.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>H1, H2, H5 and H7 missed. We expected under half of hospital domains to enforce (53.3%), at least 5 points below local government (they are 13.1 points above it), proprietary domains to beat non-profit ones (they are 4.5 points behind) and at least 25% with no record (23.4%). We report the pre-registered result and do not reword the hypotheses.</li>
+          <li>H8 met only at the threshold: 399 of the 1,330 domains that have a policy record are at p=none, exactly 30.0%.</li>
+          <li>The hospital list is incomplete and uneven. Only 53.5% of the open records give a usable website, and that share runs from 9% of California's records to 100% of Florida's, so hospitals with a website are not a random half. We checked, post hoc, that across the 24 states shown the share of records with a website is unrelated to the state's enforcing share (correlation 0.02).</li>
+          <li>The hospital's website domain is not always the domain its staff email from. Where a domain does not declare mail we leave it out of the headline and count it.</li>
+          <li>The ownership and type comparison after allowing for system size is post hoc: it repeats the comparison among domains listed for one hospital only.</li>
+          <li>DNS was asked once, on 14 December 2026. A hospital that has changed its record since is counted as it was.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>The bigger the system behind a domain, the more enforce</h3><a href="/img/cases/hospital/c01_systems.png"><img src="/img/cases/hospital/c01_systems.png" alt="The bigger the system behind a domain, the more enforce" loading="lazy"></a><figcaption><b>Plain-language read.</b> For each group of hospital mail domains, what they publish. Dark: reject. Grey: quarantine. Light: p=none, which asks receivers to watch but do nothing. Red: no usable record. The number above is the share that reject or quarantine.<span class="nums"><b>Numbers.</b> Domains (enforcing): all 1,735 (53.3%); 1 hospital 1,419 (49.8%); 2 to 4 hospitals 248 (67.3%); 5 or more hospitals 68 (75.0%).</span></figcaption></figure>
+        <figure class="datafig"><h3>Government-run and critical-access hospitals enforce least</h3><a href="/img/cases/hospital/c02_groups.png"><img src="/img/cases/hospital/c02_groups.png" alt="Government-run and critical-access hospitals enforce least" loading="lazy"></a><figcaption><b>Plain-language read.</b> Share of mail domains that reject or quarantine, by hospital type (left) and ownership (right). The dot is the share and the bar is the 95% range. The dashed line is the all-hospital share.<span class="nums"><b>Numbers.</b> Type: General acute care 937, 57.7%; Critical access 395, 47.6%; Children's 32, 68.8%; Rehabilitation 72, 55.6%; Special 49, 49.0%; Psychiatric 173, 42.2%; Long-term care 65, 44.6%. Ownership: Non-profit 807, 57.2%; Proprietary 491, 52.7%; Government (non-federal) 338, 44.1%.</span></figcaption></figure>
+        <figure class="datafig"><h3>Enforcement runs from a third to three quarters across states</h3><a href="/img/cases/hospital/c03_states.png"><img src="/img/cases/hospital/c03_states.png" alt="Enforcement runs from a third to three quarters across states" loading="lazy"></a><figcaption><b>Plain-language read.</b> The share of each state's hospital mail domains that reject or quarantine, for the 24 states with at least 30 of them. The line is the all-hospital figure of 53.3%. The grey bar behind each is the 95% range.<span class="nums"><b>Numbers.</b> Highest and lowest: Massachusetts 75.0% (n=40), Oklahoma 32.5% (n=40); 24 states shown, 30 hidden for having fewer than 30 mail domains.</span></figcaption></figure>
+        <figure class="datafig"><h3>Hospitals sit between local government and the federal government</h3><a href="/img/cases/hospital/c04_ladder.png"><img src="/img/cases/hospital/c04_ladder.png" alt="Hospitals sit between local government and the federal government" loading="lazy"></a><figcaption><b>Plain-language read.</b> The share of mail domains that reject or quarantine for hospitals, for local government (our case 0532) and for the US federal executive branch (our case 0512).<span class="nums"><b>Numbers.</b> Hospitals 53.3% (1,735 domains); counties 46.5%; all local government 40.2%; cities 38.3%; federal executive branch 93.4%. Hospitals counted by hospital record rather than domain: 60.6%.</span></figcaption></figure>
+        <figure class="datafig"><h3>The list's gaps do not track the state result</h3><a href="/img/cases/hospital/c05_coverage.png"><img src="/img/cases/hospital/c05_coverage.png" alt="The list&#x27;s gaps do not track the state result" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each dot is a state. Across: the share of the state's open hospital records that give a usable website. Up: the share of its hospital mail domains that enforce. Post hoc.<span class="nums"><b>Numbers.</b> 24 states with at least 30 mail domains; correlation between the two shares 0.02. Share with a website runs from 36% to 100% across these states.</span></figcaption></figure>
+        <h2>The nine hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before any DNS question was asked. Five were met and four missed. The <a href="/downloads/Hospital-email-protection-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Fewer than 50% of mail-declaring hospital domains enforce</td><td>53.3% of 1,735</td><td>No</td></tr><tr><td>H2. At least 5 points below the 40.2% of city and county domains</td><td>53.3%: 13.1 points above</td><td>No</td></tr><tr><td>H3. Domains behind 5+ hospitals at least 10 points above single-site ones</td><td>75.0% against 49.8%: 25.2 points</td><td>Yes</td></tr><tr><td>H4. Critical-access at least 10 points below general acute care</td><td>47.6% against 57.7%: 10.1 points</td><td>Yes</td></tr><tr><td>H5. Proprietary at least 5 points above non-profit</td><td>52.7% against 57.2%: -4.5 points</td><td>No</td></tr><tr><td>H6. Government-run at least 5 points below non-profit</td><td>44.1% against 57.2%: 13.1 points</td><td>Yes</td></tr><tr><td>H7. At least 25% have no DMARC record</td><td>23.4%</td><td>No</td></tr><tr><td>H8. At least 30% of domains with a record are p=none</td><td>30.0% (399 of 1,330), exactly at the threshold</td><td>Yes</td></tr><tr><td>H9. Best and worst state at least 25 points apart</td><td>Massachusetts 75.0%, Oklahoma 32.5%: 42.5 points</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: Email spoofing protection of US hospital website domains">
+          <source src="/downloads/Hospital-email-protection-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Hospital-email-protection-evidence-file-film-720p.mp4">Download the film (MP4, 3.3 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Hospital-email-protection-evidence-file.pdf"><span>Download the PDF (10 pages, 679 KB)</span></a> <a class="btn btn--ghost" href="/downloads/Hospital-email-protection-evidence-file-web.html"><span>Web report (773 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/Hospital-email-protection-evidence-file-film.mp4"><span>Film, 1080p (3.8 MB)</span></a> <a class="btn btn--ghost" href="/downloads/Hospital-email-protection-evidence-file-data.zip"><span>Data tables and corrections log (8 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 10-page report, nine pre-registered hypotheses scored (five met, four missed), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Health-sector security teams have to choose where to start. We measured which kinds of hospital already tell receivers to refuse forged mail and which do not.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
