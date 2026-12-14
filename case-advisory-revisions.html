@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISA Joint Advisories After Publication: 95 of 177 Show a Later Last Revised Date, Only 70 List a Second Version, and the Two Records Disagree | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We read the Last Revised date and Version History of 177 CISA joint cybersecurity advisories and counted how many were revised, how soon, what the notes say, and where the two records disagree.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-advisory-revisions.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CISA Joint Advisories After Publication: 95 of 177 Show a Later Last Revised Date, Only 70 List a Second Version, and the Two Records Disagree | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We read the Last Revised date and Version History of 177 CISA joint cybersecurity advisories and counted how many were revised, how soon, what the notes say, and where the two records disagree.">
+<meta property="og:url" content="https://blackhatandco.com/case-advisory-revisions.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/advisory-revisions-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CISA Joint Advisories After Publication: 95 of 177 Show a Later Last Revised Date, Only 70 List a Second Version, and the Two Records Disagree | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We read the Last Revised date and Version History of 177 CISA joint cybersecurity advisories and counted how many were revised, how soon, what the notes say, and where the two records disagree.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/advisory-revisions-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0530 — Threat data &middot; advisory revisions</p>
+      <h1 id="csTitle" class="h1 h1--long">Of 177 CISA joint advisories, 95 show a Last Revised date after publication, but only 70 list a second version in their own Version History.<br><span class="red">When a second version is listed it comes a median of 7 days after the first, and 7 in 10 revision notes are under eight words.</span></h1>
+      <p class="lede">CISA's joint cybersecurity advisories carry indicators and mitigations that defenders act on, and the agency edits them after publication. We read 177 of the pages and compared the two records each one keeps: a Last Revised date and a Version History. 95 pages show a Last Revised date later than their publication, 70 list at least two versions, and only 64 do both. For 31 pages the page was last revised more than a week after the last version it lists, or it lists none.</p>
+      <figure class="cs-cover"><img src="/img/cases/advisory-revisions.jpg" alt="A red plastic pencil sharpener with its steel blade and screw, photographed against a dark background"><figcaption class="credit mono">Photo: Kaldari, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Red_pencil_sharpener.jpg" rel="noopener">Wikimedia Commons</a>, shown on a dark background. A pencil sharpener, for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>CISA's joint cybersecurity advisories, the AA-coded pages written with the FBI, NSA and often foreign agencies. No advisory is named.</dd></div>
+          <div><dt>What</dt><dd>How many were revised after publication, how soon, how often, what the notes say, and whether the page's two records of change agree.</dd></div>
+          <div><dt>When</dt><dd>The 177 pages as they stood on 14 December 2026. Advisories published from 2018 to 2026.</dd></div>
+          <div><dt>Where</dt><dd>CISA's public website.</dd></div>
+          <div><dt>Why it matters</dt><dd>Defenders act on these pages. If an advisory changes, a reader needs to know that it did and what changed.</dd></div>
+          <div><dt>How we know</dt><dd>One request per page, no more than one a second. We wrote six hypotheses and the counting rules before reading any page's revision record.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>95 of 177</strong><span>pages with a Last Revised date after publication</span></li>
+          <li><strong>70</strong><span>pages listing a second version</span></li>
+          <li><strong>7 days</strong><span>median gap from first to second version</span></li>
+          <li><strong>31</strong><span>pages with a revision the Version History does not list</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by CISA or any co-author; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">A CISA joint advisory page keeps two records of change: a Last Revised date near the top and a Version History at the bottom. We wrote six hypotheses and the counting rules before reading any page's Version History, having seen only the sitemap, one page's layout and a short news feed. We then read 177 pages and counted. We cannot see what changed, because the page shows only its current text; we count when CISA says it changed and how it describes the change.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote six hypotheses and the counting rules on 14 December 2026 before reading any page's Version History. We had seen the sitemap, one page's layout and a short news feed. The pre-registration says so.</li>
+          <li>Read the 177 pages whose address matches the advisory pattern in CISA's sitemap, one request each, no more than one a second, a generic client name and no contact details. CISA's terms say its content may be shared subject to copyright controls, and many of these advisories have foreign co-authors, so we publish counts only and no advisory text.</li>
+          <li>For each page took the publication date from its alert code, the Last Revised date, every dated line in its Version History, and its tags.</li>
+          <li>Called a page revised if its Last Revised date is later than its publication date, and counted its versions as the dated lines in the Version History.</li>
+          <li>Compared the two records, the gap to the first revision, the notes by a fixed word list, and groups of pages by topic and by country tag.</li>
+          <li>Found a parsing gap after the first look (older pages list several versions on one line) and repaired it; the first numbers are reported below.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>177 pages matched the advisory pattern in the sitemap (three further addresses did not match and were left out). 95 of them (53.7%; 95% range 46.3% to 60.9%, added post hoc) show a Last Revised date at least a day after their publication date.</p></li>
+          <li><span class="mono f__no">F-02</span><p>Only 70 pages (39.5%) list two or more dated versions. 75 list one, and 32 have no readable Version History. The longest history has 16 entries.</p></li>
+          <li><span class="mono f__no">F-03</span><p>The two records agree on 64 pages. 31 pages show a later Last Revised date but list no second version (27 list one version, 4 none), and 6 list a second version while the Last Revised date shows none.</p></li>
+          <li><span class="mono f__no">F-04</span><p>When there is a second version it comes fast: a median of 7 days after the first (quartiles 1 and 42; 90th percentile 286; longest 656). 52 of 70 come within 30 days.</p></li>
+          <li><span class="mono f__no">F-05</span><p>The notes are brief. Of 140 revision notes 98 (70%) are under eight words, such as "Updates noted throughout". 26 (18.6%) mention an indicator, detection or signature word.</p></li>
+          <li><span class="mono f__no">F-06</span><p>31 pages (17.5%; 95% range 12.6% to 23.8%, added post hoc) are undocumented in our sense: the page was last revised more than a week after the last version it lists, or it lists none.</p></li>
+          <li><span class="mono f__no">F-07</span><p>The newest pages are not comparable. 55 of the 75 pages published from 2023 have no Last Revised field at all, and 31 of them have no Version History we could read. Among older pages the revised share is 77%.</p></li>
+          <li><span class="mono f__no">F-08</span><p>Ransomware pages were not revised more than pages tagged with a country: 27.8% against 57.7%, the opposite of what we expected. The country pages are older, and from 2023 the two groups are alike (26.3% and 27.8%, post hoc).</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This reads CISA's own two records of change, not the advisories' content.</strong> We cannot see what changed, only when CISA says it did and how it describes it. A page edited without a Version History entry is not evidence of anything wrong: agencies correct typos and links without logging them. The point is that a reader cannot tell. We make no claim about the accuracy of any advisory. Neither CISA nor any co-author was asked.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>The first parse of the Version History took one date per line. Older pages put several dated versions on one line, separated by a bar, so it read one version where there were several. We had seen the first-parse results (22 pages with two or more versions, a median gap of 29 days, 23.5% of notes with an indicator word, 32.2% of pages undocumented) when we wrote the repair. The repaired figures are reported here. The change was to the parser, not to any hypothesis, and the hypotheses that held or missed are the same in both parses.</li>
+          <li>The pre-registration counted 180 advisory addresses. That was a loose count of sitemap addresses beginning with the advisory prefix; three do not match the pattern we defined (one is malformed, one carries an extra suffix and one has no letter) and were left out, leaving 177. CISA's own filter on its list page also shows 180, so we cannot say whether three advisories are missing or whether the filter counts them.</li>
+          <li>Our first collector run, written in Python, was answered with HTTP 403 on its very first request, the sitemap. The pre-registration said a refusal is not retried. We did not retry that client. We had already read the sitemap earlier the same day with curl, which CISA answered with 200, and we then read the pages with curl under the same generic client name. That is a change of client after a refusal. We asked for and received approval to make it, recorded it in the pre-registration before reading any page, and CISA answered every page with 200. We cannot tell whether the first refusal was about Python clients or a one-off.</li>
+          <li>Some dates in a Version History look mistyped (one first entry is a year before the alert code's date). Four pages' first dated entry is more than a week from the date in the alert code; we kept the code's date.</li>
+          <li>'Last Revised' is not a pure record of advisory changes. Two dates are shared by 15 pages (11 on a single day), which looks like site-wide edits, and 55 pages have no such field. We report the pre-registered measure and show the Version History measure beside it.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Most older advisories show a revision; the newest cannot be compared</h3><a href="/img/cases/advrev/c01_year.png"><img src="/img/cases/advrev/c01_year.png" alt="Most older advisories show a revision; the newest cannot be compared" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is the advisories published that year. Dark: Last Revised date after publication. Grey: no such date, of which many have no Last Revised field at all.<span class="nums"><b>Numbers.</b> Advisories by publication year (revised by Last Revised / no field / total): 2018: 1 / 0 / 2; 2019: 4 / 0 / 5; 2020: 26 / 0 / 37; 2021: 21 / 0 / 23; 2022: 26 / 0 / 35; 2023: 9 / 25 / 36; 2024: 2 / 14 / 17; 2025: 5 / 7 / 12; 2026: 1 / 9 / 10.</span></figcaption></figure>
+        <figure class="datafig"><h3>A listed revision usually comes within weeks and says little</h3><a href="/img/cases/advrev/c02_versions.png"><img src="/img/cases/advrev/c02_versions.png" alt="A listed revision usually comes within weeks and says little" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, versions listed in the Version History per advisory. Right, days from the first listed version to the second, for the 70 that have one.<span class="nums"><b>Numbers.</b> Versions per advisory: 1: 75, 2: 36, 3: 25, 4: 3, 5: 2, 6: 1, 9: 1, 10: 1, 16: 1 and 32 with no readable Version History. Days to the second version: 0-7: 36; 8-30: 16; 31-90: 5; 91-365: 8; over 365: 5.</span></figcaption></figure>
+        <figure class="datafig"><h3>The page's two records of change disagree for 37 pages</h3><a href="/img/cases/advrev/c03_records.png"><img src="/img/cases/advrev/c03_records.png" alt="The page&#x27;s two records of change disagree for 37 pages" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is advisories, by whether the Last Revised date shows a revision and the Version History lists a second version.<span class="nums"><b>Numbers.</b> Both: 64; Last Revised only: 31; Version History only: 6; neither: 76.</span></figcaption></figure>
+        <figure class="datafig"><h3>Ransomware advisories were revised less, not more, than country-tagged ones</h3><a href="/img/cases/advrev/c04_groups.png"><img src="/img/cases/advrev/c04_groups.png" alt="Ransomware advisories were revised less, not more, than country-tagged ones" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is the share revised by Last Revised date. The first two bars were declared in advance; the last three split by period (post hoc).<span class="nums"><b>Numbers.</b> Revised share: ransomware topic 27.8% of 36; country tag 57.7% of 52; country tag to 2022 75.8% of 33; country tag from 2023 26.3% of 19; ransomware from 2023 27.8% of 36.</span></figcaption></figure>
+        <h2>The six hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before reading any page's Version History. Three were met and three missed. The <a href="/downloads/Advisory-revisions-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. At least 30% of advisories are revised after publication</td><td>53.7% (95 of 177)</td><td>Yes</td></tr><tr><td>H2. Median gap to the first revision is 90 days or less</td><td>7 days (70 advisories)</td><td>Yes</td></tr><tr><td>H3. The revised share is higher for ransomware than for country-tagged advisories</td><td>27.8% against 57.7%</td><td>No</td></tr><tr><td>H4. At least 25% of revision notes mention an indicator word</td><td>18.6% (26 of 140)</td><td>No</td></tr><tr><td>H5. Revised share higher for advisories to 2022 than for 2025 and 2026</td><td>76.5% against 27.3%</td><td>Yes</td></tr><tr><td>H6. At most 10% have an undocumented revision</td><td>17.5% (31 of 177)</td><td>No</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: How CISA&#x27;s joint advisories change after publication">
+          <source src="/downloads/Advisory-revisions-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Advisory-revisions-evidence-file-film-720p.mp4">Download the film (MP4, 2.6 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Advisory-revisions-evidence-file.pdf"><span>Download the PDF (9 pages, 504 KB)</span></a> <a class="btn btn--ghost" href="/downloads/Advisory-revisions-evidence-file-web.html"><span>Web report (522 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/Advisory-revisions-evidence-file-film.mp4"><span>Film, 1080p (3.0 MB)</span></a> <a class="btn btn--ghost" href="/downloads/Advisory-revisions-evidence-file-data.zip"><span>Data tables and corrections log (4 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, six pre-registered hypotheses scored (three met, three missed), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Defenders act on these advisories. We measured how often they change and whether the page says so.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
