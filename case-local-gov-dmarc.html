@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US City and County Email Spoofing Protection by Size and State: 60% of Cities Over 100,000 Enforce DMARC, 29% of Those Under 1,000 | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We joined the DNS results for 10,880 US city and county .gov mail domains to Census population figures: DMARC enforcement by size of place, by state, and by residents covered.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-local-gov-dmarc.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="US City and County Email Spoofing Protection by Size and State: 60% of Cities Over 100,000 Enforce DMARC, 29% of Those Under 1,000 | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We joined the DNS results for 10,880 US city and county .gov mail domains to Census population figures: DMARC enforcement by size of place, by state, and by residents covered.">
+<meta property="og:url" content="https://blackhatandco.com/case-local-gov-dmarc.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/local-gov-dmarc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US City and County Email Spoofing Protection by Size and State: 60% of Cities Over 100,000 Enforce DMARC, 29% of Those Under 1,000 | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We joined the DNS results for 10,880 US city and county .gov mail domains to Census population figures: DMARC enforcement by size of place, by state, and by residents covered.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/local-gov-dmarc-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0532 — Exposure &middot; local government email</p>
+      <h1 id="csTitle" class="h1 h1--long">In US cities of 100,000 or more, 60% of the main .gov mail domains tell receivers to reject or quarantine forged mail; in places under 1,000, 29% do.<br><span class="red">Counted by residents, 55% of those living in the cities we matched are covered and about 69 million are not; the 35-point gap between the best and worst state survives allowing for size.</span></h1>
+      <p class="lede">In December we counted that only 40% of US city and county .gov domains that take email tell receivers to reject or quarantine mail forged in their name. That average hides who is behind it. We joined the same DNS results to US Census population figures. Protection rises steadily with the size of the place: 29% of domains of the smallest places and 60% of the largest cities. But 28.7 million residents of cities over 100,000 live in a city whose main domain does not enforce, and the unprotected residents are mostly in the larger places.</p>
+      <figure class="cs-cover"><img src="/img/cases/local-gov-dmarc.jpg" alt="A black and white 1938 photograph of the front of a two-storey brick county courthouse with a clock tower, palms and parked cars"><figcaption class="credit mono">Photo: Frederick D. Nichols, Historic American Buildings Survey, Library of Congress, 1938, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Pinal_County_Courthouse_in_1938.jpg" rel="noopener">Wikimedia Commons</a>, cropped. A county courthouse as it was in 1938, for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The main .gov domains of US cities, towns, villages, townships and counties. No body or domain is named.</dd></div>
+          <div><dt>What</dt><dd>Whether the size or the state of a place predicts a published policy telling receivers to reject or quarantine forged mail, and how many residents live in places without one.</dd></div>
+          <div><dt>When</dt><dd>DNS as asked on 11 December 2026; Census population estimates for 1 July 2025.</dd></div>
+          <div><dt>Where</dt><dd>The public .gov registry list, public DNS, and US Census Bureau population estimates.</dd></div>
+          <div><dt>Why it matters</dt><dd>Forged mail that looks like it comes from a council or county is a route to fraud against residents and suppliers, and state security offices have to choose where to help.</dd></div>
+          <div><dt>How we know</dt><dd>We reused the DNS answers from our case 0512, made no new queries, and joined them to Census figures. Seven hypotheses and the matching rules were written before the join.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>40%</strong><span>of 10,880 city and county mail domains enforce</span></li>
+          <li><strong>60% v 29%</strong><span>cities over 100,000 against under 1,000</span></li>
+          <li><strong>69 million</strong><span>residents in matched cities whose domain does not enforce</span></li>
+          <li><strong>35 points</strong><span>between the best and worst state</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by any body listed; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">Case 0512 counted how many .gov domains can be spoofed, by type of body. This case asks what lies behind the city and county figures. We wrote seven hypotheses and the matching rules before joining any DNS result to a population figure, having seen only the 0512 totals by type. We then matched 10,880 mail-declaring city and county domains to Census figures where the body's name allowed, and counted. We publish totals only: no body, domain, person or state official is named.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote seven hypotheses and the matching rules on 14 December 2026 before joining any DNS result to a population figure. The only results seen beforehand were the 0512 totals by type of body, which the pre-registration lists.</li>
+          <li>Reused the per-domain DNS answers collected on 11 December 2026 for case 0512 (mail records, DMARC and SPF through public DNS). No new query was made, and no mail server or website was contacted.</li>
+          <li>Downloaded the Census Bureau's Vintage 2025 population estimates for places and counties and matched 8,533 of the 10,880 mail-declaring domains to a place or county by organisation name and state. The rest are in the pooled and state figures but not the size figures.</li>
+          <li>Counted the share that enforce by size band, by state, and by residents covered, with the unmatched domains compared against the matched to check for bias.</li>
+          <li>Found after the first run that the name matcher missed many bodies; improved it using names only, before any DMARC result was grouped. The change and its size are reported.</li>
+          <li>Added one analysis after seeing results, labelled post hoc: states compared after allowing for size of place.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>10,880 of the 12,840 city and county domains declare mail; 4,373 of them (40.2%) publish a policy that tells receivers to reject or quarantine failing mail: cities 38.3%, counties 46.5%. US federal executive-branch domains reached 93.4% in case 0512.</p></li>
+          <li><span class="mono f__no">F-02</span><p>Protection climbs with the size of the city: 28.7% of domains of places under 1,000 residents, 32.3% for 1,000 to 4,999, 42.0% for 5,000 to 24,999, 51.5% for 25,000 to 99,999 and 59.6% for places of 100,000 or more. Counties go from 36.8% (under 10,000) to 65.3% (250,000 and over).</p></li>
+          <li><span class="mono f__no">F-03</span><p>Having no DMARC record at all falls from 47.1% of the smallest cities' domains to 14.0% of the largest (41 of 292). The share at the strictest setting, reject, rises from 10.4% to 33.2%.</p></li>
+          <li><span class="mono f__no">F-04</span><p>Counted by residents rather than bodies, 55.1% of the 153.2 million people living in the 6,928 cities, towns and villages we matched are covered, against 39.0% of the bodies. 68.8 million residents live in a place whose main domain does not enforce. For counties it is 60.7% of 176.7 million residents, and 69.4 million are not covered. (People live in both, so the two are not added.)</p></li>
+          <li><span class="mono f__no">F-05</span><p>The unprotected residents are mostly in the larger places: 577 places of 25,000 or more hold 50.5 million of the 68.8 million who are not covered. 28.7 million of them live in cities over 100,000.</p></li>
+          <li><span class="mono f__no">F-06</span><p>States differ a great deal. Among the 46 states with at least 30 mail domains, the share runs from 26.5% to 61.3%, 34.8 points apart. Size does not explain it: after allowing for the size mix of each state's places (post hoc) the spread is 39.6 points, against 42.6 before.</p></li>
+          <li><span class="mono f__no">F-07</span><p>No size band comes near the federal figure: the best, counties of 250,000 or more, reach 65.3%, and the largest cities 59.6%, against 93.4% for federal executive-branch domains.</p></li>
+          <li><span class="mono f__no">F-08</span><p>Six of seven hypotheses held. The one that missed, that fewer than 30% of the domains of places under 5,000 enforce, came in at 31.2%.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>An unprotected domain is not proof that a body's mail is being forged.</strong> A body may send mail from another domain, from a vendor's or from a .org or .us name, and a record that says p=none can be a deliberate first step. This measures the policy a body publishes for its own .gov name on one day. No body is named, and none was asked.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>The first run of the name matcher matched 52.9% of the city and county rows to a Census place or county. We improved the matcher using organisation names only, before any DMARC result was grouped, which raised the match to 76.9% of rows (78.4% of mail-declaring domains). The pre-registration listed the name forms "City of X", "X County" and bare names; the improved matcher also strips a trailing state name, ignores a trailing "government" and reads "X Township" as a township. Matched and unmatched domains enforce at almost the same rate (40.4% and 39.5%), so the unmatched do not look like a different kind of body.</li>
+          <li>H5 (counties protect better than cities) was written after we had seen the 0512 totals by type, which said the same, so it is a replication and not a fair test. We say so in the pre-registration.</li>
+          <li>H6 missed. We expected fewer than 30% of the domains of places under 5,000 to enforce and the figure is 31.2%. The size gradient is real, but small places are somewhat better protected than we guessed.</li>
+          <li>The state comparison after allowing for place size is post hoc, by indirect standardisation. It is a rough check on whether size explains the state differences, not a ranking.</li>
+          <li>The DNS answers are those of 11 December 2026 and nothing was re-asked, so any body that has fixed its record since is counted as not enforcing.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>The bigger the place, the more its mail domains enforce</h3><a href="/img/cases/localgov/c01_size.png"><img src="/img/cases/localgov/c01_size.png" alt="The bigger the place, the more its mail domains enforce" loading="lazy"></a><figcaption><b>Plain-language read.</b> For each size of place, what its main .gov mail domains publish. Dark: reject. Grey: quarantine. Light: p=none, which asks receivers to watch but do nothing. Red: no usable record. The number above is the share that reject or quarantine. Left, cities, towns and villages; right, counties.<span class="nums"><b>Numbers.</b> Cities (domains, enforcing): under 1,000: 1128, 28.7%; 1,000 to 4,999: 2444, 32.3%; 5,000 to 24,999: 2164, 42.0%; 25,000 to 99,999: 1072, 51.5%; 100,000 and over: 292, 59.6%. Counties: under 10,000: 266, 36.8%; 10,000 to 49,999: 579, 44.7%; 50,000 to 249,999: 398, 54.5%; 250,000 and over: 190, 65.3%.</span></figcaption></figure>
+        <figure class="datafig"><h3>Counted by residents, more are covered than the bodies suggest</h3><a href="/img/cases/localgov/c02_residents.png"><img src="/img/cases/localgov/c02_residents.png" alt="Counted by residents, more are covered than the bodies suggest" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, residents of the matched cities, towns and villages by size of place, split by whether the main domain enforces. Right, the share covered counted by body and counted by residents, for cities and for counties.<span class="nums"><b>Numbers.</b> Residents covered / not covered, millions: under 1,000: 0.2 / 0.4; 1,000 to 4,999: 2.0 / 4.1; 5,000 to 24,999: 11.1 / 13.8; 25,000 to 99,999: 26.7 / 21.8; 100,000 and over: 44.4 / 28.7. By body against by residents: cities 39.0% against 55.1%; counties 49.1% against 60.7%.</span></figcaption></figure>
+        <figure class="datafig"><h3>The state gap is wide</h3><a href="/img/cases/localgov/c03_states.png"><img src="/img/cases/localgov/c03_states.png" alt="The state gap is wide" loading="lazy"></a><figcaption><b>Plain-language read.</b> The share of each state's city and county mail domains that reject or quarantine, for the 46 states with at least 30 of them. The line is the all-state figure of 40.2%.<span class="nums"><b>Numbers.</b> Highest and lowest: Florida and Idaho 61.3%, Michigan 26.5%; 46 states shown, 6 hidden for having fewer than 30 mail domains.</span></figcaption></figure>
+        <figure class="datafig"><h3>Place size does not explain the state gap</h3><a href="/img/cases/localgov/c04_state_size.png"><img src="/img/cases/localgov/c04_state_size.png" alt="Place size does not explain the state gap" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each dot is a state. Across: the share we would expect if each place enforced at the national rate for its size. Up: the share it actually has. A state above the line does better than its size mix predicts, one below it worse. Post hoc.<span class="nums"><b>Numbers.</b> Spread of state shares, matched domains: 42.6 points raw, 39.6 points after allowing for size. Furthest below expectation: West Virginia (16.3% observed, 35.4% expected).</span></figcaption></figure>
+        <figure class="datafig"><h3>No size of place gets near the federal figure</h3><a href="/img/cases/localgov/c05_ladder.png"><img src="/img/cases/localgov/c05_ladder.png" alt="No size of place gets near the federal figure" loading="lazy"></a><figcaption><b>Plain-language read.</b> The share of mail domains that reject or quarantine for each size of place, with the federal executive-branch figure from our case 0512 in red.<span class="nums"><b>Numbers.</b> Federal executive branch (529 mail domains): 93.4%. cities under 1,000: 28.7%; cities 1,000 to 4,999: 32.3%; cities 5,000 to 24,999: 42.0%; cities 25,000 to 99,999: 51.5%; cities 100,000 and over: 59.6%; counties under 10,000: 36.8%; counties 10,000 to 49,999: 44.7%; counties 50,000 to 249,999: 54.5%; counties 250,000 and over: 65.3%.</span></figcaption></figure>
+        <h2>The seven hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before any DNS result was joined to a population figure. Six were met and one missed. The <a href="/downloads/Local-government-DMARC-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Enforcing share of cities of 100,000+ is at least 25 points above places under 1,000</td><td>59.6% against 28.7%: 30.9 points</td><td>Yes</td></tr><tr><td>H2. At least 50% of mail domains of cities of 100,000+ enforce</td><td>59.6% of 292</td><td>Yes</td></tr><tr><td>H3. Counted by residents, the covered share is at least 5 points above the share by body</td><td>Cities 55.1% against 39.0%; counties 60.7% against 49.1%</td><td>Yes</td></tr><tr><td>H4. The best and worst state are at least 30 points apart</td><td>Florida and Idaho 61.3%, Michigan 26.5%: 34.8 points</td><td>Yes</td></tr><tr><td>H5. Counties beat cities by at least 3 points (a replication of 0512, not a fair test)</td><td>46.5% against 38.3%: 8.2 points</td><td>Yes</td></tr><tr><td>H6. Fewer than 30% of mail domains of places under 5,000 enforce</td><td>31.2% of 3,572</td><td>No</td></tr><tr><td>H7. No size band reaches the 91.7% of US federal executive-branch domains</td><td>Best band 65.3% (250,000 and over)</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: Size, state and email protection of US cities and counties">
+          <source src="/downloads/Local-government-DMARC-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Local-government-DMARC-evidence-file-film-720p.mp4">Download the film (MP4, 3.3 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Local-government-DMARC-evidence-file.pdf"><span>Download the PDF (10 pages, 803 KB)</span></a> <a class="btn btn--ghost" href="/downloads/Local-government-DMARC-evidence-file-web.html"><span>Web report (977 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/Local-government-DMARC-evidence-file-film.mp4"><span>Film, 1080p (3.8 MB)</span></a> <a class="btn btn--ghost" href="/downloads/Local-government-DMARC-evidence-file-data.zip"><span>Data tables and corrections log (6 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 10-page report, seven pre-registered hypotheses scored (six met, one missed), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>State security offices and county associations have to choose where to start. We measured where the gaps are by size of place and by state, and how many people live behind them.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
