@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU Government Email Spoofing Protection: 62% of Ministry Mail Domains Enforce DMARC, Against 93% in the US Federal Government | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We looked up public DNS records for 246 EU ministry domains and measured how many publish a DMARC policy that asks receivers to reject or quarantine spoofed email.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-eu-gov-dmarc.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EU Government Email Spoofing Protection: 62% of Ministry Mail Domains Enforce DMARC, Against 93% in the US Federal Government | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We looked up public DNS records for 246 EU ministry domains and measured how many publish a DMARC policy that asks receivers to reject or quarantine spoofed email.">
+<meta property="og:url" content="https://blackhatandco.com/case-eu-gov-dmarc.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/eu-gov-dmarc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EU Government Email Spoofing Protection: 62% of Ministry Mail Domains Enforce DMARC, Against 93% in the US Federal Government | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We looked up public DNS records for 246 EU ministry domains and measured how many publish a DMARC policy that asks receivers to reject or quarantine spoofed email.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/eu-gov-dmarc-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0525 — Exposure &middot; email authentication</p>
+      <h1 id="csTitle" class="h1 h1--long">62% of EU ministry mail domains ask inboxes to reject or quarantine spoofed email.<br><span class="red">The US federal figure is 93%. Country results run from 20% to 100%.</span></h1>
+      <p class="lede">DMARC is a public DNS record that tells receiving mail servers what to do with email that fakes a domain's name. We looked up the record for the official-website domains of national ministries in all 27 EU member states, 246 domains, 192 of which take email. 118 of those 192 (61.5%) ask receivers to reject or quarantine spoofed mail. Under a US directive, 93.4% of federal executive-branch domains that take email do. Among the 11 countries with enough domains to show, the share runs from 20% to 100%.</p>
+      <figure class="cs-cover"><img src="/img/cases/eu-gov-dmarc.jpg" alt="The Berlaymont building in Brussels seen from below under a blue sky, with flags in front"><figcaption class="credit mono">Photo: Daniel from Glasgow, CC BY 2.0, via <a href="https://commons.wikimedia.org/wiki/File:Berlaymont_building,_Brussels_(48105132383).jpg" rel="noopener">Wikimedia Commons</a>, cropped. Shown for illustration only: the European Commission is not in the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Domains of national ministries in the 27 EU member states, as listed in Wikidata. No person is named and no individual ministry is singled out.</dd></div>
+          <div><dt>What</dt><dd>Whether each domain that takes email publishes a DMARC policy of reject or quarantine, and how that compares with the US federal government.</dd></div>
+          <div><dt>When</dt><dd>DNS records read on 14 December 2026; US figures from our case 0512, read on 11 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>All 27 EU member states. The country breakdown shows the 11 with at least 10 mail domains in the list.</dd></div>
+          <div><dt>Why it matters</dt><dd>A domain without an enforced policy can be faked in email to citizens, suppliers and other officials, and receivers have been told to let it through.</dd></div>
+          <div><dt>How we know</dt><dd>Public DNS answers from two public resolvers, and a list from Wikidata (CC0). No mail server and no website was contacted.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>61.5%</strong><span>of 192 EU ministry mail domains publish DMARC reject or quarantine (US federal: 93.4%)</span></li>
+          <li><strong>37%</strong><span>are at reject, the strongest setting (US federal: 89%)</span></li>
+          <li><strong>27%</strong><span>are at p=none, which asks receivers to take no action; 11% publish no record</span></li>
+          <li><strong>20% to 100%</strong><span>range across the 11 countries with at least 10 mail domains in the list</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by an email-security specialist, statistician or lawyer; no government was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">When an official email arrives, a receiving mail server can check a public DNS record to see whether the sender's domain wants forged mail turned away. That record is called DMARC. In December 2026 we measured it for US federal and other .gov domains (case 0512). This case asks the same question of ministry domains in the European Union, which has no single register of government domains, so we built the list from Wikidata. We wrote six hypotheses before reading any DNS answer.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote six hypotheses and the counting rules before any DNS answer for an EU domain was read, having seen only the size of the lists and our US results.</li>
+          <li>Pulled every current Wikidata item that is a ministry whose jurisdiction is an EU member state and has an official website (504 rows), and a wider set of every ministry-class item located in an EU state (782 rows). Wikidata is released under CC0.</li>
+          <li>Cut each website to its registrable domain using the Public Suffix List: 310 distinct domains, 246 in the main set.</li>
+          <li>Asked two public DNS resolvers three questions for each domain: its MX records (does it take mail), its DMARC record, and its SPF record. No mail server and no website was contacted, and no lookup failed.</li>
+          <li>Counted totals only: pooled, by country (shown for countries with at least 10 mail domains), by policy, with the wider set as a check.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>61.5% of the 192 ministry domains that take email (118) publish DMARC at quarantine or reject. For the US federal executive branch, measured the same way three days earlier, it is 93.4% (494 of 529). The EU figure is 31.9 points lower.</p></li>
+          <li><span class="mono f__no">F-02</span><p>37.0% (71 domains) are at reject, the setting that asks receivers to refuse forged mail outright. A further 24.5% (47) are at quarantine. For the US federal government the reject share is 89.4%.</p></li>
+          <li><span class="mono f__no">F-03</span><p>26.6% (51 domains) publish p=none, a monitoring-only policy that asks receivers to do nothing about forged mail. 10.9% (21) publish no DMARC record, and 2 publish a record receivers would ignore.</p></li>
+          <li><span class="mono f__no">F-04</span><p>The spread between countries is wide. Of 11 countries with at least 10 mail domains in the list, the enforcing share is 100% for one, over 90% for three more, and between 20% and 25% for three.</p></li>
+          <li><span class="mono f__no">F-05</span><p>Adding regional ministries (247 mail domains) gives 57.9%, 3.6 points lower, so the main result does not depend on the choice of set.</p></li>
+          <li><span class="mono f__no">F-06</span><p>69% of the mail domains (133) publish a reporting address in their DMARC record, so most are at least collecting reports. 92.7% publish an SPF policy that fails or soft-fails senders not on the list.</p></li>
+          <li><span class="mono f__no">F-07</span><p>51 of the 246 domains (21%) declare no mail at all, and three do not resolve; they are left out of the headline, as in the US case.</p></li>
+          <li><span class="mono f__no">F-08</span><p>In plain terms: nearly four in ten EU ministry mail domains in the list can be faked in email with no receiver being asked to stop it, against about one in fifteen in the US federal government.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This is a list we built, not an official register.</strong> The EU has no common list of government domains, so we used Wikidata, whose coverage differs by country. Eleven countries are shown and 16 have fewer than 10 mail domains in the list, so a country's figure describes the domains in our list, not its whole government. Ministries may send mail from other domains.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>The pre-registration quoted the Wikidata list sizes as 421 items and 774 websites. The final fetch returned 504 and 782 item-and-site rows, because an item can have more than one site. No hypothesis depends on the difference.</li>
+          <li>Our first Wikidata request carried a contact address in its client name; we removed it and used a generic client name.</li>
+          <li>The US comparison is not like for like: the US list is a complete register under a binding directive, ours is a Wikidata sample. We say so wherever the two figures appear.</li>
+          <li>Each change is listed in the corrections log inside the data download.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Four in ten EU ministry mail domains are not enforcing</h3><a href="/img/cases/eudmarc/c01_compare.png"><img src="/img/cases/eudmarc/c01_compare.png" alt="Four in ten EU ministry mail domains are not enforcing" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is the share of domains that take email and publish a DMARC policy of reject or quarantine. The line on the EU bar is the 95% range for a share measured on 192 domains. The US federal list is a full register; the EU list is not.<span class="nums"><b>Numbers.</b> EU ministries: 118 of 192 (61.5%, 95% range 54.4 to 68.1). US federal executive (case 0512): 494 of 529 (93.4%). US non-federal .gov (case 0512, post hoc, cities, counties and states, not ministries): 40.3% of 12,816.</span></figcaption></figure>
+        <figure class="datafig"><h3>A quarter of EU domains have the monitoring-only setting</h3><a href="/img/cases/eudmarc/c02_policy.png"><img src="/img/cases/eudmarc/c02_policy.png" alt="A quarter of EU domains have the monitoring-only setting" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar splits the domains that take email by the DMARC policy they publish. Reject and quarantine ask receivers to act on forged mail; none asks them to do nothing.<span class="nums"><b>Numbers.</b> EU ministries (192): reject 71, quarantine 47, p=none 51, no record 21, invalid 2. US federal executive (529): reject 473, quarantine 21, p=none 15, no record 17, invalid 3.</span></figcaption></figure>
+        <figure class="datafig"><h3>The country figures run from 20% to 100%</h3><a href="/img/cases/eudmarc/c03_countries.png"><img src="/img/cases/eudmarc/c03_countries.png" alt="The country figures run from 20% to 100%" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is one country's share of ministry mail domains in our list that publish reject (dark) or quarantine (red). Only countries with at least 10 mail domains are shown; 16 are left out for size.<span class="nums"><b>Numbers.</b> Enforcing share (reject / quarantine) of mail domains: Denmark 11, 100.0% (100.0% / 0.0%); Czechia 13, 92.3% (23.1% / 69.2%); Latvia 13, 92.3% (84.6% / 7.7%); Estonia 11, 90.9% (81.8% / 9.1%); Spain 11, 72.7% (36.4% / 36.4%); Austria 12, 66.7% (16.7% / 50.0%); France 11, 54.5% (54.5% / 0.0%); Italy 14, 28.6% (21.4% / 7.1%); Romania 12, 25.0% (16.7% / 8.3%); Greece 22, 22.7% (13.6% / 9.1%); Croatia 10, 20.0% (0.0% / 20.0%).</span></figcaption></figure>
+        <h2>The six hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before any DNS answer for an EU domain was read. Four were met and two were not. The <a href="/downloads/EU-government-DMARC-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Enforcing share of mail domains is at least 20 points below the US federal 93.4% (73.4% or less)</td><td>61.5%, which is 31.9 points below</td><td>Yes</td></tr><tr><td>H2. The median country enforcing share (countries with 10 or more mail domains) is below 50%</td><td>Median 66.7% across 11 countries</td><td>No</td></tr><tr><td>H3. Fewer than half of mail domains are at reject</td><td>37.0% are at reject</td><td>Yes</td></tr><tr><td>H4. At least 25% of mail domains publish no DMARC record</td><td>10.9% publish none</td><td>No</td></tr><tr><td>H5. Highest and lowest country shares differ by at least 40 points</td><td>20.0% to 100.0%, a gap of 80.0 points</td><td>Yes</td></tr><tr><td>H6. Adding regional ministries moves the pooled share by less than 5 points</td><td>57.9% against 61.5%, a change of -3.6 points</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: EU government email spoofing protection">
+          <source src="/downloads/EU-government-DMARC-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/EU-government-DMARC-evidence-file-film-720p.mp4">Download the film (MP4, 2.5 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/EU-government-DMARC-evidence-file.pdf"><span>Download the PDF (9 pages, 395 KB)</span></a> <a class="btn btn--ghost" href="/downloads/EU-government-DMARC-evidence-file-web.html"><span>Web report (384 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/EU-government-DMARC-evidence-file-film.mp4"><span>Film, 1080p (2.9 MB)</span></a> <a class="btn btn--ghost" href="/downloads/EU-government-DMARC-evidence-file-data.zip"><span>Data tables and corrections log (22 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, six pre-registered hypotheses scored (four met, two not), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>A forged email that appears to come from a ministry is a cheap way to get a citizen or a supplier to click or pay. We check what the public record says about whether receivers have been asked to stop it.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security, legal or investment advice. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
