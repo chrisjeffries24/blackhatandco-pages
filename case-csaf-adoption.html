@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSAF Adoption: Two Providers Hold 98.6% of the Machine-Readable Advisory Files on Two Public Registries, and the Other 52 Hold a Median of 7 | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We read the two public CSAF registries and each listed provider&#x27;s own listing files, and counted who answers, how many advisory files they list and whether they are still publishing.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-csaf-adoption.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSAF Adoption: Two Providers Hold 98.6% of the Machine-Readable Advisory Files on Two Public Registries, and the Other 52 Hold a Median of 7 | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We read the two public CSAF registries and each listed provider&#x27;s own listing files, and counted who answers, how many advisory files they list and whether they are still publishing.">
+<meta property="og:url" content="https://blackhatandco.com/case-csaf-adoption.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/csaf-adoption-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSAF Adoption: Two Providers Hold 98.6% of the Machine-Readable Advisory Files on Two Public Registries, and the Other 52 Hold a Median of 7 | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We read the two public CSAF registries and each listed provider&#x27;s own listing files, and counted who answers, how many advisory files they list and whether they are still publishing.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/csaf-adoption-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0529 — Threat data &middot; advisory formats</p>
+      <h1 id="csTitle" class="h1 h1--long">Of 57 organisations on two public CSAF registries, 54 publish a working advisory listing. Two of them hold 98.6% of the files.<br><span class="red">The other 52 list a median of 7 advisory files, and 48 of the 54 changed a file in the past year.</span></h1>
+      <p class="lede">CSAF is the standard format for publishing a security advisory that software can read. There is no single list of who uses it. We read the two public registries we could find, 57 organisations in all, and then each one's own listing files, never an advisory. 56 answered and 54 had a readable listing, 148,902 advisory files in total. Two providers hold 146,789 of them (98.6%); the other 52 list 2,113, a median of 7 each. 48 of the 54 changed a file in the past year.</p>
+      <figure class="cs-cover"><img src="/img/cases/csaf-adoption.jpg" alt="A wall of wooden library card-catalogue drawers with metal handles and printed labels, one drawer pulled open to show index cards"><figcaption class="credit mono">Photo: Raysonho @ Open Grid Scheduler / Grid Engine, CC0, via <a href="https://commons.wikimedia.org/wiki/File:TorontoReferenceLibraryLibraryCatalogs.jpg" rel="noopener">Wikimedia Commons</a>. A library card catalogue, shown for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>The organisations listed on two public CSAF registries, one run by a German federal agency and one by a German industrial CERT. No provider is named.</dd></div>
+          <div><dt>What</dt><dd>How many answer, how many advisory files each lists, how concentrated that is and whether providers are still publishing.</dd></div>
+          <div><dt>When</dt><dd>The registries and each provider's listing files, read on 14 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>Providers worldwide, but both registries are run from Germany.</dd></div>
+          <div><dt>Why it matters</dt><dd>Advisories a machine can read are what lets a company check automatically whether a flaw affects it. We measured how much of that exists on the public lists.</dd></div>
+          <div><dt>How we know</dt><dd>Only each provider's own machine-readable listing files were read, at most one request a second. We wrote six hypotheses and the counting rules before reading any listing.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>57 / 56 / 54</strong><span>registry entries, answered, and with a readable listing</span></li>
+          <li><strong>98.6%</strong><span>of 148,902 advisory files held by two providers</span></li>
+          <li><strong>7</strong><span>median advisory files listed by a provider</span></li>
+          <li><strong>48 of 54</strong><span>changed a file in the past 365 days</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by any registry operator or provider; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">CSAF lets a vendor publish its security advisories as files that tools can fetch and read without a person. A vendor announces itself with a small file at a fixed address, and registries gather those addresses. We wrote six hypotheses and the counting rules before reading any provider's listing, having seen only the sizes of the two registries and the layout of one provider's metadata file. We then read the registries and, for each listed provider, only the listing files the standard defines for finding its advisories.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote six hypotheses and the counting rules on 14 December 2026, before reading any provider's listing. We had seen how many entries the two registries hold and one provider's metadata layout. The pre-registration says so.</li>
+          <li>Read both registries (15 entries from the BSI lister, 42 from the CERT@VDE aggregator, 57 in all, none in both). Neither states a reuse licence, so we kept to counts and distributions and republish no list.</li>
+          <li>For each entry read its metadata file and then only its listing files, the change lists and index files the standard defines for directories and the feeds it defines for ROLIE publishing. No advisory was opened. We kept to one request a second per host, with a generic client name and no contact details, and did not retry a refusal.</li>
+          <li>Counted each distinct file in the listings, took its year from its folder or published date, and called a provider active if any file changed in the 365 days to 14 December 2026.</li>
+          <li>Compared the two registries' entries, and counted the providers by size, first year and time since a file last changed.</li>
+          <li>Ran the collection twice. The first run read only one directory per provider and we corrected it after seeing results (reported below).</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>57 entries on the two registries; 56 answered with valid metadata (98.2%; 95% range 90.7% to 99.7%, added post hoc). One answered 403 and was not retried.</p></li>
+          <li><span class="mono f__no">F-02</span><p>54 of the 56 had a readable listing (49 change lists, 5 feeds). Of the two others, one lists 160 directory locations that all asked for a sign-in (401), and one has a feed that holds no entries.</p></li>
+          <li><span class="mono f__no">F-03</span><p>The listings hold 148,902 advisory files. The largest provider lists 115,903 (77.8%), the second 30,886 (20.7%); together 98.6%. The top three hold 99.2%. The other 52 providers list 2,113 files between them.</p></li>
+          <li><span class="mono f__no">F-04</span><p>The median provider lists 7 files (quartiles 2 and 26; 90th percentile 99). 30 of the 54 list fewer than 10 and 14 list two or fewer.</p></li>
+          <li><span class="mono f__no">F-05</span><p>The registries differ. The 42 entries from the hosting aggregator all answer and list a median of 6 files (largest 123, 587 in all); the 12 other entries with a listing list a median of 83. The hosted entries share one host, so they are not independent.</p></li>
+          <li><span class="mono f__no">F-06</span><p>48 of the 54 (88.9%; 95% range 77.8% to 94.8%, added post hoc) changed a file in the past year, 29 in the last 30 days. 6 had not. The hypothesis that a quarter or more were idle was not met.</p></li>
+          <li><span class="mono f__no">F-07</span><p>Providers are still joining: by first year of any listed file, 21 started in 2024 to 2026 and 19 in 2020 to 2023; 10 first appear in 2026. The two giants also grew: the files listed by year went from 15,184 in 2025 to 51,661 in 2026, almost all from them. Without the top two it is 360 and 477 (post hoc).</p></li>
+          <li><span class="mono f__no">F-08</span><p>A provider's metadata file is rarely edited: 46 of 56 were last updated over a year ago (median 767 days). That says the file is stable, not that the provider has stopped.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This is a count of two public lists, not a census of who publishes CSAF.</strong> A provider that publishes without registering is invisible here, and we did not look for one. We name no provider, did not open any advisory, and make no claim about the quality, completeness or timeliness of anything listed. Neither registry's operator or any provider was asked.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>The first collection read only the first directory each provider publishes. One provider publishes 160 directory locations and three others two to four. We had seen the first run's results (51,325 files, the top three holding 97.6%, 7 of 54 providers idle) when we changed the collector to read every published listing and ran it again. This report gives the second run. The change was to the collector, not to any hypothesis; the same hypotheses were met or missed in both runs.</li>
+          <li>The pre-registration said we would not retry a refusal. For the one provider whose 160 locations all asked for a sign-in, the collector kept going and made about 320 requests that were each refused, over about six minutes. The collector now stops at the first refusal for a provider. The refused address is a published listing address and nothing was bypassed.</li>
+          <li>One entry answered with a 403 and was not retried, so we know nothing of its listing.</li>
+          <li>We counted listing rows, not advisories: no file was opened, so we cannot say whether a provider lists one file per advisory, per vulnerability or per product. The largest providers' counts may be of a different kind from the smallest.</li>
+          <li>'Changed in the past year' counts any revision. For the largest provider 103,535 of 115,903 files show a change, so for it this does not mean new advisories. Each change is listed in the corrections log inside the data download.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Most providers list only a handful of advisory files</h3><a href="/img/cases/csaf/c01_bands.png"><img src="/img/cases/csaf/c01_bands.png" alt="Most providers list only a handful of advisory files" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is a number of providers, grouped by how many advisory files they list. The two largest are in red.<span class="nums"><b>Numbers.</b> Providers with a readable listing by files listed: 1 to 9: 30; 10 to 49: 15; 50 to 199: 5; 200 to 999: 2; 1,000 or more: 2.</span></figcaption></figure>
+        <figure class="datafig"><h3>Two providers list 98.6% of all the files</h3><a href="/img/cases/csaf/c02_concentration.png"><img src="/img/cases/csaf/c02_concentration.png" alt="Two providers list 98.6% of all the files" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is one provider with a readable listing, ranked by the number of advisory files it lists, on a log scale. Red marks the two that hold 98.6%.<span class="nums"><b>Numbers.</b> Files listed by rank: 115,903, 30,886, 893, 299, 123, 99, and so on down to 1; 54 providers, 148,902 files in all.</span></figcaption></figure>
+        <figure class="datafig"><h3>Providers keep arriving: 10 have their first listed file in 2026</h3><a href="/img/cases/csaf/c03_first_year.png"><img src="/img/cases/csaf/c03_first_year.png" alt="Providers keep arriving: 10 have their first listed file in 2026" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is the number of providers whose earliest listed file is from that year, split by registry. 2026 runs to 14 December.<span class="nums"><b>Numbers.</b> Providers by first year of a listed file (other registry / hosted): before 2019: 4 / 3; 2019: 2 / 5; 2020: 0 / 5; 2021: 0 / 3; 2022: 2 / 4; 2023: 0 / 5; 2024: 3 / 2; 2025: 0 / 6; 2026: 1 / 9.</span></figcaption></figure>
+        <figure class="datafig"><h3>Most providers changed a file this year, but a few have gone quiet</h3><a href="/img/cases/csaf/c04_active.png"><img src="/img/cases/csaf/c04_active.png" alt="Most providers changed a file this year, but a few have gone quiet" loading="lazy"></a><figcaption><b>Plain-language read.</b> Left, providers by how long ago a listed file last changed. Right, advisory files listed by year, with and without the two largest providers (post hoc).<span class="nums"><b>Numbers.</b> Providers by days since last change: 30 days or less 29, 31 to 90 10, 91 to 365 9, over 365 6. Files by year excluding the top two: 2019 40, 2020 122, 2021 245, 2022 276, 2023 256, 2024 294, 2025 360, 2026 477.</span></figcaption></figure>
+        <h2>The six hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before reading any provider's listing. Five were met and one missed. We set them knowing only the registries' sizes, so most were easy to meet. The <a href="/downloads/CSAF-adoption-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. At least 80% of registry entries are reachable</td><td>98.2% (56 of 57)</td><td>Yes</td></tr><tr><td>H2. At least 25% of providers with a listing were idle for 365 days</td><td>11.1% (6 of 54)</td><td>No</td></tr><tr><td>H3. The three largest providers hold at least 60% of the files</td><td>99.2%</td><td>Yes</td></tr><tr><td>H4. The median provider lists 20 or fewer files</td><td>7 files</td><td>Yes</td></tr><tr><td>H5. Hosted entries have a lower median than the other entries</td><td>6 files against 83</td><td>Yes</td></tr><tr><td>H6. At least as many providers started in 2024 to 2026 as in 2020 to 2023</td><td>21 against 19</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: Who publishes machine-readable security advisories">
+          <source src="/downloads/CSAF-adoption-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/CSAF-adoption-evidence-file-film-720p.mp4">Download the film (MP4, 2.7 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/CSAF-adoption-evidence-file.pdf"><span>Download the PDF (9 pages, 477 KB)</span></a> <a class="btn btn--ghost" href="/downloads/CSAF-adoption-evidence-file-web.html"><span>Web report (510 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/CSAF-adoption-evidence-file-film.mp4"><span>Film, 1080p (3.1 MB)</span></a> <a class="btn btn--ghost" href="/downloads/CSAF-adoption-evidence-file-data.zip"><span>Data tables and corrections log (4 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, six pre-registered hypotheses scored (five met, one missed), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Automatic checks of whether a flaw affects you depend on advisories a machine can read. We measured how much exists on the public lists.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security advice for any one organisation. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
