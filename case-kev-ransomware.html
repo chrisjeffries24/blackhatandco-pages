@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISA's Ransomware Flag Arrives Late: 52 of 55 New KEV Entries Were Flagged After Listing | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. We read all 359 snapshots of CISA&#x27;s Known Exploited Vulnerabilities catalogue from January 2025 to December 2026 and measured when each entry was first marked as used in ransomware.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-kev-ransomware.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CISA's Ransomware Flag Arrives Late: 52 of 55 New KEV Entries Were Flagged After Listing | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. We read all 359 snapshots of CISA&#x27;s Known Exploited Vulnerabilities catalogue from January 2025 to December 2026 and measured when each entry was first marked as used in ransomware.">
+<meta property="og:url" content="https://blackhatandco.com/case-kev-ransomware.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/kev-ransomware-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CISA's Ransomware Flag Arrives Late: 52 of 55 New KEV Entries Were Flagged After Listing | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. We read all 359 snapshots of CISA&#x27;s Known Exploited Vulnerabilities catalogue from January 2025 to December 2026 and measured when each entry was first marked as used in ransomware.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/kev-ransomware-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0524 — Threat data &middot; vulnerability lists</p>
+      <h1 id="csTitle" class="h1 h1--long">CISA's ransomware flag arrives late.<br><span class="red">52 of 55 new entries got it after listing; 64 old ones got it years on.</span></h1>
+      <p class="lede">CISA's list of exploited vulnerabilities carries a field that says whether a bug is known to be used in ransomware. We read the list's whole public history, 359 snapshots from January 2025 to December 2026, and dated every change. Of the 577 entries added in that time, 55 carry the flag today, and only 3 had it on the day they first appeared. Half of the rest got it within 20 days. And 64 entries that were on the list before 2025 were flagged between one and five years after they were listed.</p>
+      <figure class="cs-cover"><img src="/img/cases/kev-ransomware.jpg" alt="A brass and glass hourglass with white sand, lit from the side against a dark background"><figcaption class="credit mono">Photo: John Morgan, CC BY 2.0, via <a href="https://commons.wikimedia.org/wiki/File:Hourglass_with_sand.jpg" rel="noopener">Wikimedia Commons</a>, cropped. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>CISA, which maintains the Known Exploited Vulnerabilities (KEV) catalogue, and the vendors whose products appear in it. No person is named.</dd></div>
+          <div><dt>What</dt><dd>When the field knownRansomwareCampaignUse changes from Unknown to Known for an entry, measured across all 359 public snapshots of the catalogue.</dd></div>
+          <div><dt>When</dt><dd>Snapshots from 27 January 2025 to 12 December 2026, analysed on 14 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>Worldwide: the catalogue lists bugs in products used everywhere. Entries are CVE numbers, not organisations.</dd></div>
+          <div><dt>Why it matters</dt><dd>Teams that rank patching by the ransomware flag are using a signal that mostly appears after the listing, and sometimes years after.</dd></div>
+          <div><dt>How we know</dt><dd>CISA's own kev-data repository on GitHub, whose commit history records each change. The data is CC0 and nothing was checked against ransomware reports.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>3 of 55</strong><span>new entries flagged on the day they were listed and still carrying the flag</span></li>
+          <li><strong>20 days</strong><span>median wait for the 53 new entries that got the flag later</span></li>
+          <li><strong>64</strong><span>entries listed before 2025 that were flagged during the window, median 2.6 years after listing</span></li>
+          <li><strong>29%</strong><span>of all flag changes are Microsoft entries, against 22% of the catalogue</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 14 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by a vulnerability-management specialist, statistician or lawyer; no questions were put to CISA</dd></div>
+        </dl>
+        <p class="dossier__brief">When a security team reads CISA's KEV list it sees one field that says whether a bug is known to be used in ransomware campaigns. We wanted to know how that field behaves in time: set when an entry is listed, or added afterwards, and how long afterwards. The list itself keeps no change log, but CISA's data mirror on GitHub does, so the answer can be read directly. We wrote five hypotheses before reading it.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Wrote five hypotheses and the publication rule before reading any history, having seen only the current totals (364 flagged of 1,825).</li>
+          <li>Read every commit that changed the catalogue's JSON file in CISA's kev-data repository: 359 readable snapshots, 27 January 2025 to 12 December 2026, one snapshot skipped because the file was damaged.</li>
+          <li>Followed each of the 1,829 CVE entries through the snapshots and recorded the first snapshot in which it appeared and the first in which the flag read Known.</li>
+          <li>Split the entries into those already on the list in January 2025 and those added later, because only the later ones can be seen from their first day.</li>
+          <li>Counted delays, batches, vendors and removals, and tested the five hypotheses. Added one post hoc check, labelled as such, on entries with at least 90 days of follow-up.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>The flag is mostly applied after the entry is listed. Of 55 entries added since January 2025 that carry it now, 3 had it when first listed and 52 got it later (95%).</p></li>
+          <li><span class="mono f__no">F-02</span><p>The wait is short for half and long for a few. For the 53 new entries that were flagged later, the median wait from listing was 20 days; 19 within a week, 31 within a month, 8 over 180 days and the longest 554 days.</p></li>
+          <li><span class="mono f__no">F-03</span><p>It reaches back. 64 of the 1,007 entries that were on the list unflagged in January 2025 (6.4%) were flagged by December 2026, a median 2.6 years after they were listed. 52 of them had been listed for over a year.</p></li>
+          <li><span class="mono f__no">F-04</span><p>Changes come in batches. 117 entries changed on 56 days, but 4 days carry 37 of the changes (32%). The biggest, on 12 May 2025, flagged 14 entries at once; 13 of them were old.</p></li>
+          <li><span class="mono f__no">F-05</span><p>One vendor dominates. Microsoft has 34 of the 117 changes (29%) against 22% of the catalogue, and 30% of its entries are flagged against 20% overall. Only four other vendors have five or more.</p></li>
+          <li><span class="mono f__no">F-06</span><p>The flag is never taken back. We found no entry changed from Known to Unknown in 22 months.</p></li>
+          <li><span class="mono f__no">F-07</span><p>The share flagged is lower for recent years (13% of 2025 entries, 9% of 2026 entries, against 23% to 27% for 2021 to 2024), and we cannot say how much of that is flags still to come.</p></li>
+          <li><span class="mono f__no">F-08</span><p>In plain terms: Unknown means CISA lacks confirmation. A list sorted by the flag on listing day would miss 52 of 55 eventually-flagged recent entries on day one.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>We read a label, not the world.</strong> The flag records what CISA has confirmed. We did not check any entry against ransomware reports, so we cannot say whether late flags mean late evidence, slow paperwork or neither. Repository snapshots can run a few days behind the catalogue, so delays of a few days are not meaningful.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>We checked whether an entry could appear before its date of addition. Four did (one by 14 days, three by a day); we kept CISA's dates and say so.</li>
+          <li>One pre-registered result (the median wait, H2) mixes two very different groups. We report it as written and show new and old entries apart.</li>
+          <li>The 90-day follow-up check was added after the main totals were seen. It is labelled post hoc and does not feed any hypothesis.</li>
+          <li>Each change is listed in the corrections log inside the data download.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>Most new flags arrive within a month; a few take a year</h3><a href="/img/cases/kevransom/c01_delay.png"><img src="/img/cases/kevransom/c01_delay.png" alt="Most new flags arrive within a month; a few take a year" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar counts new entries (added after January 2025) that were listed without the flag and got it later. Red bars are waits over 30 days.<span class="nums"><b>Numbers.</b> 53 entries. Waits from listing: 0 to 7 days 19, 8 to 30 days 12, 31 to 90 days 10, 91 to 180 days 4, over 180 days 8. Median 20 days, middle half 3 to 68. A further 3 entries had the flag on the day they appeared.</span></figcaption></figure>
+        <figure class="datafig"><h3>Old entries were flagged years after they were listed</h3><a href="/img/cases/kevransom/c02_old.png"><img src="/img/cases/kevransom/c02_old.png" alt="Old entries were flagged years after they were listed" loading="lazy"></a><figcaption><b>Plain-language read.</b> These entries were already on the list unflagged in January 2025. Each bar counts how many were flagged after a given number of years on the list.<span class="nums"><b>Numbers.</b> 64 entries. Years from listing to flag: under 1 year 12, 1 to 2 years 14, 2 to 3 years 11, 3 to 4 years 13, over 4 years 14. Median 967 days (2.6 years). By year listed: 2021 13, 2022 22, 2023 3, 2024 20, 2025 6.</span></figcaption></figure>
+        <figure class="datafig"><h3>Flags are applied in bursts</h3><a href="/img/cases/kevransom/c03_months.png"><img src="/img/cases/kevransom/c03_months.png" alt="Flags are applied in bursts" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is a month. Dark is a change to an entry added during the window; red is a change to an entry already listed in January 2025. Most months have few and a handful have many.<span class="nums"><b>Numbers.</b> 117 changes on 56 days. Four days with five or more carry 37 (32%): 12 May 2025 (14), 14 August 2026 (10), 9 June 2025 (8), 7 April 2025 (5). Sixteen of 23 months have 5 or fewer.</span></figcaption></figure>
+        <figure class="datafig"><h3>One vendor holds three in ten flag changes</h3><a href="/img/cases/kevransom/c04_vendors.png"><img src="/img/cases/kevransom/c04_vendors.png" alt="One vendor holds three in ten flag changes" loading="lazy"></a><figcaption><b>Plain-language read.</b> The dark bar is a vendor's share of all 117 flag changes. The grey bar is its share of the whole catalogue. Only vendors with five or more changes are shown.<span class="nums"><b>Numbers.</b> Changes (of 117): Microsoft 34, Ivanti 6, Fortinet 5, Oracle 5, SonicWall 5; the other 45 vendors 62. Catalogue entries (of 1,826): Microsoft 394, Oracle 46, Ivanti 38, Fortinet 33, SonicWall 20.</span></figcaption></figure>
+        <figure class="datafig"><h3>The flagged share is lower for recent entries, which may just be time</h3><a href="/img/cases/kevransom/c05_year.png"><img src="/img/cases/kevransom/c05_year.png" alt="The flagged share is lower for recent entries, which may just be time" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each bar is the share of entries added in that year that carry the flag today. Recent years have had less time to collect flags, so the gap is not a finding about ransomware.<span class="nums"><b>Numbers.</b> Flagged of listed: 2021 84 of 311, 2022 132 of 555, 2023 43 of 187, 2024 44 of 186, 2025 31 of 245, 2026 30 of 342.</span></figcaption></figure>
+        <h2>The five hypotheses and how they came out</h2>
+        <p>Written on 14 December 2026, before the history was read. Four were met and one was not. The <a href="/downloads/KEV-ransomware-flag-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Of new entries flagged at the end, more than half were not flagged on the day they first appeared</td><td>52 of 55 (94.5%) were flagged later</td><td>Yes</td></tr><tr><td>H2. Median delay from listing to flag, for entries that flipped, is over 30 days</td><td>337 days over all 117 flips; new entries alone 20 days, old entries 967 days</td><td>Yes as written; not for new entries alone</td></tr><tr><td>H3. Ten vendors account for at least half of all flips</td><td>72 of 117 (61.5%)</td><td>Yes</td></tr><tr><td>H4. At least one entry has its flag removed</td><td>None of 1829 entries</td><td>No</td></tr><tr><td>H5. At least a quarter of flips happen on days with five or more flips</td><td>37 of 117 (31.6%) on 4 days</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: The KEV ransomware flag">
+          <source src="/downloads/KEV-ransomware-flag-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/KEV-ransomware-flag-evidence-file-film-720p.mp4">Download the film (MP4, 3.6 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/KEV-ransomware-flag-evidence-file.pdf"><span>Download the PDF (10 pages, 470 KB)</span></a> <a class="btn btn--ghost" href="/downloads/KEV-ransomware-flag-evidence-file-web.html"><span>Web report (468 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/KEV-ransomware-flag-evidence-file-film.mp4"><span>Film, 1080p (4.0 MB)</span></a> <a class="btn btn--ghost" href="/downloads/KEV-ransomware-flag-evidence-file-data.zip"><span>Data tables and corrections log (32 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="https://github.com/chrisjeffries24/kev-ransomware-flag"><span>Script and data on GitHub</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 10-page report, five pre-registered hypotheses scored (four met, one not), and the full per-entry timeline as CC0 data, so anyone can rerun it.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Many tools and teams treat a vendor-supplied flag as a fact about today. We check when a field was set, what the label does and does not say, and what a reader would have missed, before anyone builds a rule on it.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security, legal or investment advice. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
