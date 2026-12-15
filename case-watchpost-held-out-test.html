@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchpost Held-Out Test: Alert Rules Found 3 of 6 Threats in 580 Unseen Agency Headlines | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. The frozen 0514 alert rules for threats against public officials, run on 580 agency headlines they were not tuned on: 4 alerts, 3 of 6 relevant headlines found, against 13 of 14 in sample. Seven of 8 hypotheses met. Wide intervals; counts only.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-watchpost-held-out-test.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Watchpost Held-Out Test: Alert Rules Found 3 of 6 Threats in 580 Unseen Agency Headlines | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. The frozen 0514 alert rules for threats against public officials, run on 580 agency headlines they were not tuned on: 4 alerts, 3 of 6 relevant headlines found, against 13 of 14 in sample. Seven of 8 hypotheses met. Wide intervals; counts only.">
+<meta property="og:url" content="https://blackhatandco.com/case-watchpost-held-out-test.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/watchpost-heldout-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Watchpost Held-Out Test: Alert Rules Found 3 of 6 Threats in 580 Unseen Agency Headlines | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. The frozen 0514 alert rules for threats against public officials, run on 580 agency headlines they were not tuned on: 4 alerts, 3 of 6 relevant headlines found, against 13 of 14 in sample. Seven of 8 hypotheses met. Wide intervals; counts only.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/watchpost-heldout-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0543 — Method and tooling &middot; held-out test</p>
+      <h1 id="csTitle" class="h1 h1--long">We froze our 0514 alert rules and ran them on 580 headlines from Europol, the FBI and its Internet Crime Complaint Center that they had never seen. They raised 4 alerts and found 3 of the 6 relevant headlines, against 13 of 14 on the headlines they were tuned on.<br><span class="red">With only 6 relevant headlines the recall interval runs from 0.19 to 0.81, so the fall from 0.93 is likely but not proven, and its size is unknown. Seven of 8 pre-registered hypotheses held.</span></h1>
+      <p class="lede">In case 0514 we built a short list of word rules that flag agency headlines about threats, swatting and intimidation aimed at public officials and bodies. It scored 13 of 14 on the 348 headlines we wrote it on, which says little about new headlines. So we froze it, and on 15 December 2026 ran it on 580 headlines from the same kinds of agency that it had not been written on, 480 from Europol, 51 from the FBI's Internet Crime Complaint Center (2017 to 2020) and 49 from FBI press releases. The rules raised 4 alerts. Two labellers, one of them a separate model that had not seen the rules, agreed on 6 relevant headlines, and the rules found 3 of them. That is 0.50 recall against 0.93 in sample, from far too few cases to be precise. This is a test on older and unseen headlines, not a year of running. We counted alerts; we did not read any article, and we do not print any headline.</p>
+      <figure class="cs-cover"><img src="/img/cases/watchpost-heldout.jpg" alt="Rembrandt's 1642 militia painting The Night Watch, cropped to the two central officers in black and pale yellow, with a girl in a pale gown behind them, a drummer at the right edge and pikes and muskets rising into a dark hall"><figcaption class="credit mono">Painting: Rembrandt, 'The Night Watch', 1642, Rijksmuseum, public domain, via <a href="https://commons.wikimedia.org/wiki/File:The_Night_Watch_-_HD.jpg" rel="noopener">Wikimedia Commons</a>, cropped Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Anyone who builds or buys keyword alert rules and reads their accuracy off the same data they were written on. No person or agency official is named.</dd></div>
+          <div><dt>What</dt><dd>How the frozen 0514 rules score on 580 headlines they were not tuned on, with two labellers and the first draft of the rules as a comparison.</dd></div>
+          <div><dt>When</dt><dd>Headlines dated 2017 to 2026-12-14, collected on 15 December 2026 after the rules froze on 11 December.</dd></div>
+          <div><dt>Where</dt><dd>Public listing pages of Europol, the FBI press room and the FBI Internet Crime Complaint Center. Not the Department of Justice, which refused.</dd></div>
+          <div><dt>Why it matters</dt><dd>An alert rule that scores well on its own sample can fall away on new data. Counting how far, and with what uncertainty, is the honest way to quote it.</dd></div>
+          <div><dt>How we know</dt><dd>8 hypotheses were fixed and hashed before any held-out headline was collected or read. We publish totals; the headlines stay private.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>580</strong><span>agency headlines the rules had not seen</span></li>
+          <li><strong>3 of 6</strong><span>relevant headlines found (13 of 14 in sample)</span></li>
+          <li><strong>4</strong><span>alerts in 580 headlines; 0.69 per 100 against 4.3 in sample</span></li>
+          <li><strong>Seven</strong><span>of 8 pre-registered hypotheses met</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated method test</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 15 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by any agency or by the people who label threats for a living; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">This case reads public headline lists and publishes counts. The listing pages of the FBI's Internet Crime Complaint Center and press room are US government publications, and Europol's legal notice allows reuse with acknowledgement of the source. We read robots.txt first, loaded each listing page once at a slow pace with a plain client name, never followed a headline to its own page, and left out the Department of Justice because it answered HTTP 403. No headline text, link or name is published here.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Froze the 0514 alert rules (file hash recorded) before collecting anything new, with the first draft of the rules kept for comparison.</li>
+          <li>Fixed 8 hypotheses, the definitions and the labelling plan before collecting, and hashed them. One amendment before any headline was read widened the pages collected, because the FBI's deeper pages timed out and CISA's paging returned the same ten headlines.</li>
+          <li>Collected 699 headlines, removed the 119 already in 0514, and kept 580: 480 Europol, 51 FBI IC3, 49 FBI press releases.</li>
+          <li>Had two labellers mark relevant headlines from the headline text alone without alert flags: the author of the rules, and a separate model given only the rubric. Primary scores use the separate model.</li>
+          <li>Added after seeing the results, and labelled post hoc: scores by source, what the misses had in common, pooled scores and how many headlines a tighter estimate needs.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>On 580 unseen headlines the rules raised 4 alerts (0.69 per 100 against 4.3 in sample) and found 3 of 6 relevant headlines: recall 0.50 (95% interval 0.19 to 0.81) against 0.93 in sample (H1 held). Precision was 0.75 on 4 alerts against 0.87 (H2 held).</p></li>
+          <li><span class="mono f__no">F-02</span><p>The first draft of the rules found 2 of 6 and raised 2 alerts; the tuned rules found 3 (H3 held), a gain of one headline. Precision of the first draft was 1.00 (H4 held). One headline cannot separate the two.</p></li>
+          <li><span class="mono f__no">F-03</span><p>The relevant rate fell to 1.0% of headlines from 4.0% (H6 held), mostly because 83% of the new headlines are Europol, which had none in either sample. Within IC3 it was 5.9% against 8.7% in sample; in FBI press releases 6.1% against 2.0%. Post hoc.</p></li>
+          <li><span class="mono f__no">F-04</span><p>The three misses had no word in common with the rules: two were threats or violence aimed at senior office holders or federal task force officers, whose titles were not on the rules' context list, and one was a cyber warning about voting that used the word 'threats' where the cyber rule wanted an attack word. Post hoc.</p></li>
+          <li><span class="mono f__no">F-05</span><p>The one false alert is a headline about swatting aimed at residents. The separate model marked it not relevant; the rules' author marked it relevant, as 0514 did for swatting, so with the author's labels precision is 1.00 (H5 missed, with one false alert). The two labellers agreed on 99.5% of headlines, kappa 0.80 (H7 held).</p></li>
+          <li><span class="mono f__no">F-06</span><p>With broader labels (every headline either labeller found relevant or borderline, 16 in all) the rules found 4 of 16, recall 0.25. The answer depends on where the line for 'relevant' is drawn. Post hoc.</p></li>
+          <li><span class="mono f__no">F-07</span><p>Seven of 8 hypotheses held and one missed. At 6 relevant headlines, the recall interval is wide; about 62 relevant headlines would be needed for plus or minus 0.10.</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This is a small test and says so.</strong> Only six headlines were relevant, so recall comes with an interval from 0.19 to 0.81 and one headline moves it by 17 points. Both labellers are language models, one of them the author of the rules, not people who do this work, and the rubric was written by us. Headlines are what an agency chooses to publish, not all threats. The sample has 480 Europol headlines, a source with none in either test, and the FBI's deeper pages did not load. We did not read any article behind a headline, and no rule was changed after the results, so a new rule version would need another untouched sample.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>H5 missed. We expected at most 20% of false alerts to come from the swatting rule; the only false alert did, and the two labellers disagree on it.</li>
+          <li>Deviation, made before any held-out headline was read and recorded in amendment 1: the FBI press-room pages 1 to 11 each timed out and CISA's paging returned the first page again, so we added four FBI IC3 year pages (2017 to 2020) and Europol pages 30 to 49. We did not retry the FBI pages, because first-page-fine-then-silence looks like rate limiting.</li>
+          <li>The Department of Justice news page answered HTTP 403 and was left out; we did not retry it by any other route. Europol, the FBI press room and the FBI IC3 are therefore the only sources, and the FBI press room contributes 49 headlines from a single deeper page.</li>
+          <li>The collection run printed its own alert counts by source before labelling (counted over headlines already in 0514, so they said nothing about the held-out set). No headline was read before labelling.</li>
+          <li>The labels of the rules' author were written without seeing the rules' output, but the author wrote the rules and the 0514 labels; the separate model is the primary scorer for that reason.</li>
+          <li>Nothing was labelled from the article behind a headline, and no headline text, link or name is published.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>On unseen headlines recall fell from 0.93 to 0.50, on six relevant ones</h3><a href="/img/cases/wpt/c01_scores.png"><img src="/img/cases/wpt/c01_scores.png" alt="On unseen headlines recall fell from 0.93 to 0.50, on six relevant ones" loading="lazy"></a><figcaption><b>Plain-language read.</b> Recall and precision of the tuned (v2) and first-draft (v1) rules, in sample and on the held-out headlines, with 95% Wilson intervals. Held-out in red.<span class="nums"><b>Numbers.</b> Held-out: 580 headlines, 6 relevant (labeller B), 4 v2 alerts. In sample: 348 headlines, 14 relevant, 15 v2 alerts.</span></figcaption></figure>
+        <figure class="datafig"><h3>The relevant rate is 5.9% in IC3 and 6.1% in FBI press releases; Europol has none</h3><a href="/img/cases/wpt/c02_rate.png"><img src="/img/cases/wpt/c02_rate.png" alt="The relevant rate is 5.9% in IC3 and 6.1% in FBI press releases; Europol has none" loading="lazy"></a><figcaption><b>Plain-language read.</b> Relevant headlines per 100 headlines by source, in the 0514 sample and the held-out set, with counts. Post hoc.<span class="nums"><b>Numbers.</b> 0514: 348 headlines. Held-out: 580 headlines. Relevant per labeller B for the held-out set.</span></figcaption></figure>
+        <figure class="datafig"><h3>Of 6 relevant headlines, 3 raised an alert; the misses use words the rules lack</h3><a href="/img/cases/wpt/c03_found.png"><img src="/img/cases/wpt/c03_found.png" alt="Of 6 relevant headlines, 3 raised an alert; the misses use words the rules lack" loading="lazy"></a><figcaption><b>Plain-language read.</b> Each relevant headline described generically, and whether the first-draft (v1) and tuned (v2) rules raised an alert. The swatting headline is where the labellers disagree. Post hoc.<span class="nums"><b>Numbers.</b> Held-out set of 580 headlines; 6 relevant by labeller B, one more headline where the labellers disagree.</span></figcaption></figure>
+        <figure class="datafig"><h3>Six relevant headlines cannot pin recall down; about 60 could</h3><a href="/img/cases/wpt/c04_need.png"><img src="/img/cases/wpt/c04_need.png" alt="Six relevant headlines cannot pin recall down; about 60 could" loading="lazy"></a><figcaption><b>Plain-language read.</b> Half-width of the 95% Wilson interval around a recall of 0.80, by number of relevant headlines. Post hoc.<span class="nums"><b>Numbers.</b> Our calculation. Recall of 0.80 is the pooled score over the 0514 and held-out sets.</span></figcaption></figure>
+        <h2>The 8 hypotheses and how they came out</h2>
+        <p>Written on 15 December 2026, before any held-out headline was collected. Seven were met and one missed. With six relevant headlines, a result that goes the predicted way is not strong evidence. The <a href="/downloads/Watchpost-held-out-test-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. Held-out recall of v2 is below its in-sample 0.929</td><td>0.50 (3 of 6; interval 0.19 to 0.81)</td><td>Yes</td></tr><tr><td>H2. Held-out precision of v2 is below its in-sample 0.867</td><td>0.75 (3 of 4; interval 0.30 to 0.95)</td><td>Yes</td></tr><tr><td>H3. v2 recall exceeds v1 recall</td><td>v2 0.50, v1 0.33</td><td>Yes</td></tr><tr><td>H4. v2 precision is no higher than v1 precision</td><td>v2 0.75, v1 1.00</td><td>Yes</td></tr><tr><td>H5. At most 20% of false alerts come from the swatting rule</td><td>1 of 1 false alerts</td><td>No</td></tr><tr><td>H6. Held-out relevant rate is below 4.0%</td><td>1.0% (6 of 580)</td><td>Yes</td></tr><tr><td>H7. Labellers agree with kappa 0.60 or more</td><td>kappa 0.80, agreement 99.5%</td><td>Yes</td></tr><tr><td>H8. Half or more of the alerts come from one source</td><td>FBI IC3 has 3 of 4</td><td>Yes</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: The frozen Watchpost alert rules scored on 580 agency headlines they were not tuned on">
+          <source src="/downloads/Watchpost-held-out-test-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Watchpost-held-out-test-evidence-file-film-720p.mp4">Download the film (MP4, 3.2 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Watchpost-held-out-test-evidence-file.pdf"><span>Download the PDF (9 pages, 542 KB)</span></a> <a class="btn btn--ghost" href="/downloads/Watchpost-held-out-test-evidence-file-web.html"><span>Web report (609 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/Watchpost-held-out-test-evidence-file-film.mp4"><span>Film, 1080p (3.5 MB)</span></a> <a class="btn btn--ghost" href="/downloads/Watchpost-held-out-test-evidence-file-data.zip"><span>Data tables and corrections log (9 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, 8 pre-registered hypotheses scored (7 met, 1 missed), and the counts as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>A score measured on the data a rule was written on is a ceiling, not a forecast. We froze our own rules and counted how far they fall on data they have not seen.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not security or legal advice. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
