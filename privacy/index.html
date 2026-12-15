@@ -31,6 +31,8 @@
 <link rel="stylesheet" href="/css/style.css?v=7">
 <link rel="stylesheet" href="/css/case.css?v=2">
 <link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -64,7 +66,7 @@
       <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Privacy</li></ol></nav>
       <p class="eyebrow mono">// Privacy</p>
       <h1 id="pgTitle" class="h1 pg-h1">Privacy.</h1>
-      <p class="lede">This site is static. It sets no cookies and runs no analytics or advertising trackers of its own.</p>
+      <p class="lede">Nothing is counted unless you say yes. Google Analytics only runs if you accept. There is no advertising and no tracking across other sites.</p>
     </div>
   </section>
 
@@ -72,7 +74,11 @@
     <div class="wrap">
       <div class="dossier">
         <h2>What the site collects</h2>
-        <p>Nothing is stored by the pages themselves. The contact form does not post to a server: it opens your own mail app with the message filled in, and nothing is sent until you press send there.</p>
+        <p>The contact form does not post to a server: it opens your own mail app with the message filled in, and nothing is sent until you press send there.</p>
+        <h2 id="cookies">Cookies and analytics</h2>
+        <p><strong>Visit counts.</strong> Nothing is counted unless you accept analytics in the cookie notice. We do not run our own visit counter.</p>
+        <p><strong>Google Analytics (only if you accept).</strong> If you choose &ldquo;Accept analytics&rdquo; in the cookie notice, we load Google Analytics 4. It sets the cookies <code>_ga</code> and <code>_ga_*</code> and sends usage data to Google, which can see your IP address. Advertising features and Google signals are switched off. If you decline, nothing is loaded from Google and no Google cookie is set. If you change your mind, the cookies are removed.</p>
+        <p><strong>Your choice.</strong> It is remembered in your browser&rsquo;s local storage for 12 months. <button type="button" class="cookie-link" data-cookie-settings>Change cookie settings</button></p>
         <h2>Third parties</h2>
         <p>The pages load fonts from Google Fonts, which means Google can see a request from your browser. Our web host keeps standard server logs.</p>
         <h2>Contact</h2>
@@ -107,6 +113,7 @@
         <li><a href="/cases/">Case files</a></li>
         <li><a href="/#contact">Contact</a></li>
         <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></li>
       </ul></div>
     </nav>
     <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers. Nothing here is legal or medical advice.</p>
