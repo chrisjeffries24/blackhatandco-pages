@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-Source Patch Lag: 96.2% of 12,362 Advisories Were Published After the Fix, Median 11 Days Later | Blackhat &amp; Co.</title>
+<meta name="description" content="Self-initiated research case file. 12,362 advisory and package pairs from the GitHub Advisory Database in npm, PyPI and crates.io, 16 December 2021 to 15 December 2026: the fix was released on or before the advisory day in 96.2%, a median of 11 days earlier; 1.3% were fixed more than 30 days after. Six of 8 hypotheses pre-registered; CC BY 4.0 advisory data. Totals only.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-patch-lag.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open-Source Patch Lag: 96.2% of 12,362 Advisories Were Published After the Fix, Median 11 Days Later | Blackhat &amp; Co.">
+<meta property="og:description" content="Self-initiated research case file. 12,362 advisory and package pairs from the GitHub Advisory Database in npm, PyPI and crates.io, 16 December 2021 to 15 December 2026: the fix was released on or before the advisory day in 96.2%, a median of 11 days earlier; 1.3% were fixed more than 30 days after. Six of 8 hypotheses pre-registered; CC BY 4.0 advisory data. Totals only.">
+<meta property="og:url" content="https://blackhatandco.com/case-patch-lag.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/patch-lag-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open-Source Patch Lag: 96.2% of 12,362 Advisories Were Published After the Fix, Median 11 Days Later | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Self-initiated research case file. 12,362 advisory and package pairs from the GitHub Advisory Database in npm, PyPI and crates.io, 16 December 2021 to 15 December 2026: the fix was released on or before the advisory day in 96.2%, a median of 11 days earlier; 1.3% were fixed more than 30 days after. Six of 8 hypotheses pre-registered; CC BY 4.0 advisory data. Totals only.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/patch-lag-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0541 — Supply chain &middot; open source</p>
+      <h1 id="csTitle" class="h1 h1--long">For 96.2% of 12,362 security advisories on npm, PyPI and crates.io packages, the fixed version was already released on or before the day the advisory was published. The median fix came 11 days earlier.<br><span class="red">Only 1.3% were fixed more than 30 days after. But the advisory date is GitHub's, not the first public report, and many of the fixes a year or more earlier look like advisories added to old fixes. Six of 8 pre-registered hypotheses held.</span></h1>
+      <p class="lede">When a security advisory is published for an open-source package, is there already a fixed version to install? We read the GitHub Advisory Database records for npm, PyPI and crates.io published between 16 December 2021 and 15 December 2026, took each advisory and affected package as a pair, and looked up when the first fixed version was released in the package registry. In 96.2% of the 12,362 pairs the fix was released on or before the advisory day, with a median of 11 days earlier. Only 425 pairs (3.4%) had the fix released after the advisory day, and 165 of them more than 30 days after. This measures the gap between two published dates, not how quickly anyone updated, and advisories are probably published after fixes, which we did not verify.</p>
+      <figure class="cs-cover"><img src="/img/cases/patch-lag.jpg" alt="A c.1890 oil painting of an elderly watchmaker with round glasses at a wooden workbench in a workshop, repairing a small wooden clock case with a tool, a fire glowing in the hearth behind him"><figcaption class="credit mono">Painting: Josef Urban, 'Der Uhrmacher' (The Watchmaker), Vienna, about 1890, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Josef_Urban_Der_Uhrmacher.jpg" rel="noopener">Wikimedia Commons</a>, cropped. Illustration only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Maintainers of open-source packages in npm, PyPI and crates.io whose vulnerabilities got a GitHub-reviewed advisory. No package, maintainer or advisory is named.</dd></div>
+          <div><dt>What</dt><dd>The days between the advisory's published date and the release date of its first fixed version.</dd></div>
+          <div><dt>When</dt><dd>Advisories published 16 December 2021 to 15 December 2026, read on 15 December 2026.</dd></div>
+          <div><dt>Where</dt><dd>The GitHub Advisory Database (CC BY 4.0) via OSV.dev, and the npm, PyPI and crates.io registries' public data.</dd></div>
+          <div><dt>Why it matters</dt><dd>If the fix is usually out before the advisory, the risk lies in who updates, not in waiting for patches. The exceptions are the packages where the advisory came first.</dd></div>
+          <div><dt>How we know</dt><dd>8 hypotheses were fixed before any release date was fetched. We publish totals only; the package list stays private.</dd></div>
+        </dl>
+        <ul class="statrow">
+          <li><strong>12,362</strong><span>advisory and package pairs measured (10,674 advisories)</span></li>
+          <li><strong>96.2%</strong><span>fixed on or before the advisory day</span></li>
+          <li><strong>11 days</strong><span>median: the fix came before the advisory</span></li>
+          <li><strong>1.3%</strong><span>fixed more than 30 days after the advisory</span></li>
+        </ul>
+        <dl class="dossier__meta mono">
+          <div><dt>ENGAGEMENT</dt><dd>Self-initiated data analysis</dd></div>
+          <div><dt>SOURCES</dt><dd>Public only</dd></div>
+          <div><dt>STATUS</dt><dd>Edition 1, 15 December 2026</dd></div>
+          <div><dt>REVIEW</dt><dd>Not checked by any registry, maintainer or GitHub; nobody was asked</dd></div>
+        </dl>
+        <p class="dossier__brief">This case reads public advisory records and registry release dates and publishes counts. The advisories are the GitHub Advisory Database (CC BY 4.0), taken from OSV.dev's bulk export, and only records with a GHSA identifier were used so one licence applies throughout. Release dates come from the npm registry (whose crawler policy allows experimental crawlers at one request a second or less), the PyPI JSON API and the crates.io database dump. We read each ecosystem's terms on 15 December 2026, started requests no faster than one a second, never contacted or installed any package, and publish only counts.</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-list">
+          <li>Took every non-withdrawn GHSA advisory for npm, PyPI and crates.io published from 16 December 2021 to 15 December 2026: 12,921 advisories, of which 11,519 list a fixed version.</li>
+          <li>Fixed eight hypotheses, the definition of lag and the bins before fetching a single release date.</li>
+          <li>Looked up the release date of each fixed version: npm and PyPI package by package at no more than one request started a second, crates.io from its database dump. 93.4% of 13,236 pairs with a fixed version resolved to a date.</li>
+          <li>Defined lag as the first fixed release date minus the advisory date, in days, for 12,362 resolved pairs. Zero or less means the fix came first.</li>
+          <li>Added after seeing the results, and labelled post hoc: a check using the latest fixed version, single-fix advisories only, the share by year, and where the year-old fixes sit.</li>
+        </ul>
+
+        <h2>What we found</h2>
+        <ol class="findings">
+          <li><span class="mono f__no">F-01</span><p>96.2% of 12,362 pairs have the fix released on or before the advisory day, and the median is 11 days before (quartiles 53 and 2 days before). H1 held.</p></li>
+          <li><span class="mono f__no">F-02</span><p>Only 19.9% fall within one day of the advisory, below the 40% we expected (H2 missed). Most fixes come days or weeks earlier: 42.3% two to 30 days before, 27.9% 31 to 364 days before.</p></li>
+          <li><span class="mono f__no">F-03</span><p>425 pairs (3.4%) had the fix after the advisory day, and 165 (1.3%) more than 30 days after. By ecosystem that is npm 0.8%, PyPI 1.9% and crates.io 1.2% (H4 held).</p></li>
+          <li><span class="mono f__no">F-04</span><p>10.8% of PyPI pairs have the fix a year or more before the advisory (H5 held), but post hoc that is concentrated in the first year: 37.4% of PyPI pairs in 2021-22 against 1.0% in 2025-26, which suggests advisories added to old fixes.</p></li>
+          <li><span class="mono f__no">F-05</span><p>Post hoc, the result holds when we use the latest fixed version instead of the earliest (95.5% on or before) or only single-fix advisories (95.6%).</p></li>
+          <li><span class="mono f__no">F-06</span><p>High and critical advisories are no slower than low and moderate ones (1.3% against 1.3% more than 30 days after, H7 held).</p></li>
+          <li><span class="mono f__no">F-07</span><p>Six of 8 hypotheses held and two missed: H2 (a same-day release) and H8 (93.4% of pairs resolved, not 95%).</p></li>
+        </ol>
+        <div class="cs-note"><p><strong>This compares two published dates, not how fast anyone updated.</strong> The advisory date is the date GitHub published the record, which can be later than the first public report, and a fixed release in the registry says nothing about who installed it. The database also only contains vulnerabilities that were reported and given an advisory, so unreported flaws are not in the data, and advisories without a listed fix are outside the lag. We cannot tell a quiet fix from an advisory added later.</p></div>
+
+        <h2>What we corrected</h2>
+        <ul class="cs-list">
+          <li>H2 missed. We expected at least 40% of pairs within a day of the advisory; 19.9% were.</li>
+          <li>H8 missed. We expected at least 95% of pairs with a listed fix to resolve to a release date; 93.4% did. 874 pairs did not, 416 of them because the package had no dates at all (removed or never published).</li>
+          <li>The 2021-22 pairs include many advisories added to old fixes (31.3% of that year's pairs have the fix a year or more earlier, against 0.6% in 2025-26), so the full-period median is not a measure of today's practice.</li>
+          <li>The last 12 months hold 7,206 of the 12,362 pairs (58.3%), against 1,967 in the first. We did not investigate why the volume rose.</li>
+          <li>Go, Maven, RubyGems, NuGet and Packagist are not covered; the Go proxy gives a commit time, not a release time, and the others were not checked for terms.</li>
+          <li>No package or maintainer was contacted or tested.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>Every chart in the report, with what it shows and the numbers behind it.</p>
+        <figure class="datafig"><h3>In 96.2% of 12,362 pairs the fix was out on or before the advisory day</h3><a href="/img/cases/lag/c01_bins.png"><img src="/img/cases/lag/c01_bins.png" alt="In 96.2% of 12,362 pairs the fix was out on or before the advisory day" loading="lazy"></a><figcaption><b>Plain-language read.</b> Days between the advisory date and the first fixed release, all three ecosystems. Grey: the fix came first. Red: the advisory came first.<span class="nums"><b>Numbers.</b> 12,362 advisory and package pairs, 10,674 advisories.</span></figcaption></figure>
+        <figure class="datafig"><h3>The pattern is the same in npm, PyPI and crates.io</h3><a href="/img/cases/lag/c02_eco.png"><img src="/img/cases/lag/c02_eco.png" alt="The pattern is the same in npm, PyPI and crates.io" loading="lazy"></a><figcaption><b>Plain-language read.</b> Share of pairs by when the fix came, by ecosystem. The median lag is printed at the right.<span class="nums"><b>Numbers.</b> 5,569 npm, 5,297 PyPI and 1,496 crates.io pairs.</span></figcaption></figure>
+        <figure class="datafig"><h3>A year or more before: 31.3% of the first year's pairs, 0.6% of the last</h3><a href="/img/cases/lag/c03_window.png"><img src="/img/cases/lag/c03_window.png" alt="A year or more before: 31.3% of the first year&#x27;s pairs, 0.6% of the last" loading="lazy"></a><figcaption><b>Plain-language read.</b> Pairs by the 12 months to 15 December in which the advisory was published, with those whose fix was released a year or more earlier in red. Post hoc.<span class="nums"><b>Numbers.</b> 12,362 pairs; the last year holds 58.3% of them.</span></figcaption></figure>
+        <figure class="datafig"><h3>425 pairs had the fix after the advisory day; 165 of them over 30 days after</h3><a href="/img/cases/lag/c04_tail.png"><img src="/img/cases/lag/c04_tail.png" alt="425 pairs had the fix after the advisory day; 165 of them over 30 days after" loading="lazy"></a><figcaption><b>Plain-language read.</b> The pairs whose fix came two or more days after the advisory, by ecosystem and by the size of the gap.<span class="nums"><b>Numbers.</b> 425 of 12,362 pairs.</span></figcaption></figure>
+        <h2>The 8 hypotheses and how they came out</h2>
+        <p>Written on 15 December 2026, before any release date was fetched. Six were met and two missed. The <a href="/downloads/Patch-lag-evidence-file-web.html">web report</a> has every source.</p>
+        <div class="studytable"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Met?</th></tr></thead><tbody><tr><td>H1. At least 60% of pairs have the fix on or before the advisory day</td><td>96.2%</td><td>Yes</td></tr><tr><td>H2. At least 40% fall within one day</td><td>19.9%</td><td>No</td></tr><tr><td>H3. Median lag is zero or below in every ecosystem</td><td>npm -9, PyPI -10, crates.io -33</td><td>Yes</td></tr><tr><td>H4. Under 10% are over 30 days after, in every ecosystem</td><td>npm 0.8%, PyPI 1.9%, crates.io 1.2%</td><td>Yes</td></tr><tr><td>H5. At least 10% are a year or more before, in one ecosystem</td><td>npm 3.3%, PyPI 10.8%, crates.io 3.5%</td><td>Yes</td></tr><tr><td>H6. Fix-first share higher in the last 24 months than the first 24</td><td>93.8% to 97.6%</td><td>Yes</td></tr><tr><td>H7. High and critical are no slower than low and moderate</td><td>1.3% vs 1.3%</td><td>Yes</td></tr><tr><td>H8. At least 95% of listed fixes resolve to a release date</td><td>93.4%</td><td>No</td></tr></tbody></table></div>
+
+        <h2>Watch the film</h2>
+        <p>A short film of the findings, built from the report's charts. Narrated with a synthetic voice, with on-screen captions.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: Days between security advisory and fixed release in npm, PyPI and crates.io, December 2021 to December 2026">
+          <source src="/downloads/Patch-lag-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Patch-lag-evidence-file-film-720p.mp4">Download the film (MP4, 3.3 MB)</a>
+        </video>
+
+        <h2>Read the report</h2>
+        <p>The PDF has the charts, and every chart is followed by a plain-language description. The web version is the same report in one file. The data zip holds the tables, sources and corrections log.</p>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Patch-lag-evidence-file.pdf"><span>Download the PDF (9 pages, 532 KB)</span></a> <a class="btn btn--ghost" href="/downloads/Patch-lag-evidence-file-web.html"><span>Web report (593 KB)</span></a></p>
+        <p class="cs-dl"><a class="btn btn--ghost" href="/downloads/Patch-lag-evidence-file-film.mp4"><span>Film, 1080p (3.7 MB)</span></a> <a class="btn btn--ghost" href="/downloads/Patch-lag-evidence-file-data.zip"><span>Data tables and corrections log (3 KB)</span></a></p>
+
+        <div class="dossier__out">
+          <span class="mono">OUTCOME</span>
+          <p>A sourced 9-page report, 8 pre-registered hypotheses scored (6 met, 2 missed), and the totals as data you can download.</p>
+        </div>
+
+        <h2>Why it matters if you hire us</h2>
+        <p>Whether a fix exists when an advisory appears decides what a defender can do. We measured it across three package ecosystems.</p>
+
+        <div class="cs-cta">
+          <a class="btn btn--red" href="/#contact"><span>Start a confidential engagement</span></a>
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Not legal advice. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
