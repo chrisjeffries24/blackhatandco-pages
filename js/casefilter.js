@@ -5,7 +5,7 @@
   var cards = [].slice.call(list.querySelectorAll('.casecard[data-type]'));
   var LABEL = {
     'phishing': 'Phishing infrastructure', 'threat-data': 'Threat data and exposure', 'actor': 'Threat actor profiles', 'exposure': 'Exposure scans', 'supply': 'Software supply chain', 'disclosure': 'Regulatory filings', 'influence': 'Influence operations',
-    'method': 'Method and tooling', 'health': 'Health evidence', 'food': 'Food and climate evidence'
+    'method': 'Method and tooling', 'health': 'Health evidence', 'food': 'Food and climate evidence', 'market': 'Market and competition'
   };
   var counts = {};
   cards.forEach(function (c) { var t = c.getAttribute('data-type'); counts[t] = (counts[t] || 0) + 1; });
