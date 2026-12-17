@@ -37,7 +37,7 @@
         return;
       }
       const body = `Name: ${d.name}\nEmail: ${d.email}\nOrganization: ${d.org || '-'}\nEngagement: ${d.type}\n\n${d.message}`;
-      status.textContent = 'Opening your mail app. Nothing is sent until you press send there.';
+      status.textContent = 'Opening your mail app. Nothing is sent until you press send there. If nothing opens, email ' + CONTACT_EMAIL + '.';
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Blackhat & Co. engagement: ' + d.type)}&body=${encodeURIComponent(body)}`;
     });
   }

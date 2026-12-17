@@ -1,0 +1,4 @@
+Contact: mailto:contact@blackhatandco.com
+Expires: 2027-12-16T23:59:59.000Z
+Preferred-Languages: en, de
+Canonical: https://blackhatandco.com/.well-known/security.txt
