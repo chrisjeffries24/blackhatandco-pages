@@ -33,11 +33,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/pages.css?v=3">
 <script src="/js/analytics.js?v=1" defer></script>
 <script src="/js/consent.js?v=1" defer></script>
-<link rel="stylesheet" href="/css/gallery.css?v=2">
+<link rel="stylesheet" href="/css/gallery.css?v=3">
 </head>
 <body>
 
@@ -70,7 +70,20 @@
   <div class="loader__panel loader__panel--top"></div>
   <div class="loader__panel loader__panel--bot"></div>
   <div class="loader__inner">
-    <svg class="loader__icon" viewBox="0 0 100 100"><path id="loaderPath" d="M30 44V32C30 20 39 12 50 12C61 12 70 20 70 32V44H78V88H22V44Z"/></svg>
+    <svg class="loader__icon" viewBox="0 0 100 100">
+      <g id="loaderG">
+        <path id="loaderPath" d="M30 44V32C30 20 39 12 50 12C61 12 70 20 70 32V44H78V88H22V44Z"/>
+        <g id="lockDetails"><circle class="k" cx="50" cy="60" r="6.5"/><path class="k" d="M47 62H53L55 78H45Z"/></g>
+        <g id="eyeDetails" opacity="0">
+          <circle class="iris" cx="50" cy="50" r="17"/>
+          <circle class="ring" cx="50" cy="50" r="11"/>
+          <circle class="k" cx="50" cy="50" r="7"/>
+          <circle class="gl" cx="44.5" cy="44" r="2.6"/>
+          <path class="lid" d="M17 31C30 16 70 16 83 31"/>
+        </g>
+        <g id="hatDetails" opacity="0"><path class="band" d="M29.5 52H70.5"/></g>
+      </g>
+    </svg>
     <div class="loader__row mono">
       <span id="loaderLabel">ESTABLISHING SECURE CHANNEL</span>
       <span><b id="loaderNum">000</b>%</span>
@@ -280,19 +293,88 @@
       </h2>
       <p class="lede cf-lede">Our own research, built from public sources, with the data, the corrections and the limits published alongside it.</p>
       <p class="mono cf-types">Browse by type: <a href="/cases/#phishing">Phishing infrastructure</a> &middot; <a href="/cases/#threat-data">Threat data and exposure</a> &middot; <a href="/cases/#actor">Threat actor profiles</a> &middot; <a href="/cases/#exposure">Exposure scans</a> &middot; <a href="/cases/#influence">Influence operations</a> &middot; <a href="/cases/#method">Method and tooling</a> &middot; <a href="/cases/#health">Health evidence</a> &middot; <a href="/cases/#food">Food and climate evidence</a> &middot; <a href="/cases/#market">Market and competition</a></p>
+      <p class="mono cf-kicker">// START HERE: THREE FILES WORTH YOUR TIME</p>
+      <ul class="cf-grid cf-grid--big cf-grid--lead">
+        <li><a class="cf cf--printed" href="/case-influence-takedowns.html">
+          <img class="cf__img" src="/img/cases/print/influence-takedowns-card.jpg" alt="Two very large white horn loudspeakers on tall stands facing out over an empty paved square, with a few small figures walking past under a blue sky" loading="lazy">
+          <span class="cf__tag mono">CASE FILE 0515 &middot; INFLUENCE OPERATIONS &middot; DEC 2026</span>
+          <h3>China is 70% of the accounts Google removed. <span class="red">It is 12% of the campaigns.</span></h3>
+          <p>Seven years of Google&rsquo;s takedown bulletins, counted two ways. A third of the channels sit in entries Google calls spam.</p>
+          <span class="cf__stat mono">27 bulletins &middot; 943 entries &middot; 435,844 channels</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+        <li><a class="cf cf--printed" href="/case-dog-ageing.html">
+          <img class="cf__img" src="/img/cases/print/dog-ageing-card.jpg" alt="A boxer dog with a grey muzzle looking at the camera" loading="lazy">
+          <span class="cf__tag mono">CASE FILE 0503 &middot; HEALTH EVIDENCE &middot; DEC 2026</span>
+          <h3>Your dog gets 10 to 14 years. <span class="red">No ageing drug has been shown to add a day.</span></h3>
+          <p>13 things an owner can change, and only 2 with a randomised result. Keeping a dog lean is the best supported. A 135-page report, a film and the data.</p>
+          <span class="cf__stat mono">3,074 papers &middot; 13 things &middot; 2 randomised</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+        <li><a class="cf cf--printed" href="/case-wa-breach-lag.html">
+          <img class="cf__img" src="/img/cases/print/wa-breach-lag-card.jpg" alt="The dome and colonnade of the Legislative Building at the Washington State Capitol in Olympia against a pale blue sky" loading="lazy">
+          <span class="cf__tag mono">CASE FILE 0526 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
+          <h3>Only 17% of data breaches are reported within 30 days. <span class="red">In 2024 it was 8%.</span></h3>
+          <p>Calculates how many days Washington data-breach notices take to reach the Attorney General and sets that against the 30-day limit in state law. Totals only.</p>
+          <span class="cf__stat mono">17.2% within 30 days &middot; median 79 days &middot; 36% on time in 2020, 8% in 2024</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+      </ul>
       <ul class="cf-grid cf-grid--big">
+        <li><a class="cf cf--printed" href="/case-short-interest-anthropic-nvidia.html">
+          <img class="cf__img" src="/img/cases/print/short-interest-card.jpg" alt="A pastel drawing of three men in top hats and dark coats at the Paris Stock Exchange: one leans in to speak into the ear of another, while a third on the right holds up a slip of paper" loading="lazy">
+          <span class="cf__tag mono">CASE FILE 0544 &middot; REGULATORY FILINGS &middot; DEC 2026</span>
+          <h3>110 million Anthropic shares were sold short. <span class="red">FINRA's first count.</span></h3>
+          <p>Reads FINRA's public short interest files for Anthropic and Nvidia, 2025 to 2026: 109.9M and 333.7M shares short, three public figures that count different things, and the disputes around both. Eleven hypotheses pre-registered. Counts only. Not investment advice.</p>
+          <span class="cf__stat mono">109.9M &amp; 333.7M shares short &middot; 8 of 11 met &middot; 24 counts</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
         <li><a class="cf cf--printed" href="/case-dentists-upper-east-side-beverly-hills.html">
           <img class="cf__img" src="/img/cases/print/ues-bh-dentists-card.jpg" alt="A drawing of two rows of ten buildings at dusk: tall narrow townhouses on the left, low buildings with palm trees on the right, a few lit windows" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0548 &middot; MARKET AND COMPETITION &middot; DEC 2026</span>
-          <h3>Beverly Hills lists 10.2 dentists for every 1,000 residents and the Upper East Side 1.8, and only seven of twenty practices we read post any price of their own. <span class="red">Four of twenty let a patient pick a slot on a real calendar. Desk research from public pages.</span></h3>
+          <h3>Beverly Hills has 10.2 dentists per 1,000 people. <span class="red">The Upper East Side has 1.8.</span></h3>
           <p>Two dental markets and twenty practices side by side: dentist counts, prices, lenders, booking and reviews. Desk research; nobody was asked for comment.</p>
           <span class="cf__stat mono">1.8 vs 10.2 per 1,000 &middot; 100+ sources</span>
           <span class="cf__go mono">Open case file &rarr;</span>
         </a></li>
+        <li><a class="cf cf--printed" href="/case-zeiss-otus-chinese-lenses.html">
+          <img class="cf__img" src="/img/cases/print/lens-rivals-card.jpg" alt="Drawing of light rays passing through the glass elements of a camera lens to the sensor" loading="lazy">
+          <span class="cf__tag mono">CASE FILE 0545 &middot; MARKET AND COMPETITION &middot; DEC 2026</span>
+          <h3>A $549 Chinese lens vs a $2,499 Zeiss. <span class="red">In one lab's charts, it's level.</span></h3>
+          <p>Sets the ZEISS Otus ML 1.4/50 against Chinese 50mm lenses: prices, two same-method tests, handling, used prices. Desk research; no lens tested by us.</p>
+          <span class="cf__stat mono">3 to 4.5&times; the price &middot; 114 sources</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+        <li><a class="cf cf--printed" href="/case-melatonin-heart-failure.html">
+          <img class="cf__img" src="/img/cases/print/melatonin-card.jpg" alt="A lamp, a glass of water and a small pill box on a bedside table at night" loading="lazy">
+          <span class="cf__tag mono">CASE FILE 0507 &middot; HEALTH EVIDENCE &middot; DEC 2026</span>
+          <h3>A 90% heart scare over melatonin. <span class="red">A year on, we can find no full study.</span></h3>
+          <p>The number came from an unreviewed conference summary, built from medical records that could not see shop-bought melatonin.</p>
+          <span class="cf__stat mono">16-page report &middot; film &middot; data</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+        <li><a class="cf cf--printed" href="/case-watchpost.html">
+          <img class="cf__img" src="/img/cases/print/watchpost-card.jpg" alt="A meerkat standing upright on a rock, looking straight at the camera, against a soft brown background" loading="lazy">
+          <span class="cf__tag mono">CASE FILE 0514 &middot; METHOD AND TOOLING &middot; DEC 2026</span>
+          <h3>Our first alert rules never raised a false alarm. <span class="red">They missed 9 of 14 threats.</span></h3>
+          <p>A browser-based pipeline from six agency newsrooms to short, sourced alerts, measured against hand labels. No person is watched.</p>
+          <span class="cf__stat mono">348 headlines &middot; 5 alerts &middot; 14 relevant</span>
+          <span class="cf__go mono">Open case file &rarr;</span>
+        </a></li>
+        <li><a class="cf cf--cta" href="#contact">
+          <span class="cf__tag mono">YOUR QUESTION</span>
+          <h3>What do you need verified or mapped?</h3>
+          <p>Public sources only. Sourced, with the limits stated.</p>
+          <span class="cf__go mono">Start a confidential engagement &rarr;</span>
+        </a></li>
+      </ul>
+      <details class="cf-more">
+        <summary class="cf-more__sum mono"><span class="cf-more__open">More case files (36)</span><span class="cf-more__close">Show fewer</span></summary>
+        <ul class="cf-grid cf-grid--big">
         <li><a class="cf cf--printed" href="/case-palm-beach-funeral-homes.html">
           <img class="cf__img" src="/img/cases/print/palm-beach-homes-card.jpg" alt="A drawing of ten similar buildings in a row at dusk, one lit pale, with a few lit windows" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0547 &middot; MARKET AND COMPETITION &middot; DEC 2026</span>
-          <h3>Palm Beach County has at least 49 licensed funeral establishments, nine held by one chain, and a direct cremation starts at $800 at one home and from $3,495 at another. <span class="red">Only four of ten independents we read publish a full price list. Desk research; no home was called.</span></h3>
+          <h3>A direct cremation costs $800 at one home. <span class="red">$3,495 at another.</span></h3>
           <p>The market, the chains under local names, direct-cremation prices and ten independent homes side by side. Desk research; nobody was called.</p>
           <span class="cf__stat mono">49 licences, 9 one chain &middot; 64 sources</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -300,31 +382,15 @@
         <li><a class="cf cf--printed" href="/case-scottsdale-hvac-market.html">
           <img class="cf__img" src="/img/cases/print/scottsdale-hvac-card.jpg" alt="Sunset over a row of flat-roofed houses with rooftop air conditioners and a large outdoor unit in the foreground" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0546 &middot; MARKET AND COMPETITION &middot; DEC 2026</span>
-          <h3>Many of Scottsdale's best-known air-conditioning firms trace to investor-backed groups, and one has 33,496 Google reviews. <span class="red">The most-reviewed owner-run firm we checked has 2,012.</span></h3>
+          <h3>One Scottsdale AC firm has 33,496 Google reviews. <span class="red">The top owner-run one has 2,012.</span></h3>
           <p>Customers, market size, ten Scottsdale firms compared (prices, Google reviews, state licences), parts, refrigerant, people and rules. Public sources; no mystery shopping.</p>
           <span class="cf__stat mono">33,496 reviews at the biggest &middot; 113 sources</span>
-          <span class="cf__go mono">Open case file &rarr;</span>
-        </a></li>
-        <li><a class="cf cf--printed" href="/case-zeiss-otus-chinese-lenses.html">
-          <img class="cf__img" src="/img/cases/print/lens-rivals-card.jpg" alt="Drawing of light rays passing through the glass elements of a camera lens to the sensor" loading="lazy">
-          <span class="cf__tag mono">CASE FILE 0545 &middot; MARKET AND COMPETITION &middot; DEC 2026</span>
-          <h3>Chinese makers sell autofocus 50mm lenses for a fraction of the price of ZEISS's $2,499 Otus ML, and in one lab's charts the $549 Viltrox is level with it in the centre and ahead mid-frame. <span class="red">What the ZEISS most clearly keeps is its focusing ring. Desk research; no side-by-side test found.</span></h3>
-          <p>Sets the ZEISS Otus ML 1.4/50 against Chinese 50mm lenses: prices, two same-method tests, handling, used prices. Desk research; no lens tested by us.</p>
-          <span class="cf__stat mono">3 to 4.5&times; the price &middot; 114 sources</span>
-          <span class="cf__go mono">Open case file &rarr;</span>
-        </a></li>
-        <li><a class="cf cf--printed" href="/case-short-interest-anthropic-nvidia.html">
-          <img class="cf__img" src="/img/cases/print/short-interest-card.jpg" alt="A pastel drawing of three men in top hats and dark coats at the Paris Stock Exchange: one leans in to speak into the ear of another, while a third on the right holds up a slip of paper" loading="lazy">
-          <span class="cf__tag mono">CASE FILE 0544 &middot; REGULATORY FILINGS &middot; DEC 2026</span>
-          <h3>FINRA counted 109,931,786 Anthropic shares sold short in the stock's first count, and 333,748,482 Nvidia shares, a high for the year, while Nvidia's price fell by almost half from its October peak. <span class="red">Two other public figures for Anthropic, 55 million and 24.8 million, count something else or could not be checked. Eight of eleven hypotheses met. Not investment advice.</span></h3>
-          <p>Reads FINRA's public short interest files for Anthropic and Nvidia, 2025 to 2026: 109.9M and 333.7M shares short, three public figures that count different things, and the disputes around both. Eleven hypotheses pre-registered. Counts only.</p>
-          <span class="cf__stat mono">109.9M &amp; 333.7M shares short &middot; 8 of 11 met &middot; 24 counts</span>
           <span class="cf__go mono">Open case file &rarr;</span>
         </a></li>
         <li><a class="cf cf--printed" href="/case-uk-arms-licences.html">
           <img class="cf__img" src="/img/cases/print/uk-arms-licences-card.jpg" alt="A hand-coloured 1808 print of the Long Room at the Custom House in London: a long hall with a coffered ceiling, tall arched windows on the right and a crowd of merchants, clerks and sailors at wooden counters" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0540 &middot; REGULATORY FILINGS &middot; DEC 2026</span>
-          <h3>The UK government's own licensing tables show military export licences with Israel as a destination were refused 1 time in 215 before the war and 32 times in 160 (1 in 5) from September 2024. They were still issued: 128 in seven quarters, 6.1 a month against 7.9 before. <span class="red">Refusals were front-loaded: 15 of the 32 came in the quarter after the 2 September 2024 announcement. Licences are permissions, not shipments, and values are ceilings. Four of six pre-registered hypotheses held. Counts only; not legal advice.</span></h3>
+          <h3>The UK refused 1 in 215 arms licences for Israel before the war. <span class="red">Then 1 in 5.</span></h3>
           <p>Reads the UK government's licensing tables for Israel, 2021 to 2026: military licences refused 1 in 215 before the war, 1 in 5 since September 2024, and 128 still issued. Six hypotheses pre-registered. Counts only.</p>
           <span class="cf__stat mono">1 in 215 &rarr; 1 in 5 refused &middot; 128 issued &middot; 20 quarters</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -332,7 +398,7 @@
         <li><a class="cf cf--printed" href="/case-watchpost-held-out-test.html">
           <img class="cf__img" src="/img/cases/print/watchpost-heldout-card.jpg" alt="Rembrandt's 1642 militia painting The Night Watch, cropped to the two central officers in black and pale yellow, with a girl in a pale gown behind them, a drummer at the right edge and pikes and muskets rising into a dark hall" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0543 &middot; METHOD AND TOOLING &middot; DEC 2026</span>
-          <h3>We froze our 0514 alert rules and ran them on 580 agency headlines they had never seen. They raised 4 alerts and found 3 of the 6 relevant headlines, against 13 of 14 on the headlines they were tuned on. <span class="red">Six relevant headlines is too few to say how far the rules fell, or whether they did: the recall interval runs from 0.19 to 0.81. Seven of eight pre-registered hypotheses held. Counts only; no headline is printed.</span></h3>
+          <h3>We tested our own alert rules on 580 new headlines. <span class="red">They found 3 of 6.</span></h3>
           <p>Runs the frozen 0514 alert rules on 580 agency headlines they were not tuned on: 4 alerts, 3 of 6 relevant headlines found, against 13 of 14 in sample. Eight hypotheses pre-registered. Counts only.</p>
           <span class="cf__stat mono">580 unseen headlines &middot; 3 of 6 found &middot; 4 alerts</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -340,7 +406,7 @@
         <li><a class="cf cf--printed" href="/case-ofac-crypto-addresses.html">
           <img class="cf__img" src="/img/cases/print/ofac-crypto-card.jpg" alt="A 1514 oil painting of a moneylender in a dark green turban weighing a gold coin on a small balance beside a pile of coins, while his wife in a red dress and white headcloth looks down at an open illuminated book, with a convex mirror on the table and shelves of books behind them" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0542 &middot; REGULATORY FILINGS &middot; DEC 2026</span>
-          <h3>OFAC's SDN change files list 1,169 digital currency addresses on 20 chains since 2018. Bitcoin is 45.8% of them, but 77.0% of the 317 added in 2026 are on Tron. <span class="red">Half of all addresses were added on 9 of 73 dates, and 9.3% of those ever added are no longer on the current list. Counts of addresses on a list; no blockchain was looked at.</span></h3>
+          <h3>1,169 crypto addresses are on the US sanctions list. <span class="red">77% of 2026's are on Tron.</span></h3>
           <p>Counts the digital currency addresses on OFAC's sanctions list by chain and year: 1,169 addresses on 20 chains, Bitcoin 45.8%, Tron 77.0% of 2026 additions. Ten hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">1,169 addresses &middot; 20 chains &middot; 77.0% of 2026 on Tron</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -348,7 +414,7 @@
         <li><a class="cf cf--printed" href="/case-patch-lag.html">
           <img class="cf__img" src="/img/cases/print/patch-lag-card.jpg" alt="A c.1890 oil painting of an elderly watchmaker with round glasses at a wooden workbench in a workshop, repairing a small wooden clock case with a tool, a fire glowing in the hearth behind him" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0541 &middot; SOFTWARE SUPPLY CHAIN &middot; DEC 2026</span>
-          <h3>In 96.2% of 12,362 security advisory and package pairs on npm, PyPI and crates.io, the fixed version was released on or before the day the advisory was published, a median of 11 days earlier. <span class="red">Only 1.3% were fixed more than 30 days after. The earliest fixes look like advisories added to old fixes: a year or more earlier for 31.3% of 2021-22 pairs against 0.6% of 2025-26.</span></h3>
+          <h3>The fix was out before the advisory <span class="red">in 96.2% of cases.</span></h3>
           <p>Measures the days between a security advisory and the fixed release for 12,362 pairs in npm, PyPI and crates.io: the fix was out first in 96.2%. Eight hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">12,362 pairs &middot; 96.2% fix first &middot; 1.3% over 30 days after</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -356,7 +422,7 @@
         <li><a class="cf cf--printed" href="/case-uk-enforcement-news.html">
           <img class="cf__img" src="/img/cases/print/uk-enforcement-card.jpg" alt="A 1903 colour postcard painting of the Central Criminal Court at the Old Bailey in London: a large brick-and-stone building with a dome and tower, a hansom cab and crowds on the street in front" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0539 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Sixteen UK enforcement bodies published 5,242 news items on GOV.UK in five years. 1,032 report an enforcement outcome, the Environment Agency is 31.7% of them, and none mention cyber crime. <span class="red">The yearly count rose 10.9% in the last year, but that is one body: the Insolvency Service went from 3 announcements in 2023-24 to 62 in 2025-26, while all others stayed between 174 and 198 a year.</span></h3>
+          <h3>5,242 UK enforcement news items. <span class="red">Not one outcome is cyber crime.</span></h3>
           <p>Counts what 16 UK enforcement bodies announce on GOV.UK over five years, by body and crime type: 1,032 outcomes, none on cyber, and a rise that is one body. Nine hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">1,032 announcements &middot; 31.7% Environment Agency &middot; 0 on cyber</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -364,7 +430,7 @@
         <li><a class="cf cf--printed" href="/case-phishing-domain-age.html">
           <img class="cf__img" src="/img/cases/print/phish-age-card.jpg" alt="An open 19th-century Dutch civil register of births on a white surface, its pages of printed forms filled in by hand in ink, bound in a worn dark cover" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0538 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Of 346 dedicated domains on a public phishing list, 285 have a public registration date. The median domain was 279 days old when first listed, and 41.8% were over a year old. <span class="red">Only 20.4% were registered within 30 days of first listing, and 47.2% of the 790 listed hostnames sit on shared platforms with no domain of their own.</span></h3>
+          <h3>Phishing domains are old, not new. <span class="red">Median age when listed: 279 days.</span></h3>
           <p>Reads the registration date of the 346 dedicated domains on one public phishing list and counts the days to first listing. Nine hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">Median age 279 days &middot; 41.8% over a year old &middot; 20.4% under a month</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -372,7 +438,7 @@
         <li><a class="cf cf--printed" href="/case-ransomware-claims.html">
           <img class="cf__img" src="/img/cases/print/ransom-leaks-card.jpg" alt="A uniformed guard stands among overturned bank safes in the ruins of a burned city street, in black and white, with a man in a hat standing at the left and rubble in the background" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0537 &middot; REGULATORY FILINGS &middot; DEC 2026</span>
-          <h3>Of 61 original SEC filings of a material cyber incident since December 2023, 10 (16.4%) have a ransomware leak-site claim naming the same company, and in 8 of those 10 the claim appeared after the filing. <span class="red">Of 26,522 claims posted in the same period, 11 (0.04%) match a filing. Leak-site claims grew 1.4 times in a year, from 8,582 to 12,048; the filings did not.</span></h3>
+          <h3>Only 16% of SEC cyber-incident filings <span class="red">have a ransomware leak-site claim.</span></h3>
           <p>Sets 32,232 ransomware leak-site claims against 61 SEC Item 1.05 cyber-incident filings: how often they name the same company and which comes first. Nine hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">10 of 61 filings have a claim &middot; 8 of 10 filed first &middot; 0.04% of claims are filers</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -380,7 +446,7 @@
         <li><a class="cf cf--printed" href="/case-hhs-breach.html">
           <img class="cf__img" src="/img/cases/print/hhs-breach-card.jpg" alt="A long, narrow aisle of patient record folders in a hospital basement, shelves of file folders stretching away on both sides under a strip of fluorescent light, in black and white" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0536 &middot; REGULATORY FILINGS &middot; DEC 2026</span>
-          <h3>Of 8,182 breaches of 500 or more people reported to HHS since 2009, 4,976 (60.8%) involve hacking or an IT incident, up from 7.8% of reports in 2012 to 80.8% in 2025. <span class="red">A business associate is involved in 30.0% of reports and 55.8% of the people counted, and the largest 1% of reports (82) hold 63.8% of them. Eight of nine pre-registered hypotheses held.</span></h3>
+          <h3>Hacking was 8% of health breaches in 2012. <span class="red">In 2025 it's 81%.</span></h3>
           <p>Counts every breach of 500 or more people that US health organisations have reported to HHS since 2009: how they happen, who reports them, and how few hold most of the people. Nine hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">61% hacking &middot; 8% in 2012, 81% in 2025 &middot; 161 breaches hold 74% of people</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -388,7 +454,7 @@
         <li><a class="cf cf--printed" href="/case-security-txt.html">
           <img class="cf__img" src="/img/cases/print/security-txt-card.jpg" alt="A wartime American poster drawn in brown and purple showing a large paper sign lying on grass reading Don't let your idea die, put it in the suggestion box today, beside a wooden suggestion box marked Ideas for Victory" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0535 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Of 588 S&P 500 and FTSE 100 companies, 63 (10.7%) serve a security.txt at their main domain, and only 37 (6.3%) serve one that is complete and not expired. <span class="red">28.2% could not be read at all, so the true share lies between 10.7% and 38.9%. The FTSE 100 (9.7%) is no further ahead than the S&P 500 (10.9%). Six of nine pre-registered hypotheses held.</span></h3>
+          <h3>Only 10.7% of the S&amp;P 500 and FTSE 100 <span class="red">publish a security.txt.</span></h3>
           <p>Asks the website of each S&P 500 and FTSE 100 company, once, for its security.txt: how many serve one, how many are current and complete, and what they offer. Nine hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">10.7% serve a security.txt &middot; 28.2% unreadable &middot; 6.3% complete and current</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -396,7 +462,7 @@
         <li><a class="cf cf--printed" href="/case-bank-mta-sts.html">
           <img class="cf__img" src="/img/cases/print/bank-mta-sts-card.jpg" alt="A 1920 black and white photograph of a two-storey stone bank building on a street corner, with old cars parked along the kerb and a pedestrian blurred in the foreground" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0534 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Of 3,921 FDIC-listed US bank website domains that take email, only 2.2% publish MTA-STS, 3.0% TLS-RPT and 0.2% DANE, while 73.5% enforce DMARC. <span class="red">The 85 that publish MTA-STS almost all enforce DMARC (99%), and adoption peaks at banks of $1 billion to $10 billion (4.5%), not the largest (3.5%). Seven of nine pre-registered hypotheses held.</span></h3>
+          <h3>73.5% of US banks enforce DMARC. <span class="red">Only 2.2% publish MTA-STS.</span></h3>
           <p>Reads the public DNS of FDIC-listed bank domains for MTA-STS, TLS-RPT and DANE, by size, mail host and state. Nine hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">2.2% publish MTA-STS &middot; 0.2% DANE &middot; 73.5% enforce DMARC</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -404,7 +470,7 @@
         <li><a class="cf cf--printed" href="/case-hospital-dmarc.html">
           <img class="cf__img" src="/img/cases/print/hospital-dmarc-card.jpg" alt="The front of a red-brick hospital building with a white columned entrance, a cupola and a circular fountain in the foreground under a deep blue sky" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0533 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Of 1,735 US hospital website domains that take email, 53% tell receivers to reject or quarantine forged mail and 23% have no record; domains behind five or more hospitals reach 75%, single-site ones 50%. <span class="red">Government-run hospitals enforce at 44% against 57% for non-profit, and the best and worst of 24 states are 42.5 points apart. Hospitals do better than local government (40%) and far worse than the federal executive branch (93%).</span></h3>
+          <h3>23% of US hospital email domains <span class="red">have no DMARC record at all.</span></h3>
           <p>Reads the public email policy of US hospital website domains: enforcement by system size, ownership, type and state. Nine hypotheses pre-registered. Totals only.</p>
           <span class="cf__stat mono">53% enforce &middot; 75% behind big systems, 50% single-site &middot; 23% no record</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -412,7 +478,7 @@
         <li><a class="cf cf--printed" href="/case-local-gov-dmarc.html">
           <img class="cf__img" src="/img/cases/print/local-gov-dmarc-card.jpg" alt="A black and white 1938 photograph of the front of a two-storey brick county courthouse with a clock tower, palms and parked cars" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0532 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>In US cities of 100,000 or more, 60% of the main .gov mail domains tell receivers to reject or quarantine forged mail; in places under 1,000, 29% do. <span class="red">Counted by residents, 55% of those living in the cities we matched are covered and about 69 million are not; the 35-point gap between the best and worst state survives allowing for size.</span></h3>
+          <h3>60% of big US cities block forged email. <span class="red">In towns under 1,000, 29% do.</span></h3>
           <p>Joins our count of spoofable .gov mail domains to Census population: enforcement by size of place, by state, and by residents covered. Totals only.</p>
           <span class="cf__stat mono">40% enforce &middot; 60% of big cities, 29% of the smallest &middot; 69 million residents not covered</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -420,7 +486,7 @@
         <li><a class="cf cf--printed" href="/case-ics-advisories.html">
           <img class="cf__img" src="/img/cases/print/ics-advisories-card.jpg" alt="A black and white photograph of an old industrial control panel with mimic diagrams, switches, indicator lamps and meters in a furnace control room" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0531 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>CISA's 4,036 industrial control system advisories: 31% have been revised since publication, and in 2026 more than half are republications of a vendor's own advisory. <span class="red">One vendor appears in 27% of all advisories and ten in 53%; no file has a CVSS v4 score field, though two thirds of 2026's quote a v4 vector in the text.</span></h3>
+          <h3>31% of CISA's industrial-control advisories <span class="red">have been revised since publication.</span></h3>
           <p>Reads the structured record of all 4,036 CISA industrial control system advisories: revisions, republications, vendor concentration, severity, fixes and weaknesses. Totals only.</p>
           <span class="cf__stat mono">4,036 advisories &middot; 31% revised &middot; 54% of 2026's republications &middot; 8 vendors cover half</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -428,7 +494,7 @@
         <li><a class="cf cf--printed" href="/case-advisory-revisions.html">
           <img class="cf__img" src="/img/cases/print/advisory-revisions-card.jpg" alt="A red plastic pencil sharpener with its steel blade and screw, photographed against a dark background" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0530 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Of 177 CISA joint advisories, 95 show a Last Revised date after publication, but only 70 list a second version in their own Version History. <span class="red">When a second version is listed it comes a median of 7 days after the first, and 7 in 10 revision notes are under eight words.</span></h3>
+          <h3>CISA revised 95 of 177 joint advisories. <span class="red">Only 70 say so in their history.</span></h3>
           <p>Reads the Last Revised date and Version History of 177 CISA joint advisories: how many changed, how soon, and where the two records disagree. Totals only.</p>
           <span class="cf__stat mono">95 of 177 show a revision &middot; 70 list a second version &middot; median gap 7 days</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -436,7 +502,7 @@
         <li><a class="cf cf--printed" href="/case-csaf-adoption.html">
           <img class="cf__img" src="/img/cases/print/csaf-adoption-card.jpg" alt="A wall of wooden library card-catalogue drawers with metal handles and printed labels, one drawer pulled open to show index cards" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0529 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Of 57 organisations on two public CSAF registries, 54 publish a working advisory listing. Two of them hold 98.6% of the files. <span class="red">The other 52 list a median of 7 advisory files, and 48 of the 54 changed a file in the past year.</span></h3>
+          <h3>Two organisations hold 98.6% of CSAF advisory files. <span class="red">The other 52 list about 7 each.</span></h3>
           <p>Reads the two public CSAF registries and each provider's listing files: who answers, how much they publish and whether they are still publishing. Totals only.</p>
           <span class="cf__stat mono">56 of 57 answered &middot; two providers hold 98.6% of files &middot; median 7</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -444,7 +510,7 @@
         <li><a class="cf cf--printed" href="/case-nvd-score-lag.html">
           <img class="cf__img" src="/img/cases/print/nvd-score-lag-card.jpg" alt="Close view of the legs and shoes of several people standing in a loose queue on a hard floor, with suitcases at the edges of the frame" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0528 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Until 2023 the NVD analysed new CVEs within 30 days. For 2024 and 2025 it analysed 35% and 37% that fast. <span class="red">100,576 of the 259,396 CVEs published since 2022 are still waiting, and 70,745 of them are marked as not scheduled.</span></h3>
+          <h3>100,576 CVEs are still waiting for NVD analysis. <span class="red">70,745 are marked not scheduled.</span></h3>
           <p>Measures how long each of 259,396 CVEs waited for NVD analysis since 2022, and how many are still waiting. Totals only.</p>
           <span class="cf__stat mono">99.98% within 30 days in 2022 and 2023 &middot; 35% in 2024 &middot; 100,576 still waiting</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -452,23 +518,15 @@
         <li><a class="cf cf--printed" href="/case-epss-before-kev.html">
           <img class="cf__img" src="/img/cases/print/epss-before-kev-card.jpg" alt="A white weather-radar dome on a steel tower at the left of the frame against a dusk sky with glowing orange and grey clouds" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0527 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>A month before CISA listed them as exploited, only 22% of 302 vulnerabilities had an EPSS score of 10% or more. <span class="red">Half had no EPSS score yet. Even the day before listing, only 26% were at 10% or more.</span></h3>
+          <h3>A month before CISA listed them as exploited, <span class="red">only 22% scored 10%+ on EPSS.</span></h3>
           <p>Looks up what EPSS scores said about 302 vulnerabilities a month before CISA listed them as exploited, and what a 10% cut-off would have caught. Totals only.</p>
           <span class="cf__stat mono">21.9% at 10% or more a month before &middot; 51% had no score yet &middot; 26.2% the day before</span>
-          <span class="cf__go mono">Open case file &rarr;</span>
-        </a></li>
-        <li><a class="cf cf--printed" href="/case-wa-breach-lag.html">
-          <img class="cf__img" src="/img/cases/print/wa-breach-lag-card.jpg" alt="The dome and colonnade of the Legislative Building at the Washington State Capitol in Olympia against a pale blue sky" loading="lazy">
-          <span class="cf__tag mono">CASE FILE 0526 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>Only 17% of data-breach notices reach Washington's Attorney General within 30 days of the organisation saying it became aware. <span class="red">The typical notice takes 79 days. The on-time share fell from 36% in 2020 to 8% in 2024.</span></h3>
-          <p>Calculates how many days Washington data-breach notices take to reach the Attorney General and sets that against the 30-day limit in state law. Totals only.</p>
-          <span class="cf__stat mono">17.2% within 30 days &middot; median 79 days &middot; 36% on time in 2020, 8% in 2024</span>
           <span class="cf__go mono">Open case file &rarr;</span>
         </a></li>
         <li><a class="cf cf--printed" href="/case-eu-gov-dmarc.html">
           <img class="cf__img" src="/img/cases/print/eu-gov-dmarc-card.jpg" alt="The Berlaymont building in Brussels seen from below under a blue sky, with flags in front" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0525 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
-          <h3>62% of EU ministry mail domains ask inboxes to reject or quarantine spoofed email. <span class="red">The US federal figure is 93%. Country results run from 20% to 100%.</span></h3>
+          <h3>62% of EU ministries block spoofed email. <span class="red">The US federal figure is 93%.</span></h3>
           <p>Looks up the public email-spoofing policy of ministry domains in all 27 EU states and sets it beside the US federal figure. Totals only.</p>
           <span class="cf__stat mono">61.5% enforce, US federal 93.4% &middot; 27% monitor only &middot; countries from 20% to 100%</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -484,7 +542,7 @@
         <li><a class="cf cf--printed" href="/case-crop-yields.html">
           <img class="cf__img" src="/img/cases/print/crop-yields-card.jpg" alt="A combine harvester cutting a curving path through a golden wheat field on rolling hills under a blue sky" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0522 &middot; FOOD AND CLIMATE EVIDENCE &middot; DEC 2026</span>
-          <h3>Crop outlook to 2050: the gains and losses added up. <span class="red">The harvest keeps rising. Food per person is squeezed.</span></h3>
+          <h3>The harvest keeps rising. <span class="red">Food per person is squeezed.</span></h3>
           <p>We set every sourced loss against the gains for the world cereal harvest to 2050. The harvest ends about 16% higher; harvest per person about 2% lower.</p>
           <span class="cf__stat mono">harvest 116 &middot; per person 98 &middot; below today in 65% of runs</span>
           <span class="cf__go mono">Open case file &rarr;</span>
@@ -537,22 +595,6 @@
           <span class="cf__stat mono">53 rows &middot; 38 techniques &middot; 5 vendors</span>
           <span class="cf__go mono">Open case file &rarr;</span>
         </a></li>
-        <li><a class="cf cf--printed" href="/case-influence-takedowns.html">
-          <img class="cf__img" src="/img/cases/print/influence-takedowns-card.jpg" alt="Two very large white horn loudspeakers on tall stands facing out over an empty paved square, with a few small figures walking past under a blue sky" loading="lazy">
-          <span class="cf__tag mono">CASE FILE 0515 &middot; INFLUENCE OPERATIONS &middot; DEC 2026</span>
-          <h3>China is 70% of the accounts Google removed. <span class="red">It is 12% of the campaigns.</span></h3>
-          <p>Seven years of Google&rsquo;s takedown bulletins, counted two ways. A third of the channels sit in entries Google calls spam.</p>
-          <span class="cf__stat mono">27 bulletins &middot; 943 entries &middot; 435,844 channels</span>
-          <span class="cf__go mono">Open case file &rarr;</span>
-        </a></li>
-        <li><a class="cf cf--printed" href="/case-watchpost.html">
-          <img class="cf__img" src="/img/cases/print/watchpost-card.jpg" alt="A meerkat standing upright on a rock, looking straight at the camera, against a soft brown background" loading="lazy">
-          <span class="cf__tag mono">CASE FILE 0514 &middot; METHOD AND TOOLING &middot; DEC 2026</span>
-          <h3>Our first alert rules never raised a false alarm. <span class="red">They missed 9 of 14 threats.</span></h3>
-          <p>A browser-based pipeline from six agency newsrooms to short, sourced alerts, measured against hand labels. No person is watched.</p>
-          <span class="cf__stat mono">348 headlines &middot; 5 alerts &middot; 14 relevant</span>
-          <span class="cf__go mono">Open case file &rarr;</span>
-        </a></li>
         <li><a class="cf cf--printed" href="/case-botnet-quiet.html">
           <img class="cf__img" src="/img/cases/print/botnet-quiet-card.jpg" alt="A row of empty server racks, frames only with no equipment in them, standing in an office corridor" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0513 &middot; THREAT DATA AND EXPOSURE &middot; DEC 2026</span>
@@ -601,14 +643,6 @@
           <span class="cf__stat mono">indicators &middot; data &middot; script</span>
           <span class="cf__go mono">Open case file &rarr;</span>
         </a></li>
-        <li><a class="cf cf--printed" href="/case-melatonin-heart-failure.html">
-          <img class="cf__img" src="/img/cases/print/melatonin-card.jpg" alt="A lamp, a glass of water and a small pill box on a bedside table at night" loading="lazy">
-          <span class="cf__tag mono">CASE FILE 0507 &middot; HEALTH EVIDENCE &middot; DEC 2026</span>
-          <h3>A 90% heart scare over melatonin. <span class="red">A year on, we can find no full study.</span></h3>
-          <p>The number came from an unreviewed conference summary, built from medical records that could not see shop-bought melatonin.</p>
-          <span class="cf__stat mono">16-page report &middot; film &middot; data</span>
-          <span class="cf__go mono">Open case file &rarr;</span>
-        </a></li>
         <li><a class="cf cf--printed" href="/case-overweight-mortality.html">
           <img class="cf__img" src="/img/cases/print/overweight-card.jpg" alt="A dial bathroom scale on a dark green tiled floor" loading="lazy">
           <span class="cf__tag mono">CASE FILE 0506 &middot; HEALTH EVIDENCE &middot; DEC 2026</span>
@@ -625,51 +659,11 @@
           <span class="cf__stat mono">27-page report &middot; film &middot; data</span>
           <span class="cf__go mono">Open case file &rarr;</span>
         </a></li>
-        <li><a class="cf cf--cta" href="#contact">
-          <span class="cf__tag mono">YOUR QUESTION</span>
-          <h3>What do you need verified or mapped?</h3>
-          <p>Public sources only. Sourced, with the limits stated.</p>
-          <span class="cf__go mono">Start a confidential engagement &rarr;</span>
-        </a></li>
-      </ul>
+        </ul>
+      </details>
       <p class="cf-all"><a class="btn btn--red magnetic" href="/cases/"><span>All case files</span></a></p>
     </div>
-
-    <div class="wrap" id="case-0505">
-      <p class="eyebrow mono" data-scramble="// CASE FILE 0505">// CASE FILE 0505</p>
-      <h2 id="caseTitle" class="h1 reveal-lines">
-        <span class="line"><span class="line__in">VEGAN FOOD COULD</span></span>
-        <span class="line"><span class="line__in">KILL, THEY SAID.</span></span>
-        <span class="line"><span class="line__in">ONE THING WAS</span></span>
-        <span class="line"><span class="line__in"><span class="red">MISSING.</span></span></span>
-      </h2>
-
-      <div class="dossier">
-        <div class="stamp stamp--a mono">OWN RESEARCH</div>
-        <div class="stamp stamp--b mono">PUBLIC SOURCES</div>
-        <dl class="dossier__meta mono">
-          <div><dt>ENGAGEMENT</dt><dd>Evidence &amp; disclosure review</dd></div>
-          <div><dt>SOURCES</dt><dd>Public only</dd></div>
-          <div><dt>STATUS</dt><dd>Published 8 December 2026</dd></div>
-        </dl>
-        <p class="dossier__brief">A Brazilian study warned owners off vegan food for dogs and cats and declared no competing interests. What did it measure, and who was in the background?</p>
-
-        <ol class="findings">
-          <li><span class="mono f__no">F-01</span><p><span class="f__text">PremieR pet, a pet food maker, had put money into a research centre at the senior author's faculty.</span><i class="bar"></i></p></li>
-          <li><span class="mono f__no">F-02</span><p><span class="f__text">Two weeks earlier, a different study by two of the same authors had declared that company's part in it.</span><i class="bar"></i></p></li>
-          <li><span class="mono f__no">F-03</span><p><span class="f__text">One printed cat minimum, for taurine, is six times higher than the guideline the paper cites.</span><i class="bar"></i></p></li>
-          <li><span class="mono f__no">F-04</span><p><span class="f__text">A company web article appears to use the study and reports low selenium. The study never measured selenium.</span><i class="bar"></i></p></li>
-          <li><span class="mono f__no">F-05</span><p><span class="f__text">No evidence that the company paid for or shaped the study, or that any result was invented.</span><i class="bar"></i></p></li>
-        </ol>
-
-        <div class="dossier__out">
-          <span class="mono">OUTCOME</span>
-          <p>A 27-page report, the data, a film, and questions to the authors, the company, the faculty and the journal. Replies requested by 15 December.</p>
-        </div>
-        <p class="case__more"><a class="btn btn--red magnetic" href="/case-vegan-dog-food.html"><span>Read case file 0505</span></a></p>
-      </div>
-    </div>
-  </section>
+</section>
 
   <!-- ============ PROCESS ============ -->
   <section class="process" id="process" data-lens data-theme="dark" aria-labelledby="procTitle">
@@ -759,8 +753,8 @@
 <script src="vendor/SplitText.min.js"></script>
 <script src="vendor/MorphSVGPlugin.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/main.js?v=5"></script>
-<script type="module" src="js/gl.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
+<script type="module" src="js/gl.js?v=6"></script>
 <script type="module" src="js/fx.js?v=5"></script>
 </body>
 </html>

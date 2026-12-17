@@ -43,3 +43,20 @@
 .cf-grid--big .cf h3{font-size:clamp(1.5rem,2.4vw,2.2rem)}
 .casecard--printed h2,.cf-grid--big .cf--printed h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .casecard--printed{position:relative}
+
+/* landing page: three lead files, a short list, and a dropdown for the rest */
+.cf-kicker{margin-top:clamp(28px,4vw,48px);font-size:.78rem;letter-spacing:.12em;color:var(--red)}
+.cf-grid--lead{margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cf-grid--lead .cf h3{font-size:clamp(1.1rem,1.6vw,1.5rem)}
+.cf-grid--lead + .cf-grid{margin-top:22px}
+@media (max-width:980px){.cf-grid--lead{grid-template-columns:minmax(0,1fr)}}
+.cf-more{margin-top:22px}
+.cf-more__sum{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 22px;cursor:pointer;list-style:none;border:1px solid var(--ink);background:#fff;color:var(--ink);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}
+.cf-more__sum::-webkit-details-marker{display:none}
+.cf-more__sum::after{content:"\25BE";font-size:1.1em;transition:transform .25s}
+.cf-more[open]>.cf-more__sum::after{transform:rotate(180deg)}
+.cf-more__sum:hover,.cf-more__sum:focus-visible{background:var(--ink);color:#fff;outline:none}
+.cf-more__close{display:none}
+.cf-more[open] .cf-more__open{display:none}
+.cf-more[open] .cf-more__close{display:inline}
+.cf-more>.cf-grid{margin-top:22px}

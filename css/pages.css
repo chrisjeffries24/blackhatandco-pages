@@ -74,3 +74,13 @@ html.cursor-on .cookie-link{cursor:pointer}
 .about-types th,.about-types td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line-light)}
 .about-types th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
 .about-types td:first-child{font-weight:600}
+
+@media (max-width:700px){
+  .about-types{border:0}
+  .about-types table{min-width:0}
+  .about-types table,.about-types thead,.about-types tbody,.about-types tr,.about-types td{display:block;width:100%}
+  .about-types thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .about-types tr{padding:14px 0;border-bottom:1px solid var(--line-light)}
+  .about-types td{padding:3px 0;border:0}
+  .about-types td:first-child{font-weight:600}
+}

@@ -316,6 +316,67 @@ import * as THREE from '../vendor/three.module.min.js';
   }
   window.addEventListener('resize', resize);
 
+  /* ---------- case-file markers on the globe ---------- */
+  // Each dot is a published case file. Hover, focus or tap a dot for "0515 · headline"; click opens the file.
+  const R_GLOBE = 1.8;
+  const MARKS = [
+    { n: '0515', h: 'China is 70% of the accounts Google removed. It is 12% of the campaigns.', u: '/case-influence-takedowns.html', lat: 28, lon: 10 },
+    { n: '0503', h: 'Your dog gets 10 to 14 years. No ageing drug has been shown to add a day.', u: '/case-dog-ageing.html', lat: -22, lon: 55 },
+    { n: '0526', h: 'Only 17% of data breaches are reported within 30 days.', u: '/case-wa-breach-lag.html', lat: 48, lon: 100 },
+    { n: '0505', h: 'They said vegan pet food could kill. They didn\u2019t mention the pet food company.', u: '/case-vegan-dog-food.html', lat: -8, lon: 150 },
+    { n: '0514', h: 'Our first alert rules never raised a false alarm. They missed 9 of 14 threats.', u: '/case-watchpost.html', lat: 30, lon: 195 },
+    { n: '0512', h: '93% of federal mail domains reject spoofed email. The rest of .gov: 40%.', u: '/case-gov-dmarc.html', lat: -36, lon: 240 },
+    { n: '0507', h: 'A 90% heart scare over melatonin. A year on, no full study.', u: '/case-melatonin-heart-failure.html', lat: 14, lon: 285 },
+    { n: '0508', h: 'Microsoft Teams in the name. A Brazilian bank\u2019s login page behind it.', u: '/case-teams-names-bank-kit.html', lat: 52, lon: 325 },
+    { n: '0544', h: '110 million Anthropic shares were sold short. FINRA\u2019s first count.', u: '/case-short-interest-anthropic-nvidia.html', lat: -50, lon: 345 }
+  ];
+  const marksOn = hero && !small() ? true : !!hero;
+  let marksEl = null;
+  if (hero) {
+    marksEl = document.createElement('div');
+    marksEl.className = 'gmarks';
+    marksEl.setAttribute('aria-label', 'Case files on the globe');
+    MARKS.forEach(m => {
+      const la = m.lat * Math.PI / 180, lo = m.lon * Math.PI / 180;
+      m.local = new THREE.Vector3(R_GLOBE * Math.cos(la) * Math.sin(lo), R_GLOBE * Math.sin(la), R_GLOBE * Math.cos(la) * Math.cos(lo));
+      const a = document.createElement('a');
+      a.className = 'gm'; a.href = m.u;
+      a.setAttribute('aria-label', 'Case file ' + m.n + ': ' + m.h);
+      a.innerHTML = '<i class="gm__dot"></i><span class="gm__lab"><b>' + m.n + '</b><em>' + m.h + '</em></span>';
+      if (isTouch) a.addEventListener('click', e => {
+        if (!a.classList.contains('is-open')) { e.preventDefault(); marksEl.querySelectorAll('.is-open').forEach(x => x.classList.remove('is-open')); a.classList.add('is-open'); }
+      });
+      m.el = a; marksEl.appendChild(a);
+    });
+    document.body.appendChild(marksEl);
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.gm')) marksEl.querySelectorAll('.is-open').forEach(x => x.classList.remove('is-open')); });
+  }
+  const _v = new THREE.Vector3();
+  const smooth01 = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  function updateMarks(fadeIn) {
+    if (!marksEl) return;
+    const hb = hero.getBoundingClientRect();
+    // only while the globe is the hero shape and the hero is on screen
+    const vis = smooth01(0.3, 0.05, cur.m) * smooth01(0.15, 0.55, hb.bottom / window.innerHeight) * smooth01(0.6, 1, fadeIn) * (1 - Math.min(1, cur.burst * 0.6));
+    marksEl.style.opacity = vis.toFixed(3);
+    marksEl.style.visibility = vis < 0.02 ? 'hidden' : 'visible';
+    if (vis < 0.02) return;
+    group.updateMatrixWorld(true);
+    const W = window.innerWidth, H = window.innerHeight;
+    for (const m of MARKS) {
+      _v.copy(m.local).applyMatrix4(group.matrixWorld);
+      const facing = (_v.z - group.position.z) / (R_GLOBE * cur.s);
+      _v.project(camera);
+      const x = (_v.x * 0.5 + 0.5) * W, y = (-_v.y * 0.5 + 0.5) * H - hb.top * 0;
+      const a = smooth01(0.12, 0.5, facing);
+      m.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      m.el.style.opacity = a.toFixed(2);
+      m.el.style.pointerEvents = a > 0.6 ? 'auto' : 'none';
+      m.el.classList.toggle('gm--left', x > W * 0.55);
+      m.el.tabIndex = a > 0.6 ? 0 : -1;
+    }
+  }
+
   /* ---------- loop ---------- */
   const clock = new THREE.Clock();
   const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
@@ -358,6 +419,8 @@ import * as THREE from '../vendor/three.module.min.js';
     uniforms.uColTop.value.copy(COL[st.top.theme]);
     uniforms.uColBot.value.copy(COL[st.next ? st.next.theme : st.top.theme]);
     uniforms.uSplit.value = st.split * DPR;
+
+    updateMarks(cur.a / Math.max(0.01, (target.a * (mob ? 0.45 : 1))));
 
     // trail sim
     if (useTrail) {

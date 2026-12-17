@@ -93,7 +93,7 @@
   /* ================= PRELOADER (MorphSVG) ================= */
   const ICON = {
     lock: 'M30 44V32C30 20 39 12 50 12C61 12 70 20 70 32V44H78V88H22V44Z',
-    eye: 'M8 50C24 26 76 26 92 50C76 74 24 74 8 50Z',
+    eye: 'M6 52C20 30 38 22 50 22C62 22 80 30 94 52C80 70 62 78 50 78C38 78 20 70 6 52Z',
     hat: 'M6 64C6 58 22 56 29 56C28 36 38 24 50 26C62 24 72 36 71 56C78 56 94 58 94 64C94 70 72 72 50 72C28 72 6 70 6 64Z'
   };
   const loaderNum = $('#loaderNum'), loaderLabel = $('#loaderLabel');
@@ -103,15 +103,23 @@
     .from('#loaderPath', { drawSVG: '0%', duration: .8, ease: 'power2.inOut' }, 0)
     .to(count, { v: 100, duration: 2.1, ease: 'power2.inOut', onUpdate: () => { loaderNum.textContent = String(Math.round(count.v)).padStart(3, '0'); } }, 0)
     .to('.loader__bar i', { scaleX: 1, duration: 2.1, ease: 'power2.inOut' }, 0)
+    .to('#lockDetails', { opacity: 0, duration: .2 }, .7)
     .to('#loaderPath', { morphSVG: ICON.eye, duration: .6, ease: 'expo.inOut' }, .75)
+    .to('#eyeDetails', { opacity: 1, duration: .25 }, 1.1)
+    .to('#eyeDetails', { x: -6, duration: .18, ease: 'power2.inOut' }, 1.2)
+    .to('#eyeDetails', { x: 6, duration: .26, ease: 'power2.inOut' }, 1.38)
+    .to('#eyeDetails', { x: 0, duration: .16, ease: 'power2.inOut' }, 1.64)
     .add(() => gsap.to(loaderLabel, { duration: .5, scrambleText: { text: 'VERIFYING SOURCES', chars: '01<>/#', speed: .7 } }), .75)
-    .to('#loaderPath', { morphSVG: ICON.hat, duration: .6, ease: 'expo.inOut' }, 1.45)
-    .add(() => gsap.to(loaderLabel, { duration: .5, scrambleText: { text: 'ACCESS GRANTED', chars: '01<>/#', speed: .7 } }), 1.45)
-    .to('.loader__inner', { y: -30, opacity: 0, duration: .5, ease: 'power3.in' }, 2.25)
-    .to('.loader__panel--top', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 2.55)
-    .to('.loader__panel--bot', { yPercent: 100, duration: 1, ease: 'expo.inOut' }, 2.55)
-    .add(() => { window.dispatchEvent(new Event('bh:intro')); heroIntro.play(); }, 2.7)
-    .add(() => { $('.loader').style.display = 'none'; if (lenis) lenis.start(); ScrollTrigger.refresh(); }, 3.55);
+    .to('#loaderG', { scaleY: .08, svgOrigin: '50 50', duration: .07, yoyo: true, repeat: 1, ease: 'power1.in' }, 1.5)
+    .to('#eyeDetails', { opacity: 0, duration: .15 }, 1.6)
+    .to('#loaderPath', { morphSVG: ICON.hat, duration: .6, ease: 'expo.inOut' }, 1.65)
+    .to('#hatDetails', { opacity: 1, duration: .2 }, 2.05)
+    .add(() => gsap.to(loaderLabel, { duration: .5, scrambleText: { text: 'ACCESS GRANTED', chars: '01<>/#', speed: .7 } }), 1.65)
+    .to('.loader__inner', { y: -30, opacity: 0, duration: .5, ease: 'power3.in' }, 2.45)
+    .to('.loader__panel--top', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 2.75)
+    .to('.loader__panel--bot', { yPercent: 100, duration: 1, ease: 'expo.inOut' }, 2.75)
+    .add(() => { window.dispatchEvent(new Event('bh:intro')); heroIntro.play(); }, 2.9)
+    .add(() => { $('.loader').style.display = 'none'; if (lenis) lenis.start(); ScrollTrigger.refresh(); }, 3.75);
 
   /* ================= HERO ================= */
   const heroIntro = gsap.timeline({ paused: true });
@@ -276,6 +284,7 @@
     .to('.list--dont li i', { scaleX: 1, duration: .55, stagger: .12, ease: 'expo.inOut' }, '+=.1');
 
   /* ================= CASE FILE ================= */
+  if ($('.dossier')) {
   gsap.from('.dossier', { y: 80, opacity: 0, rotateX: 8, transformPerspective: 1200, duration: 1.1, ease: 'expo.out',
     scrollTrigger: { trigger: '.dossier', start: 'top 85%', once: true } });
   gsap.from('.stamp', { scale: 2.6, opacity: 0, duration: .4, stagger: .2, ease: 'power4.in',
@@ -285,6 +294,7 @@
       scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 55%', scrub: true } });
   });
   gsap.from('.dossier__out', { y: 30, opacity: 0, duration: .7, scrollTrigger: { trigger: '.dossier__out', start: 'top 92%', once: true } });
+  }
 
   /* ================= PROCESS (MorphSVG emblem) ================= */
   const STEP_ICONS = [
