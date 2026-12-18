@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=6">
-<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/case.css?v=2">
 <link rel="stylesheet" href="/css/pages.css?v=1">
 <script src="/js/analytics.js?v=1" defer></script>
 <script src="/js/consent.js?v=1" defer></script>
@@ -68,7 +68,8 @@
   <section class="cs-hero" aria-labelledby="csTitle">
     <div class="wrap">
       <p class="eyebrow mono">// Case file 0527 — Threat data &middot; vulnerability prioritisation</p>
-      <h1 id="csTitle" class="h1 h1--long">A month before CISA listed them as exploited, only 22% of 302 vulnerabilities had an EPSS score of 10% or more.<br><span class="red">Half had no EPSS score yet. Even the day before listing, only 26% were at 10% or more.</span></h1>
+      <h1 id="csTitle" class="h1 h1--long">A month before CISA listed them as exploited,<br><span class="red">only 22% scored 10%+ on EPSS.</span></h1>
+      <p class="cs-caveat mono">302 vulnerabilities. Half had no EPSS score yet a month before listing.</p>
       <p class="lede">CISA's Known Exploited Vulnerabilities (KEV) catalogue lists flaws it has evidence are being exploited. EPSS gives every published CVE a daily score for the chance that exploitation is seen in the next 30 days. For the 302 catalogue entries listed between April 2025 and mid-June 2026, we read the EPSS file from 30 days before listing. 66 (21.9%) scored 0.10 or more; 154 (51.0%) were not in the file yet. By the day before listing, 79 (26.2%) scored 0.10 or more.</p>
       <figure class="cs-cover"><img src="/img/cases/epss-before-kev.jpg" alt="A white weather-radar dome on a steel tower at the left of the frame against a dusk sky with glowing orange and grey clouds"><figcaption class="credit mono">Photo: Famartin, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:2019-08-15_20_02_47_Mammatus_clouds_near_sunset_at_the_WSR-88D_NEXRAD_Radar_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg" rel="noopener">Wikimedia Commons</a>, cropped. A weather radar, shown for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
     </div>

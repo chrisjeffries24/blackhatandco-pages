@@ -35,3 +35,4 @@ body{overflow-x:hidden}
   .cs-nav__links{display:none}
   .dossier__out{grid-template-columns:1fr}
 }
+.cs-caveat{margin:22px 0 0;max-width:68ch;font-size:.8rem;line-height:1.55;letter-spacing:.03em;color:rgba(244,244,240,.62);text-transform:none}

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=6">
-<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/case.css?v=2">
 <link rel="stylesheet" href="/css/pages.css?v=1">
 <script src="/js/analytics.js?v=1" defer></script>
 <script src="/js/consent.js?v=1" defer></script>
@@ -68,7 +68,8 @@
   <section class="cs-hero" aria-labelledby="csTitle">
     <div class="wrap">
       <p class="eyebrow mono">// Case file 0541 — Supply chain &middot; open source</p>
-      <h1 id="csTitle" class="h1 h1--long">For 96.2% of 12,362 security advisories on npm, PyPI and crates.io packages, the fixed version was already released on or before the day the advisory was published. The median fix came 11 days earlier.<br><span class="red">Only 1.3% were fixed more than 30 days after. But the advisory date is GitHub's, not the first public report, and many of the fixes a year or more earlier look like advisories added to old fixes. Six of 8 pre-registered hypotheses held.</span></h1>
+      <h1 id="csTitle" class="h1 h1--long">The fix was out before the advisory<br><span class="red">in 96.2% of cases.</span></h1>
+      <p class="cs-caveat mono">12,362 advisory and package pairs on npm, PyPI and crates.io; the fix came a median of 11 days earlier.</p>
       <p class="lede">When a security advisory is published for an open-source package, is there already a fixed version to install? We read the GitHub Advisory Database records for npm, PyPI and crates.io published between 16 December 2021 and 15 December 2026, took each advisory and affected package as a pair, and looked up when the first fixed version was released in the package registry. In 96.2% of the 12,362 pairs the fix was released on or before the advisory day, with a median of 11 days earlier. Only 425 pairs (3.4%) had the fix released two or more days after the advisory day, and 165 of them more than 30 days after. This measures the gap between two published dates, not how quickly anyone updated, and advisories are probably published after fixes, which we did not verify.</p>
       <figure class="cs-cover"><img src="/img/cases/patch-lag.jpg" alt="A c.1890 oil painting of an elderly watchmaker with round glasses at a wooden workbench in a workshop, repairing a small wooden clock case with a tool, a fire glowing in the hearth behind him"><figcaption class="credit mono">Painting: Josef Urban, 'Der Uhrmacher' (The Watchmaker), Vienna, about 1890, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Josef_Urban_Der_Uhrmacher.jpg" rel="noopener">Wikimedia Commons</a>, cropped. Illustration only.</figcaption></figure>
     </div>

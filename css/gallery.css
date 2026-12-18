@@ -60,3 +60,4 @@
 .cf-more[open] .cf-more__open{display:none}
 .cf-more[open] .cf-more__close{display:inline}
 .cf-more>.cf-grid{margin-top:22px}
+.casecard__note{margin:10px 0 0;text-transform:none;font-size:.74rem;line-height:1.5;letter-spacing:.02em;color:#555;max-width:62ch}

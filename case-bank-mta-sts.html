@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=6">
-<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/case.css?v=2">
 <link rel="stylesheet" href="/css/pages.css?v=1">
 <script src="/js/analytics.js?v=1" defer></script>
 <script src="/js/consent.js?v=1" defer></script>
@@ -68,7 +68,8 @@
   <section class="cs-hero" aria-labelledby="csTitle">
     <div class="wrap">
       <p class="eyebrow mono">// Case file 0534 — Exposure &middot; bank email</p>
-      <h1 id="csTitle" class="h1 h1--long">Only 2.2% of the 3,921 FDIC-listed bank website domains that take email publish MTA-STS and 0.2% DANE, though 73.5% enforce DMARC.<br><span class="red">The 85 that publish MTA-STS almost all enforce DMARC (99%), and adoption is highest for banks of $1 billion to $10 billion (4.5%), not the largest.</span></h1>
+      <h1 id="csTitle" class="h1 h1--long">73.5% of US banks enforce DMARC.<br><span class="red">Only 2.2% publish MTA-STS.</span></h1>
+      <p class="cs-caveat mono">3,921 FDIC-listed bank domains that take email. Seven of nine pre-registered hypotheses held.</p>
       <p class="lede">Most bank mail travels between servers that encrypt the link only if both sides choose to, and an attacker in the path can strip that encryption. Two public DNS records, MTA-STS and DANE, let a bank say that mail sent to it must use authenticated encryption, and a third, TLS-RPT, asks senders to report failures. We took the FDIC's public list of active banks, read each website's domain, and asked public DNS what it publishes. Of 3,921 bank domains that take email, 2.2% publish MTA-STS, 3.0% TLS-RPT and 0.2% DANE.</p>
       <figure class="cs-cover"><img src="/img/cases/bank-mta-sts.jpg" alt="A 1920 black and white photograph of a two-storey stone bank building on a street corner, with old cars parked along the kerb and a pedestrian blurred in the foreground"><figcaption class="credit mono">Photo: National Photo Company Collection, 1920, Library of Congress, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Liberty_Nat._Bank,_exterior_LCCN2016851676.jpg" rel="noopener">Wikimedia Commons</a>, cropped. A building photographed more than a century ago, shown for illustration only: it is not part of the data. Illustration only.</figcaption></figure>
     </div>

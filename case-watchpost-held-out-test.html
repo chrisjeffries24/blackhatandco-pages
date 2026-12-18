@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=6">
-<link rel="stylesheet" href="/css/case.css?v=1">
+<link rel="stylesheet" href="/css/case.css?v=2">
 <link rel="stylesheet" href="/css/pages.css?v=1">
 <script src="/js/analytics.js?v=1" defer></script>
 <script src="/js/consent.js?v=1" defer></script>
@@ -68,7 +68,8 @@
   <section class="cs-hero" aria-labelledby="csTitle">
     <div class="wrap">
       <p class="eyebrow mono">// Case file 0543 — Method and tooling &middot; held-out test</p>
-      <h1 id="csTitle" class="h1 h1--long">We froze our 0514 alert rules and ran them on 580 headlines from Europol, the FBI and its Internet Crime Complaint Center that they had never seen. They raised 4 alerts and found 3 of the 6 relevant headlines, against 13 of 14 on the headlines they were tuned on.<br><span class="red">With only 6 relevant headlines the recall interval runs from 0.19 to 0.81, so the fall from 0.93 is likely but not proven, and its size is unknown. Seven of 8 pre-registered hypotheses held.</span></h1>
+      <h1 id="csTitle" class="h1 h1--long">We tested our own alert rules on 580 new headlines.<br><span class="red">They found 3 of 6.</span></h1>
+      <p class="cs-caveat mono">Six relevant headlines is too few to say how far the rules fell. Seven of eight pre-registered hypotheses held. Counts only; no headline is printed.</p>
       <p class="lede">In case 0514 we built a short list of word rules that flag agency headlines about threats, swatting and intimidation aimed at public officials and bodies. It scored 13 of 14 on the 348 headlines we wrote it on, which says little about new headlines. So we froze it, and on 15 December 2026 ran it on 580 headlines from the same kinds of agency that it had not been written on, 480 from Europol, 51 from the FBI's Internet Crime Complaint Center (2017 to 2020) and 49 from FBI press releases. The rules raised 4 alerts. Two labellers, one of them a separate model that had not seen the rules, agreed on 6 relevant headlines, and the rules found 3 of them. That is 0.50 recall against 0.93 in sample, from far too few cases to be precise. This is a test on older and unseen headlines, not a year of running. We counted alerts; we did not read any article, and we do not print any headline.</p>
       <figure class="cs-cover"><img src="/img/cases/watchpost-heldout.jpg" alt="Rembrandt's 1642 militia painting The Night Watch, cropped to the two central officers in black and pale yellow, with a girl in a pale gown behind them, a drummer at the right edge and pikes and muskets rising into a dark hall"><figcaption class="credit mono">Painting: Rembrandt, 'The Night Watch', 1642, Rijksmuseum, public domain, via <a href="https://commons.wikimedia.org/wiki/File:The_Night_Watch_-_HD.jpg" rel="noopener">Wikimedia Commons</a>, cropped Illustration only.</figcaption></figure>
     </div>
