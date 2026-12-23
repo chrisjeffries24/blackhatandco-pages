@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Call Where Nobody Speaks: Silent Calls and the Data Trade | Blackhat &amp; Co.</title>
+<meta name="description" content="Why your phone rings and nobody is there, who profits from your number, who has been caught, and what comes next now that the caller can be a machine.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackhatandco.com/case-silent-calls.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Blackhat &amp; Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Call Where Nobody Speaks: Silent Calls and the Data Trade | Blackhat &amp; Co.">
+<meta property="og:description" content="Why your phone rings and nobody is there, who profits from your number, who has been caught, and what comes next now that the caller can be a machine.">
+<meta property="og:url" content="https://blackhatandco.com/case-silent-calls.html">
+<meta property="og:image" content="https://blackhatandco.com/img/cases/print/silent-call-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Call Where Nobody Speaks: Silent Calls and the Data Trade | Blackhat &amp; Co.">
+<meta name="twitter:description" content="Why your phone rings and nobody is there, who profits from your number, who has been caught, and what comes next now that the caller can be a machine.">
+<meta name="twitter:image" content="https://blackhatandco.com/img/cases/print/silent-call-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://blackhatandco.com/#org", "name": "Blackhat & Co.", "url": "https://blackhatandco.com/", "logo": "https://blackhatandco.com/img/logo.png", "description": "Cyber security and private intelligence firm: penetration testing, threat intelligence, OSINT, competitive intelligence from public sources, counter-surveillance and defense-sector support."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%230a0a0a'/%3E%3Cpath d='M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z' fill='%23fff'/%3E%3Cpath d='M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z' fill='%23fff'/%3E%3Cpath d='M34.500 50H85.500' stroke='%23e5161c' stroke-width='5'/%3E%3Ccircle cx='60' cy='92' r='15' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23e5161c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/case.css?v=2">
+<link rel="stylesheet" href="/css/pages.css?v=1">
+<script src="/js/analytics.js?v=1" defer></script>
+<script src="/js/consent.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/gallery.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-mark" viewBox="0 0 120 120">
+    <path d="M34 58C33 34 44 22 60 24C76 22 87 34 86 58Z" fill="currentColor"/>
+    <path d="M8 60C8 54 30 52 60 52C90 52 112 54 112 60C112 66 90 68 60 68C30 68 8 66 8 60Z" fill="currentColor"/>
+    <path d="M34.5 50H85.5" stroke="#e5161c" stroke-width="5" fill="none"/>
+    <circle cx="60" cy="92" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M71 103L85 117" stroke="#e5161c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="92" r="4" fill="#e5161c"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the article</a>
+
+<header class="cs-nav">
+  <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+    <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span>BLACKHAT &amp; CO.</span>
+  </a>
+  <nav class="cs-nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/cases/">Case files</a>
+    <a href="/insights/">Insights</a>
+    <a href="/about/">About</a>
+  </nav>
+  <a class="btn btn--red" href="/#contact"><span>Engage</span></a>
+</header>
+
+<main id="main">
+
+  <section class="cs-hero" aria-labelledby="csTitle">
+    <div class="wrap">
+      <p class="eyebrow mono">// Case file 0554 &mdash; Data trade &middot; phone calls</p>
+      <h1 id="csTitle" class="h1 h1--long">The call where nobody speaks.<br><span class="red">Who is milking your number.</span></h1>
+      <p class="lede">Why your phone rings and nobody is there, who profits from your number, who has been caught, and what comes next now that the caller can be a machine.</p>
+      <figure class="cs-cover"><img src="/img/cases/silent-call.jpg" alt="A drawing of a telephone handset with a flat line where the voice should be"><figcaption class="credit mono">Drawing: Blackhat &amp; Co.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-body" aria-label="Case file">
+    <div class="wrap">
+      <div class="dossier">
+        <p class="stamp stamp--own mono">Own research. Not a client matter.</p>
+        <dl class="fivew">
+          <div><dt>Who</dt><dd>Anyone with a phone, and the chain of firms that trade in their number.</dd></div>
+          <div><dt>What</dt><dd>Why calls arrive silent, how data moves, who has been caught, and why enforcement lags.</dd></div>
+          <div><dt>When</dt><dd>December 2026.</dd></div>
+          <div><dt>Where</dt><dd>Mainly the United States, compared with China, Germany, Britain, India, South Korea and Brazil.</dd></div>
+          <div><dt>Why it matters</dt><dd>It is happening now, the caller is becoming a machine, and it is worth watching for.</dd></div>
+          <div><dt>How it was written</dt><dd>Desk research with AI assistance. The sources are linked in the text.</dd></div>
+        </dl>
+
+        <h2>Watch the film</h2>
+        <p>About three minutes. The voice is a computer voice.</p>
+        <video class="cs-video" controls preload="metadata" style="width:100%;max-width:960px;display:block;margin:0 0 1.5rem" aria-label="Film: the call where nobody speaks">
+          <source src="/downloads/Silent-calls-evidence-file-film-720p.mp4" type="video/mp4">
+          <a href="/downloads/Silent-calls-evidence-file-film-720p.mp4">Download the film (MP4)</a>
+        </video>
+        <p class="cs-dl"><a class="btn btn--red" href="/downloads/Silent-calls-evidence-file.pdf"><span>Download the report (PDF)</span></a> <a class="btn btn--ghost" href="/downloads/Silent-calls-evidence-file-slides.pdf"><span>Slides (PDF)</span></a> <a class="btn btn--ghost" href="/downloads/Silent-calls-evidence-file-film.mp4"><span>Film, 1080p</span></a></p>
+
+        <h2>The numbers in pictures</h2>
+        <figure class="datafig"><h3>The scale</h3><a href="/img/cases/silent-call/slide-02.png"><img src="/img/cases/silent-call/slide-02.png" alt="The scale: 52.5 billion robocalls in 2025 (YouMail, which sells call blocking); 2,618,077 Do Not Call complaints in fiscal 2025 (FTC); $20.9 billion internet crime losses of all kinds (FBI)." loading="lazy"></a><figcaption><b>Plain-language read.</b> Calls and complaints run into the millions and billions.<span class="nums"><b>Numbers.</b> 52.5 billion robocalls in 2025 (YouMail, which sells call blocking); 2,618,077 Do Not Call complaints in fiscal 2025 (FTC); $20.9 billion internet crime losses of all kinds (FBI).</span></figcaption></figure><figure class="datafig"><h3>The ladder</h3><a href="/img/cases/silent-call/slide-04.png"><img src="/img/cases/silent-call/slide-04.png" alt="The ladder: A model drawn for this article, not a measurement." loading="lazy"></a><figcaption><b>Plain-language read.</b> Your number passes through many hands, and each rung also has lawful uses.<span class="nums"><b>Numbers.</b> A model drawn for this article, not a measurement.</span></figcaption></figure><figure class="datafig"><h3>Money above the dirty rungs</h3><a href="/img/cases/silent-call/slide-06.png"><img src="/img/cases/silent-call/slide-06.png" alt="Money above the dirty rungs: Meta advertising $196bn; Experian $8.4bn; Equifax $6.1bn; TransUnion $4.6bn; QuinStreet $1.3bn; LendingTree $1.1bn; EverQuote $690m." loading="lazy"></a><figcaption><b>Plain-language read.</b> The firms higher up are very large. Size is not an accusation.<span class="nums"><b>Numbers.</b> Meta advertising $196bn; Experian $8.4bn; Equifax $6.1bn; TransUnion $4.6bn; QuinStreet $1.3bn; LendingTree $1.1bn; EverQuote $690m.</span></figcaption></figure><figure class="datafig"><h3>What the complaints are about</h3><a href="/img/cases/silent-call/slide-07.png"><img src="/img/cases/silent-call/slide-07.png" alt="What the complaints are about: Debt reduction 441,430; impostors 243,628; medical 204,312; energy and solar 34,801. FTC, fiscal 2025, recorded and live added." loading="lazy"></a><figcaption><b>Plain-language read.</b> Debt reduction calls lead by a wide margin.<span class="nums"><b>Numbers.</b> Debt reduction 441,430; impostors 243,628; medical 204,312; energy and solar 34,801. FTC, fiscal 2025, recorded and live added.</span></figcaption></figure><figure class="datafig"><h3>Fines imposed and collected</h3><a href="/img/cases/silent-call/slide-10.png"><img src="/img/cases/silent-call/slide-10.png" alt="Fines imposed and collected: $208 million imposed 2015 to early 2019; $6,790 collected (Wall Street Journal via Benton)." loading="lazy"></a><figcaption><b>Plain-language read.</b> Large penalties, very little money.<span class="nums"><b>Numbers.</b> $208 million imposed 2015 to early 2019; $6,790 collected (Wall Street Journal via Benton).</span></figcaption></figure>
+
+        <h2>The article</h2>
+        <style>.letter a{text-decoration:underline;text-decoration-color:#e5161c;text-underline-offset:3px}.letter table{width:100%;border-collapse:collapse;margin:1.2rem 0}.letter td,.letter th{border-bottom:1px solid #8884;padding:.5rem;text-align:left;vertical-align:top}</style>
+        <div class="letter"><p><strong>What a silent phone call tells you about an economy that milks people for data</strong></p>
+<p>You may have had one recently. The phone rings, you answer, you say hello, and nothing comes back. No pitch, no threat, no apology. A few seconds later the line goes dead.</p>
+<p>It feels like nothing happened. Something did. Somewhere a machine now has good reason to believe that your number works and that a person answers it. This is an account of who is on the other side of that silence, how information about you climbs from the gutter to the boardroom, who has been caught, why the people meant to stop it keep losing, and where it goes next now that the voice on the line need not be a person at all.</p>
+<h2>The numbers</h2>
+<p>This is happening now, at a scale that is easy to miss one ring at a time.</p>
+<ul>
+<li><strong>52.5 billion</strong> robocalls reached Americans in 2025, by <a href="https://www.prnewswire.com/news-releases/us-consumers-received-52-5-billion-robocalls-in-2025--over-4-1-billion-in-december-according-to-youmail-robocall-index-302656174.html">the estimate of YouMail</a>, which sells call blocking.</li>
+<li><strong>2,618,077</strong> Do Not Call complaints reached the FTC in the year to September 2025, <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/DNC-Data-Book-2025.pdf">up from 2,085,410</a> the year before. Debt reduction led, with 441,430 of them.</li>
+<li><strong>258 million</strong> numbers are on the Do Not Call registry.</li>
+<li><strong>$20.9 billion</strong> in reported internet crime losses in 2025, of which the FBI's complaint centre tagged <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">$893 million to complaints mentioning AI</a>. That covers all internet crime, not only phone calls.</li>
+<li><strong>Nothing</strong> was collected in robocall-law forfeitures or criminal fines in 2024.</li>
+</ul>
+<h2>Why nobody was there</h2>
+<p>The dullest explanation is the most likely. Call centres use dialling machines that ring more numbers than there are people free to talk. If you pick up and no agent is free, you get dead air.</p>
+<p>The law even has a word for it. A sales call is <a href="https://www.law.cornell.edu/cfr/text/16/310.4">abandoned if no representative is connected within two seconds of your greeting</a>. Up to 3 per cent of answered calls may be abandoned lawfully, but only with conditions, among them a recorded message saying who called. A sales call that leaves you in total silence does not meet them.</p>
+<p>The second explanation is that the call is a test, and it is the one that makes the most sense to me. "Calls where no one responds are rarely accidental," Shane Barney, chief information security officer at Keeper Security, <a href="https://www.zdnet.com/article/why-scammers-call-you-say-nothing-how-to-respond-safely/">told ZDNET</a>. Fraud operations, he said, "validate that a number is active and answered by a real person" before spending human effort on it, and verified contacts are bought, sold and reused. <a href="https://www.kaspersky.com/blog/silent-phone-calls/56202/">Kaspersky</a> and <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/silent-call-unknown-number-its-a-scam">Bitdefender</a> say much the same. All three sell security products, and no regulator I found has measured it. Anyone who has run a cold email campaign will recognise the move: you clean the list before you work it.</p>
+<p>People notice. A newspaper in Malaysia <a href="https://www.thestar.com.my/news/nation/2025/12/04/silence-is-golden-in-new-call-scam">relayed one resident's post</a> saying those who answered silent calls usually got more that day and for days after. Another person, on a public forum, said that <a href="https://lemmy.today/comment/3723660">answering on mute</a>, so the machine never heard a human, cut their calls from several a day to under one a month. These are anecdotes, not a study, and not everyone's experience runs that way. They are what you would expect if the machine is keeping score.</p>
+<p>The third is the one people fear: that your "hello" is being recorded to clone your voice. The Federal Trade Commission warns that <a href="https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes">a short audio clip is enough to clone a voice</a>. No proven case was found of a silent call being used that way, and <a href="https://www.thevibes.com/articles/news/116900/police-warn-of-silent-calls-amid-fears-of-ai-voice-exploitation-scams">Malaysian police said they had received no such reports</a>. It is possible. It may be impossible ever to prove. Let the other side speak first.</p>
+<p>And it is cheap. Wholesale calls to American mobiles cost <a href="https://docs.fcc.gov/public/attachments/DA-25-1100A1.pdf">under a penny a minute</a>, and the FCC has described a cottage industry of internet phone providers that specialise in high-volume dialler traffic. When a call costs almost nothing, nobody has to be charmed. A tiny fraction of an enormous number is a living.</p>
+<h2>The ladder</h2>
+<p>Think of the trade as a ladder. The higher you climb, the cleaner the money looks.</p>
+<ol>
+<li><strong>The platforms.</strong> Google and Meta sell the advertisement that catches you.</li>
+<li><strong>Collection.</strong> Quote forms, "free gift" pages, job listings, lead adverts, public records.</li>
+<li><strong>The lead generator.</strong> Turns your form into something saleable. Regulators call the worst of them consent farms: they manufacture your "permission" to be called.</li>
+<li><strong>Brokers.</strong> List brokers, data brokers and credit bureaus who add phone numbers and attributes, mix sources and sell on.</li>
+<li><strong>The pipes.</strong> Dialling software and internet phone carriers that push the calls.</li>
+<li><strong>The call centre.</strong> An American boiler room, a legitimate outsourcer or an offshore operation.</li>
+<li><strong>The buyer.</strong> Insurers, solar installers, mortgage and debt-relief firms, warranty sellers.</li>
+<li><strong>You.</strong></li>
+</ol>
+<p>Not every call climbs every rung, and every rung has lawful uses. That is what makes the ladder work. Dirty data goes in at the bottom, is blended with good data on the way up, and arrives at the top as a tidy business tool for "reaching customers". Each layer can say it only bought from the layer below.</p>
+<p>Here is one climb, as the FTC <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/TopHealth-Complaint.pdf">alleged it in January 2026</a>. You search for health cover. A sponsored Google result leads to a site styled to look like HealthCare.gov. You type in your details. They are sold as a lead, a call centre rings or takes your live transfer, and you are sold a limited plan as though it were comprehensive insurance. Those are allegations; the case was not decided when this was written.</p>
+<h2>The people who have been named</h2>
+<p>The big respectable players are large indeed. In the lead business, <a href="https://www.sec.gov/Archives/edgar/data/1117297/000119312526338042/qnst-ex99_1.htm">QuinStreet</a> took in about $1.3 billion in its last year, <a href="https://www.sec.gov/Archives/edgar/data/1434621/000162828026016084/tree-20251231.htm">LendingTree</a> about $1.1 billion and <a href="https://www.sec.gov/Archives/edgar/data/1640428/000119312526066957/ever-20251231.htm">EverQuote</a> about $690 million. Among the bureaus, <a href="https://www.experianplc.com/newsroom/press-releases/2026/full-year-results-fy26">Experian</a> made $8.4 billion, <a href="https://www.prnewswire.com/news-releases/equifax-delivers-fourth-quarter-2025-revenue-growth-of-9-despite-weaker-us-hiring-and-mortgage-markets-302678852.html">Equifax</a> $6.1 billion and <a href="https://newsroom.transunion.com/transunion-announces-strong-fourth-quarter-and-full-year-2025-result/">TransUnion</a> $4.6 billion. Size is not an accusation. It is a measure of how much money sits above the dirty rungs.</p>
+<p>Now the ones regulators have gone after.</p>
+<ul>
+<li><strong>MediaAlpha and Assurance IQ</strong> agreed in 2025 to pay <a href="https://www.ftc.gov/news-events/news/press-releases/2025/08/assurance-iq-mediaalpha-pay-total-145-million-settle-ftc-charges-they-misled-consumers-seeking">$145 million between them</a>. The FTC alleged misleading health insurance advertising, with MediaAlpha selling about 119 million leads in 2024, some of which fed robocalls.</li>
+<li><strong>A 2023 sweep</strong> named <a href="https://www.ftc.gov/news-events/news/press-releases/2023/07/ftc-law-enforcers-nationwide-announce-enforcement-sweep-stem-tide-illegal-telemarketing-calls-us">Fluent</a>, a New York lead generator, over more than 620 million leads gathered in two years with offers such as a job interview or a gift card; Viceroy Media Solutions of California and its owners, Sunil Kanda and Quynh Tran; and Yodel Technologies of Florida and Robert Pulsipher, over more than 500 million calls to numbers on the Do Not Call list. These were resolved or proposed to be resolved by settlement, or were allegations.</li>
+<li><strong>Response Tree</strong> ran more than 50 websites collecting "consent", the FTC said, and agreed to <a href="https://www.ftc.gov/news-events/news/press-releases/2024/01/california-based-lead-generator-agrees-settlement-banning-it-making-or-assisting-others-making">a ban and a $7 million judgment</a> that was suspended because it could not pay.</li>
+<li><strong>Offshore</strong>, the clearest named network is "Royal Tiger", which the FCC says operates from India, Britain, the Emirates and the United States and <a href="https://docs.fcc.gov/public/attachments/DOC-402506A1.pdf">impersonated government agencies and banks</a>. That is a regulator's designation, not a court verdict.</li>
+</ul>
+<p>It is tempting to say it all comes from overseas. A vendor that analyses industry tracebacks reports that <a href="https://transnexus.com/blog/2026/itg-traceback-observations-2025/">foreign origin fell from about half of them in 2020 to under a tenth in 2025</a>. Many calls now enter through providers that present themselves as American.</p>
+<p>And Florida? South Florida has a long, repeated record of telemarketing cases, many involving health insurance. Nothing I found shows Palm Beach is the national capital of the thing.</p>
+<h2>Where the dirt comes from</h2>
+<p>Some is stolen. Infostealer malware copies saved passwords from people's computers and the logs are sold; Microsoft counted <a href="https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/">more than 394,000 infected machines in two months</a> for one strain alone. Forums trade whole databases; two alleged members of the group behind one of them were <a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted">indicted this month</a>.</p>
+<p>Some is simply collected from an open door. Researchers found they could confirm <a href="https://arxiv.org/html/2511.20252v1">3.5 billion WhatsApp accounts by trying phone numbers</a> before Meta closed the gap.</p>
+<p>Much of it you handed over. A study of nearly a million Android apps found <a href="https://arxiv.org/abs/1804.03603">tracking code in about nine in ten</a>. That does not mean nine in ten sell your data; it means the plumbing is nearly everywhere. Paying does not buy your way out as reliably as you would hope: <a href="https://blues.cs.berkeley.edu/wp-content/uploads/2020/05/popets-2020-0050.pdf">many paid versions send the same data as the free ones</a>. That is the bargain behind the free email, the free video hosting and the free app. It is clever, and it is not free.</p>
+<p>And some is sold by the very firms you would call legitimate. The FTC alleged that Avast, which sold privacy software, sold browsing data to more than 100 companies; it <a href="https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over">paid $16.5 million</a>. General Motors agreed to <a href="https://oag.ca.gov/node/622991">a $12.75 million California settlement</a>, subject to court approval, over alleged sales of drivers' data to LexisNexis and Verisk.</p>
+<h2>A catalogue of malfeasance</h2>
+<p><strong>Epsilon.</strong> One of the great names of marketing data <a href="https://www.justice.gov/archives/opa/pr/marketing-company-agrees-pay-150-million-facilitating-elder-fraud-schemes">admitted that employees knowingly sold lists to fraudsters</a>, covering more than 30 million consumers, over nine years. The company paid $150 million to defer prosecution. Two of its managers were <a href="https://www.justice.gov/usao-co/pr/epsilon-senior-executive-and-sales-manager-both-sentenced-selling-data-millions-us">convicted by a jury and sentenced to 120 and 48 months</a>. One fraudster alone, using their lists, took more than $23 million from over 218,000 people.</p>
+<p><strong>LeapLab.</strong> Payday loan applications, with Social Security and bank account numbers, <a href="https://www.ftc.gov/news-events/news/press-releases/2016/02/data-broker-defendants-settle-ftc-charges-they-sold-sensitive-personal-information-scammers">sold for about 50 cents each</a> to buyers who were not lenders.</p>
+<p><strong>Equifax.</strong> In 2017 a known software flaw was left unpatched and attackers walked in. A security device had been blind for months because a certificate had expired. A House committee staff report concluded that <a href="https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf">the breach was entirely preventable</a>. It reached about 148 million Americans. The company noticed suspicious traffic on 29 July and told the public on 7 September. In between, officers sold stock. One former executive, Jun Ying, <a href="https://www.justice.gov/usao-ndga/pr/former-equifax-employee-sentenced-insider-trading">pleaded guilty to insider trading and went to prison</a>, and a manager, Sudhakar Reddy Bonthu, <a href="https://www.justice.gov/usao-ndga/pr/former-equifax-manager-sentenced-insider-trading">pleaded guilty too</a>. Four senior officers who sold shares were cleared <a href="https://www.prnewswire.com/news-releases/equifax-board-releases-findings-of-special-committee-regarding-stock-sale-by-executives-300549252.html">by the company's own board committee</a> and were not charged. The bill was <a href="https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach">up to $700 million</a>. The United States has charged <a href="https://www.justice.gov/archives/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking">members of China's military</a> with the theft, so there is no sign that data is what is ringing your phone.</p>
+<p>It was not a one-off temperament. In 2012 Equifax settled, without admitting fault, FTC charges that it <a href="https://www.ftc.gov/news-events/news/press-releases/2012/10/ftc-settlements-require-equifax-forfeit-money-made-allegedly-improperly-selling-information-about">sold lists of people behind on their mortgages</a>, some of which were passed to debt-relief marketers. In 2025 the Consumer Financial Protection Bureau ordered it to pay <a href="https://www.consumerfinance.gov/about-us/newsroom/cfpb-orders-equifax-to-pay-15-million-for-improper-investigations-of-credit-reporting-errors/">$15 million over how it handled disputed errors</a>.</p>
+<p><strong>Its neighbours.</strong> Experian bought a company whose customer turned out to be an identity thief and later <a href="https://www.mass.gov/news/ag-healey-secures-16-million-from-multistate-settlements-with-experian-and-t-mobile-over-data-breaches">settled with states</a>. A LexisNexis business <a href="https://www.ftc.gov/news-events/press-releases/2008/03/agency-announces-settlement-separate-actions-against-retailer-tjx">settled FTC charges</a> after identity thieves reached data on at least 316,000 people.</p>
+<p><strong>A question I cannot answer.</strong> If selling data pays and the fine for losing it is a cost of doing business, would any firm ever arrange to be robbed? I found no documented case. I also notice that nobody would need to: the open market does the job.</p>
+<h2>You are not the customer</h2>
+<p>"If you are not paying for it, you're not the customer; you're the product being sold." That wording was made popular by <a href="https://quoteinvestigator.com/2017/07/16/product/">a MetaFilter comment in 2010</a>. The thought is older: a 1973 art film told viewers <a href="https://en.wikipedia.org/wiki/Television_Delivers_People">they were television's product</a>.</p>
+<p>Meta took <a href="https://www.prnewswire.com/news-releases/meta-reports-fourth-quarter-and-full-year-2025-results-302673127.html">$196 billion in advertising in 2025</a>, about 98 per cent of its revenue. In 2019 it agreed to a <a href="https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook">$5 billion FTC penalty</a>, amid allegations that included using phone numbers given for account security to target advertising. Nothing I found shows Meta or Google selling your number to telemarketers. They do not need to. They sell the hook.</p>
+<p>Shoshana Zuboff's name for the system is surveillance capitalism, which claims <a href="https://cs111.wellesley.edu/content/lectures/lec_connections/surveillance/zuboff-oped1.pdf">"private human experience as free raw material for translation into behavioral data"</a>. Tim Wu described an <a href="https://www.law.columbia.edu/news/archive/paying-attention">attention harvest</a>. Nick Couldry and Ulises Mejias call it <a href="https://blogs.lse.ac.uk/medialse/?p=14023">data colonialism</a>.</p>
+<p>I would go further than raw material. We are treated as livestock, and not even the kind that is eaten. Nobody wants you. They want the milk. You are kept, prodded and milked, again and again, and a silent call is one squeeze to see whether the animal still gives.</p>
+<h2>The people meant to stop it</h2>
+<p>America passed the <a href="https://www.law.cornell.edu/uscode/text/47/227">Telephone Consumer Protection Act in 1991</a>, opened the Do Not Call registry in 2003, and in 2019 ordered carriers to authenticate caller ID. The FCC writes rules and issues forfeitures. The FTC runs the registry and sues. The Justice Department is supposed to collect. State attorneys general chase what they can. The result: <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/DNC-Data-Book-2025.pdf">2.6 million Do Not Call complaints</a> in the year to September 2025.</p>
+<p>Follow the money. As of 2019 the FCC had imposed $208 million in robocall penalties since 2015 and <a href="https://www.benton.org/headlines/fcc-has-fined-robocallers-208-million-it%E2%80%99s-collected-6790">collected $6,790</a>. In 2023 and again in 2024, <a href="https://docs.fcc.gov/public/attachments/DA-25-1100A1.pdf">neither the FCC nor the Attorney General collected a cent</a> in forfeitures or criminal fines under the robocall law. In June 2026 the Supreme Court explained that <a href="https://www.supremecourt.gov/opinions/25pdf/25-406_nmip.pdf">an FCC fine creates no duty to pay</a> unless the Justice Department goes on to win a fresh jury trial.</p>
+<p>It gets better, by which I mean worse.</p>
+<ul>
+<li>The FCC tried to stop one ticked box from authorising calls from hundreds of "partners". A federal appeals court <a href="https://www.mofo.com/resources/insights/250130-eleventh-circuit-vacates-fcc-s-tcpa-one-to-one-consent-rule">struck the rule down</a> just before it took effect in January 2025.</li>
+<li>The consumer finance bureau proposed treating many data brokers like credit bureaus, then <a href="https://www.govinfo.gov/content/pkg/FR-2025-05-15/html/2025-08644.htm">withdrew the idea</a>.</li>
+<li>In late 2025 the FCC proposed <a href="https://www.govinfo.gov/content/pkg/FR-2025-12-05/html/2025-22063.htm">scrapping the limits on abandoned calls</a>, the very rules that cover silence. I found no final decision.</li>
+<li>The group that traces illegal calls back to their source is <a href="https://docs.fcc.gov/public/attachments/DA-26-257A1.pdf">run by the phone industry's own trade association</a>, and carriers provide most of its funding. That association also lobbies. I found no misconduct; I simply note who is holding the torch.</li>
+</ul>
+<p>Why can they not keep up? The number on your screen can be faked. Caller-ID signatures are no guarantee: the FCC has quoted a figure that <a href="https://docs.fcc.gov/public/attachments/FCC-26-32A1.pdf">48 per cent of illegal calls carry the highest trust rating</a>. A new phone company costs little to set up and less to abandon. And the law moves in years while the dialler moves in seconds.</p>
+<h2>Governments are customers too</h2>
+<p>Do not imagine the state standing outside this market with a stern face. An intelligence panel reported, in a paper <a href="https://archive.dni.gov/files/ODNI/documents/assessments/ODNI-Declassified-Report-on-CAI-January2022.pdf">declassified in 2023</a>, that information on millions of Americans which would need a warrant if taken from a phone company is openly for sale. The NSA has <a href="https://www.wyden.senate.gov/news/press-releases/wyden-releases-documents-confirming-the-nsa-buys-americans-internet-browsing-records-calls-on-intelligence-community-to-stop-buying-us-data-obtained-unlawfully-from-data-brokers-violating-recent-ftc-order">bought internet records and the Defense Intelligence Agency phone locations</a>. The FBI's director <a href="https://techcrunch.com/2026/03/18/fbi-is-buying-location-data-to-track-us-citizens-kash-patel-wyden/">confirmed in March 2026</a> that the bureau buys commercially available information. A House bill to stop such purchases <a href="https://www.congress.gov/bill/118th-congress/house-bill/4639/all-actions">passed in 2024 and died in the Senate</a>.</p>
+<p>The state sells, too. In 2024, 23 state motor vehicle departments collected <a href="https://www.investigatetv.com/2025/10/27/states-collect-millions-by-selling-drivers-data-private-investigators-data-brokers/">at least $282 million for drivers' data</a>. And what one government can buy, another can: US Central Command told Congress it had <a href="https://www.wyden.senate.gov/news/press-releases/foreign-adversaries-are-using-commercial-location-data-to-target-us-servicemembers-in-the-middle-east-wyden-harrigan-and-12-other-bipartisan-members-of-congress-reveal-members-call-on-department-to-adopt-commonsense-safeguards-to-protect-us-troops">threat reports of adversaries using commercial location data against American troops</a>.</p>
+<p>None of this shows a government causing your silent call. It shows that the same supply that feeds the salesman feeds the spy.</p>
+<h2>Around the world</h2>
+<table>
+<thead>
+<tr>
+<th>Country</th>
+<th>Cold-call rule</th>
+<th>What the evidence shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>Consent for automated calls; opt-out list for live ones</td>
+<td>Much data openly for sale; fines largely uncollected</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Consumers must opt in</td>
+<td>Complaints still rose 6% in 2025</td>
+</tr>
+<tr>
+<td>Britain</td>
+<td>Opt-out for live calls; opt-in for recorded</td>
+<td>Maximum fine raised sharply in 2026; collection historically weak</td>
+</tr>
+<tr>
+<td>China</td>
+<td>Consent for commercial messaging; no express national rule for live calls found</td>
+<td>Insiders, police among them, prosecuted for selling data; complaints fell steeply to 2023</td>
+</tr>
+<tr>
+<td>India</td>
+<td>Consent or preference register</td>
+<td>1.5 million complaints in one quarter of 2026</td>
+</tr>
+<tr>
+<td>South Korea</td>
+<td>Opt-in</td>
+<td>Text spam fell while voice spam rose</td>
+</tr>
+<tr>
+<td>Brazil</td>
+<td>Carriers made to block mass short calls</td>
+<td>Billions of calls estimated stopped; short calls still the majority</td>
+</tr>
+</tbody>
+</table>
+<p><strong>China</strong> is the interesting one. Its privacy law covers state bodies on paper, with exceptions. It prosecutes the trade: <a href="http://www.news.cn/20251020/4f2f5c5a47984df2b630e9c7c82280e8/c.html">more than 4,400 people were charged in the first nine months of 2025</a> over personal information offences. Official complaints about harassing calls fell from <a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tg/art/2020/art_b371171b7f184034956ce5fb5a1b8269.html">255,609 in one quarter of 2019</a> to <a href="http://credit.hubei.gov.cn/tpxw/202305/t20230529_168099.shtml">about 58,000 in one quarter of 2023</a>. State television still <a href="https://finance.sina.com.cn/roll/2025-03-16/doc-inepwhpf7207668.shtml">exposes robot-calling outfits</a>, and police insiders have been <a href="https://finance.sina.com.cn/wm/2025-12-07/doc-infzyswf2584007.shtml">convicted for selling state records</a>. Where the law obliges companies to help the state, the state has no need to shop for what it wants.</p>
+<p><strong>Germany</strong> has the thing Americans are told would fix it, and still <a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260126_UTelefonwerbung.html">logged 39,842 complaints about advertising calls in 2025</a>, against fines of about €1.1 million.</p>
+<p>No country I looked at has ended it. Several have dented it, mostly by making the network block calls rather than by sending bills nobody pays.</p>
+<h2>The voice that is not a person</h2>
+<p>In 2024 the FCC ruled that <a href="https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf">AI-generated voices count as artificial voices</a>, so such calls need your consent. That is not a ban, and the people breaking the law were never asking. A cloned presidential voice telephoned New Hampshire voters in 2024; the consultant behind it was <a href="https://docs.fcc.gov/public/attachments/DOC-405811A1.pdf">fined $6 million</a>.</p>
+<p>The old dialler abandoned you because no human was free. A machine that can talk is always free. It does not tire, take a break or ask what the list is. It can ring a whole country and learn from every hang-up.</p>
+<p>Most Americans <a href="https://www.pewresearch.org/short-reads/2020/12/14/most-americans-dont-answer-cellphone-calls-from-unknown-numbers/">already do not answer unknown numbers</a>, and that was a survey from 2020. My view is that this is how the telephone dies: not with a cable cut, but with everyone too wise to pick it up.</p>
+<p>And the people in the call centres? The Bureau of Labor Statistics projects American telemarketers <a href="https://www.onetonline.org/link/localtrends/41-9041.00">falling from 60,900 in 2025 to 47,800 in 2035</a>. I do not believe it. A forecast drawn from the slow automation of the past cannot see what is in front of us. I am already talking to the machine. The Philippines, where the industry employs well over a million, has <a href="https://context.ph/2026/07/14/ibpap-expects-ai-readiness-to-boost-revenue/">cut its own targets over AI</a>.</p>
+<p>Some of those workers knew what they were part of. Some found out on their first day. In the scam compounds of Southeast Asia, the United Nations says, <a href="https://news.un.org/en/story/2026/02/1167012">many are held and forced</a>. Most call-centre work is lawful, and those workers face the same machine.</p>
+<h2>Can it be reined in?</h2>
+<p>Parts of it can. Block the traffic at the network and a campaign can collapse: the FCC says one car-warranty operation's calls <a href="https://docs.fcc.gov/public/attachments/DOC-395728A1.pdf">fell 99 per cent</a> once carriers were ordered to drop them.</p>
+<p>But look at what would be required to end it: platforms that could not sell the hook, brokers that could not blend the clean with the dirty, fines that were collected, and buyers who had to prove where a lead came from. The demand sits at the top of the ladder, among perfectly respectable firms that want customers and prefer not to ask.</p>
+<p><strong>Until then:</strong> when the line is silent, say nothing and hang up. Never say "yes" to a stranger. Give forms a separate email and number. And when the next offer arrives for something free, remember what is being milked.</p>
+<hr />
+<p><em>Sources are linked where they are used. A company named here is not accused of anything unless the sentence says so. Allegations, settlements and convictions are marked as such. Views in the first person are the author's.</em></p></div>
+
+        <div class="cs-cta">
+          <a class="btn btn--ghost" href="/cases/"><span>All case files</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer cs-foot" data-theme="dark">
+  <div class="wrap footer__wrap">
+    <a class="nav__brand" href="/" aria-label="Blackhat &amp; Co. — home">
+      <svg class="nav__logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span>BLACKHAT &amp; CO.</span>
+    </a>
+    <nav class="mono footer__links" aria-label="Site pages"><a href="/services/">Services</a> <a href="/cases/">Case files</a> <a href="/insights/">Insights</a> <a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+    <p class="mono footer__legal">&copy; 2026 Blackhat &amp; Co. Lawful, authorized and public-source work only. Blackhat &amp; Co. is an independent firm and is not affiliated with the Black Hat conference series or its organizers.</p>
+    <a class="mono footer__top" href="#main">BACK TO TOP &uarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
